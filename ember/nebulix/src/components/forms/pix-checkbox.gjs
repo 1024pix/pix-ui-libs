@@ -75,6 +75,10 @@ export default class PixCheckbox extends Component {
     return classes.join(' ');
   }
 
+  get ariaInvalidAttribute() {
+    return this.stateErrorMessage ? 'true' : 'false';
+  }
+
   get isDisabled() {
     warn(
       'PixCheckbox: @isDisabled attribute should be a boolean.',
@@ -125,6 +129,7 @@ export default class PixCheckbox extends Component {
             id={{this.id}}
             class={{this.inputClasses}}
             checked={{@checked}}
+            aria-invalid={{this.ariaInvalidAttribute}}
             aria-disabled={{this.isDisabled}}
             aria-describedby={{this.stateId}}
             {{on "click" this.avoidCheckedStateChangeIfIsDisabled}}
