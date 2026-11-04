@@ -46,6 +46,15 @@ jobs:
           paths:
             - .pnpm-store
       - run:
+          name: Test repository scripts
+          command: pnpm test:scripts
+      - run:
+          name: Check styles changes are released
+          command: pnpm check:styles-changeset
+      - run:
+          name: Lint Nebulix Styles files
+          command: pnpm --filter @1024pix/nebulix-styles lint
+      - run:
           name: Lint Nebulix Ember files
           command: pnpm --filter @1024pix/nebulix-ember lint
       - run:
