@@ -91,7 +91,7 @@ export default {
     stylesAssets({
       assetsDirs: [join(stylesRoot, 'assets'), join(stylesRoot, 'dist')],
       namespace: '@1024pix/nebulix-ember',
-      iconsSource: join(stylesRoot, 'src/icons.js'),
+      iconsSource: join(stylesRoot, 'dist/icons.js'),
       iconsModule: 'src/helpers/icons.js',
     }),
 
