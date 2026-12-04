@@ -112,6 +112,7 @@ export const ICONS = {
   tablet: { default: 'tablet', plainIcon: 'tablet_plain' },
   tabletOff: { default: 'tabletOff', plainIcon: 'tabletOff_plain' },
   think: { default: 'think', plainIcon: 'think_plain' },
+  ticket: { default: 'ticket' },
   thumbUp: { default: 'like', plainIcon: 'like_plain' },
   time: { default: 'time', plainIcon: 'time_plain' },
   tools: { default: 'tools' },
