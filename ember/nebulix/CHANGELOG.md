@@ -1,5 +1,11 @@
 # @1024pix/ember-nebulix
 
+## 1.6.0
+
+### Minor Changes
+
+- [#477](https://github.com/1024pix/pix-ui-libs/pull/477) [`6bf65ed`](https://github.com/1024pix/pix-ui-libs/commit/6bf65edb1cd0b9710ca5766cb3aa79f2e050bac8) - Add `ticket` icon
+
 ## 1.5.0
 
 ### Minor Changes
