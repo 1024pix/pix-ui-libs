@@ -29,5 +29,5 @@ minimumReleaseAgeExclude:
 catalog:
   ember-source: 7.4.1
   "@glimmer/component": 2.2.1
-  "@ember/test-helpers": 5.8.0
+  "@ember/test-helpers": 5.8.1
   "@babel/core": 8.1.4
