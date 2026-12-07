@@ -48,7 +48,7 @@
     "@glint/ember-tsc": "1.14.4",
     "@glint/template": "1.11.1",
     "@glint/tsserver-plugin": "2.7.17",
-    "@rollup/plugin-babel": "7.1.0",
+    "@rollup/plugin-babel": "7.2.0",
     "@testing-library/dom": "10.4.2",
     "@testing-library/user-event": "14.6.13",
     "@types/qunit": "2.19.14",
