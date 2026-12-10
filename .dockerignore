@@ -1,0 +1,16 @@
+**/node_modules
+**/dist
+**/declarations
+**/tmp
+**/.eslintcache
+**/.prettiercache
+.git
+.idea
+.claude
+.circleci
+.github
+.changeset
+**/*.code-workspace
+**/.DS_Store
+Dockerfile
+.dockerignore
