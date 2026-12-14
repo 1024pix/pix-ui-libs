@@ -349,8 +349,8 @@ importers:
         specifier: 9.2.1
         version: 9.2.1(@ember/test-helpers@5.8.1(@babel/core@8.1.5)(supports-color@11.0.0))(qunit@3.0.0)(supports-color@11.0.0)
       ember-resolver:
-        specifier: 13.2.0
-        version: 13.2.0
+        specifier: 13.3.0
+        version: 13.3.0
       ember-source:
         specifier: 'catalog:'
         version: 7.4.2(@glimmer/component@2.2.1(supports-color@11.0.0))(supports-color@11.0.0)
@@ -635,8 +635,8 @@ importers:
         specifier: 9.2.1
         version: 9.2.1(@ember/test-helpers@5.8.1(@babel/core@8.1.5)(supports-color@11.0.0))(qunit@3.0.0)(supports-color@11.0.0)
       ember-resolver:
-        specifier: 13.2.0
-        version: 13.2.0
+        specifier: 13.3.0
+        version: 13.3.0
       ember-source:
         specifier: 'catalog:'
         version: 7.4.2(@glimmer/component@2.2.1(supports-color@11.0.0))(supports-color@11.0.0)
@@ -4737,8 +4737,8 @@ packages:
       '@glint/template':
         optional: true
 
-  ember-resolver@13.2.0:
-    resolution: {integrity: sha512-A+BffoSKC0ngiczbgaz/IOY66ovZVRRHHIDDi+d7so5i0By8xuB4nXgZZ6Dv3u/3WwoUyixgUvb0xTUO+MtupA==}
+  ember-resolver@13.3.0:
+    resolution: {integrity: sha512-UbZJWf81XFmiGJGDpTV3R0mCdcJ88bMoPXdgbRrFK+pdnfAnLAb49XQjYFdmEotYTBjCTL9/2DdUltbqex/88w==}
 
   ember-resources@7.1.0:
     resolution: {integrity: sha512-3Pt/bhXeG6ACHgsDi03R00BH29Tso4j08yFNnQB/h/SZr06zjByQdatlB1YmCI0ebRDU1Z0wZA6c3EtiSQKkkA==}
@@ -14010,7 +14010,7 @@ snapshots:
       - ember-modifier
       - supports-color
 
-  ember-resolver@13.2.0: {}
+  ember-resolver@13.3.0: {}
 
   ember-resources@7.1.0(@glimmer/component@2.2.1(supports-color@11.0.0))(@glint/template@1.11.2)(supports-color@11.0.0):
     dependencies:

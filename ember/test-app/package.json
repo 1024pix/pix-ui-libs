@@ -61,7 +61,7 @@
     "ember-load-initializers": "3.0.1",
     "ember-modifier": "4.3.0",
     "ember-qunit": "9.2.1",
-    "ember-resolver": "13.2.0",
+    "ember-resolver": "13.3.0",
     "ember-source": "catalog:",
     "ember-template-lint": "7.9.4",
     "eslint": "10.16.0",
