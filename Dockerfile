@@ -1,7 +1,14 @@
-# renovate datasource=node-version depName=node
+# syntax=docker/dockerfile:1
 
-FROM ghcr.io/pnpm/pnpm:12.26.0 AS base
-RUN pnpm runtime set node 26.14.0 -g
+# Versions kept in sync with package.json (`packageManager`, `engines.node`) by Renovate,
+# through the `customManagers:dockerfileVersions` preset (see renovate.json).
+# renovate: datasource=npm depName=pnpm
+ARG PNPM_VERSION=12.26.0
+
+FROM ghcr.io/pnpm/pnpm:${PNPM_VERSION} AS base
+# renovate: datasource=node-version depName=node
+ARG NODE_VERSION=26.14.0
+RUN pnpm runtime set node ${NODE_VERSION} -g
 WORKDIR /app
 
 FROM base AS build
