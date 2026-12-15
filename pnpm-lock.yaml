@@ -346,8 +346,8 @@ importers:
         specifier: 9.1.0
         version: 9.1.0(supports-color@11.0.0)
       ember-qunit:
-        specifier: 9.2.1
-        version: 9.2.1(@ember/test-helpers@5.8.1(@babel/core@8.1.5)(supports-color@11.0.0))(qunit@3.0.0)(supports-color@11.0.0)
+        specifier: 9.2.2
+        version: 9.2.2(@ember/test-helpers@5.8.1(@babel/core@8.1.5)(supports-color@11.0.0))(qunit@3.0.0)
       ember-resolver:
         specifier: 13.3.0
         version: 13.3.0
@@ -632,8 +632,8 @@ importers:
         specifier: 4.3.0
         version: 4.3.0(@babel/core@8.1.5)(supports-color@11.0.0)
       ember-qunit:
-        specifier: 9.2.1
-        version: 9.2.1(@ember/test-helpers@5.8.1(@babel/core@8.1.5)(supports-color@11.0.0))(qunit@3.0.0)(supports-color@11.0.0)
+        specifier: 9.2.2
+        version: 9.2.2(@ember/test-helpers@5.8.1(@babel/core@8.1.5)(supports-color@11.0.0))(qunit@3.0.0)
       ember-resolver:
         specifier: 13.3.0
         version: 13.3.0
@@ -4733,8 +4733,8 @@ packages:
       '@glint/template':
         optional: true
 
-  ember-qunit@9.2.1:
-    resolution: {integrity: sha512-aZfX6A6092b1bTL6g+dj4gQT0a75YPli3/HBcTaS7AcGCqj/j2CU3FfPIz/ZZkeAe8oVGedttR1FB3Bs6LTEGw==}
+  ember-qunit@9.2.2:
+    resolution: {integrity: sha512-n9ETl9tVBumsU5E5f30mtJ6w/lw/Ut/dlsIvml/4gu8qq4UXbbISHm3zGRLjmpxAVhWWu2ynGQlELH9X/2lHkQ==}
     peerDependencies:
       '@ember/test-helpers': '>=3.0.3'
       qunit: ^2.13.0 || ^3.0.0
@@ -14010,14 +14010,12 @@ snapshots:
       - '@babel/core'
       - supports-color
 
-  ember-qunit@9.2.1(@ember/test-helpers@5.8.1(@babel/core@8.1.5)(supports-color@11.0.0))(qunit@3.0.0)(supports-color@11.0.0):
+  ember-qunit@9.2.2(@ember/test-helpers@5.8.1(@babel/core@8.1.5)(supports-color@11.0.0))(qunit@3.0.0):
     dependencies:
       '@ember/test-helpers': 5.8.1(@babel/core@8.1.5)(supports-color@11.0.0)
-      '@embroider/addon-shim': 1.10.3(supports-color@11.0.0)
+      '@embroider/addon-shim': 1.11.0
       qunit: 3.0.0
       qunit-theme-ember: 1.0.0
-    transitivePeerDependencies:
-      - supports-color
 
   ember-repl@8.3.0(@babel/core@8.1.5)(@glimmer/component@2.2.1(supports-color@11.0.0))(@glint/template@1.11.2)(@lezer/javascript@1.5.5)(@lezer/lr@1.4.10)(ember-modifier@4.3.0(@babel/core@8.1.5)(supports-color@11.0.0))(supports-color@11.0.0):
     dependencies:
