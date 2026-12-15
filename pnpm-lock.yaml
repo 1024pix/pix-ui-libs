@@ -364,8 +364,8 @@ importers:
         specifier: 10.16.0
         version: 10.16.0(jiti@2.7.0)(supports-color@11.0.0)
       eslint-config-prettier:
-        specifier: 10.1.9
-        version: 10.1.9(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))
+        specifier: 10.2.0
+        version: 10.2.0(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))
       eslint-plugin-ember:
         specifier: 13.11.11
         version: 13.11.11(@babel/eslint-parser@8.1.5(@babel/core@8.1.5)(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0)))(@typescript-eslint/parser@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(typescript@6.0.3)
@@ -374,7 +374,7 @@ importers:
         version: 18.6.0(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(typescript@6.0.3)
       eslint-plugin-prettier:
         specifier: 5.5.7
-        version: 5.5.7(@types/eslint@8.56.12)(eslint-config-prettier@10.1.9(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0)))(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(prettier@3.10.2)
+        version: 5.5.7(@types/eslint@8.56.12)(eslint-config-prettier@10.2.0(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0)))(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(prettier@3.10.2)
       eslint-plugin-qunit:
         specifier: 8.2.6
         version: 8.2.6(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))
@@ -492,7 +492,7 @@ importers:
         version: 18.6.0(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(typescript@6.0.3)
       eslint-plugin-prettier:
         specifier: 5.5.7
-        version: 5.5.7(@types/eslint@8.56.12)(eslint-config-prettier@10.1.9(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0)))(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(prettier@3.10.2)
+        version: 5.5.7(@types/eslint@8.56.12)(eslint-config-prettier@10.2.0(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0)))(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(prettier@3.10.2)
       globals:
         specifier: 17.15.0
         version: 17.15.0
@@ -647,8 +647,8 @@ importers:
         specifier: 10.16.0
         version: 10.16.0(jiti@2.7.0)(supports-color@11.0.0)
       eslint-config-prettier:
-        specifier: 10.1.9
-        version: 10.1.9(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))
+        specifier: 10.2.0
+        version: 10.2.0(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))
       eslint-plugin-ember:
         specifier: 13.11.11
         version: 13.11.11(@babel/eslint-parser@8.1.5(@babel/core@8.1.5)(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0)))(@typescript-eslint/parser@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(typescript@6.0.3)
@@ -657,7 +657,7 @@ importers:
         version: 18.6.0(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(typescript@6.0.3)
       eslint-plugin-prettier:
         specifier: 5.5.7
-        version: 5.5.7(@types/eslint@8.56.12)(eslint-config-prettier@10.1.9(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0)))(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(prettier@3.10.2)
+        version: 5.5.7(@types/eslint@8.56.12)(eslint-config-prettier@10.2.0(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0)))(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(prettier@3.10.2)
       eslint-plugin-qunit:
         specifier: 8.2.6
         version: 8.2.6(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))
@@ -4895,8 +4895,8 @@ packages:
     peerDependencies:
       eslint: '>=6.0.0'
 
-  eslint-config-prettier@10.1.9:
-    resolution: {integrity: sha512-JnOR0K4u67CWOiSS3vaduGlLUWS32lGiyglMIV6AyvK9DBRpS+QhR2ESKaUe2eWGRsdVmrxy77yaOk2hzDa4Bg==}
+  eslint-config-prettier@10.2.0:
+    resolution: {integrity: sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA==}
     hasBin: true
     peerDependencies:
       eslint: '>=7.0.0'
@@ -14192,7 +14192,7 @@ snapshots:
       eslint: 10.16.0(jiti@2.7.0)(supports-color@11.0.0)
       semver: 7.8.6
 
-  eslint-config-prettier@10.1.9(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0)):
+  eslint-config-prettier@10.2.0(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0)):
     dependencies:
       eslint: 10.16.0(jiti@2.7.0)(supports-color@11.0.0)
 
@@ -14271,7 +14271,7 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  eslint-plugin-prettier@5.5.7(@types/eslint@8.56.12)(eslint-config-prettier@10.1.9(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0)))(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(prettier@3.10.2):
+  eslint-plugin-prettier@5.5.7(@types/eslint@8.56.12)(eslint-config-prettier@10.2.0(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0)))(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(prettier@3.10.2):
     dependencies:
       eslint: 10.16.0(jiti@2.7.0)(supports-color@11.0.0)
       prettier: 3.10.2
@@ -14279,7 +14279,7 @@ snapshots:
       synckit: 0.12.3
     optionalDependencies:
       '@types/eslint': 8.56.12
-      eslint-config-prettier: 10.1.9(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))
+      eslint-config-prettier: 10.2.0(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))
 
   eslint-plugin-qunit@8.2.6(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0)):
     dependencies:
