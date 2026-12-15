@@ -2,7 +2,15 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>1024pix/renovate-config:default",
-    "local>1024pix/renovate-config:js-lib"
+    "local>1024pix/renovate-config:js-lib",
+    "customManagers:dockerfileVersions"
+  ],
+  "packageRules": [
+    {
+      "description": "Famille pnpm : packageManager du package.json et image de base du Dockerfile dans une seule PR",
+      "matchPackageNames": ["pnpm"],
+      "groupName": "pnpm"
+    }
   ],
   "enabled": true,
   "schedule": ["* * * * 1-5"]
