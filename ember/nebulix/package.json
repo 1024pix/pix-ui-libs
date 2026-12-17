@@ -86,7 +86,7 @@
     "eslint-plugin-prettier": "5.5.7",
     "globals": "17.15.0",
     "prettier": "3.10.2",
-    "prettier-plugin-ember-template-tag": "2.1.8",
+    "prettier-plugin-ember-template-tag": "2.1.9",
     "publint": "0.3.25",
     "rollup": "4.70.2",
     "svg-sprite": "2.0.4",
