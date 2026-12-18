@@ -7,7 +7,7 @@ ARG PNPM_VERSION=12.29.0
 
 FROM ghcr.io/pnpm/pnpm:${PNPM_VERSION} AS base
 # renovate: datasource=node-version depName=node
-ARG NODE_VERSION=26.15.0
+ARG NODE_VERSION=26.15.1
 RUN pnpm runtime set node ${NODE_VERSION} -g
 WORKDIR /app
 
