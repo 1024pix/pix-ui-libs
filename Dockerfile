@@ -20,7 +20,7 @@ RUN pnpm install --offline --frozen-lockfile
 RUN pnpm --filter docs-app build
 
 #------------------------------------------------------
-FROM nginx:1.31.10-alpine AS run
+FROM nginx:1.31.11-alpine AS run
 
 COPY ember/docs-app/nginx.conf /etc/nginx/docs-app.conf
 
