@@ -237,8 +237,8 @@ importers:
         specifier: 7.1.0
         version: 7.1.0(@glimmer/component@2.2.1(supports-color@11.0.0))(@glint/template@1.11.2)(supports-color@11.0.0)
       kolay:
-        specifier: 6.0.1
-        version: 6.0.1(patch_hash=7e6fb9fd4a66dfb99916ac9ed5c7ac0542ae5294780929714b4bd194b5bf5874)(@babel/core@8.1.8)(@codemirror/lang-css@6.3.1)(@ember/test-helpers@5.8.1(@babel/core@8.1.8)(supports-color@11.0.0))(@lezer/javascript@1.5.5)(@lezer/lr@1.4.10)(rolldown@1.5.1)(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.3)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.2)(yaml@2.9.1))
+        specifier: 6.0.2
+        version: 6.0.2(patch_hash=7e6fb9fd4a66dfb99916ac9ed5c7ac0542ae5294780929714b4bd194b5bf5874)(@babel/core@8.1.8)(@codemirror/lang-css@6.3.1)(@ember/test-helpers@5.8.1(@babel/core@8.1.8)(supports-color@11.0.0))(@lezer/javascript@1.5.5)(@lezer/lr@1.4.10)(rolldown@1.5.1)(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.3)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.2)(yaml@2.9.1))
       shiki:
         specifier: 4.6.1
         version: 4.6.1
@@ -1873,9 +1873,6 @@ packages:
 
   '@gerrit0/mini-shiki@3.23.0':
     resolution: {integrity: sha512-bEMORlG0cqdjVyCEuU0cDQbORWX+kYCeo0kV1lbxF5bt4r7SID2l9bqsxJEM0zndaxpOUT7riCyIVEuqq/Ynxg==}
-
-  '@glimdown/lezer-glimmer-expression@2.0.3':
-    resolution: {integrity: sha512-E7yiSfaL4qkbW+zfbVMGZ9G81MCzst0R02wPK5u2Vt1wWxrpo+mZkCA2fFJuKwvjdcPFt4X04KSRmBQdnL/qVw==}
 
   '@glimdown/lezer-glimmer-expression@2.0.4':
     resolution: {integrity: sha512-wqYa/YPM1U2LLZMOkBMvt90utr+voV9TdP+oCkC/VoOvdQE671sNw3iszr60v2qyqz7bmDu2wGD9bjK58ykG0g==}
@@ -3899,32 +3896,16 @@ packages:
   cloneable-readable@1.1.3:
     resolution: {integrity: sha512-2EF8zTQOxYq70Y4XKtorQupqF0m49MBz2/yf5Bj+MHjvpG3Hy7sImifnqD6UA+TKYxeSV+u6qqQPawN5UvnpKQ==}
 
-  codemirror-lang-glimdown@2.0.4:
-    resolution: {integrity: sha512-QPle4W828hgA5GKsLlB9q0K/tf9FOt+qVSZqgE07XGxxtCoZLBhTvotQGQayIVSXPdJeDmBVPacZ0MthaZCXVw==}
-    peerDependencies:
-      '@codemirror/state': ^6.3.3
-      '@codemirror/view': ^6.22.3
-
   codemirror-lang-glimdown@2.0.5:
     resolution: {integrity: sha512-+85Sopy2iRAPt0sUcEWtDPztFsNWkYvoOhm1mzaqvnRh3muoHBHrlSqc/DCqIl4+yM1tFJ+CiTIEI1ntjnLBxw==}
     peerDependencies:
       '@codemirror/state': ^6.3.3
       '@codemirror/view': 6.39.12
 
-  codemirror-lang-glimmer-js@2.0.4:
-    resolution: {integrity: sha512-43IzgHUNFMHxZOkWSk2qeAr0sP3pfAm/LfIQk5lj/gvc08CH3K3omV/4uRTFc/qsdl7d4kTXbfU6PqjT4i70qA==}
-    peerDependencies:
-      '@codemirror/view': ^6.22.3
-
   codemirror-lang-glimmer-js@2.0.5:
     resolution: {integrity: sha512-CmD/0jYXSuCKKavvP43bWDzIYa/WOgfcAjjvKT7aadj3Gqt3R/iE00ZkmPCx1D+IXQpoXVbLtd5++d7e24TbyQ==}
     peerDependencies:
       '@codemirror/view': 6.39.12
-
-  codemirror-lang-glimmer@2.0.4:
-    resolution: {integrity: sha512-HaS43Zwrh9MsK6OBR6Y1XnZ5jelRwtjdZnqk1LDtqW0lVxEtnhG8PQSpnd7GjHhA/Sdp7Xiq7TW2LeeyVNcMrA==}
-    peerDependencies:
-      '@lezer/common': ^1.1.2
 
   codemirror-lang-glimmer@2.0.5:
     resolution: {integrity: sha512-cktcfPtCit2Ubv4qlfVrpvUIBv9ZZwP+//lNt372IzQANj7njLsTmbPYT3nKooWFSOj36MZAM3e9cYpW+KDlkA==}
@@ -4216,9 +4197,6 @@ packages:
 
   content-tag@3.1.3:
     resolution: {integrity: sha512-4Kiv9mEroxuMXfWUNUHcljVJgxThCNk7eEswdHMXdzJnkBBaYDqDwzHkoh3F74JJhfU3taJOsgpR6oEGIDg17g==}
-
-  content-tag@4.2.0:
-    resolution: {integrity: sha512-f/o+F3qSa4gg23I7RWy6cMDxP2nPo99YWusxw2bjne7ZC6Acqqf4uB/+87AekOq1ehTocHH7b7nMd2X4S3NHVw==}
 
   content-tag@4.3.0:
     resolution: {integrity: sha512-SJEtsq8d2OyV/uzv0L48yEbsAL62HOfHg+t2pq3c86Xess39ujW+Uf/zO0Lec4Ny0wwbcxCLPcs99ZYA/Fv1QQ==}
@@ -5946,8 +5924,8 @@ packages:
     resolution: {integrity: sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==}
     engines: {node: '>=0.10.0'}
 
-  kolay@6.0.1:
-    resolution: {integrity: sha512-SO3F1DA3alC/GhrJc/LNw8IN3kp644uAgKtRenSZN9Pbh9G1+788EhPjIKloopqQ61Q+q46ofAyZCQOsYMZ7Vw==}
+  kolay@6.0.2:
+    resolution: {integrity: sha512-iomAqU75+Xhy9gYHW8I1vw4bVSP9rrQeSevuveWRXYX6mQGCPlBftgFzsF5nvCI2YSBZoum/81pGYzY3Adq4dQ==}
     engines: {node: '>= 18'}
 
   kuler@2.0.0:
@@ -5976,9 +5954,6 @@ packages:
   levn@0.4.1:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
-
-  lezer-glimmer@2.0.3:
-    resolution: {integrity: sha512-f8iv3pfuQmhUxa6csy6YX8aLBtaqh0ImfER1k7jjT4/QCRi5ZnFQTLaZOkUbwuPy0BGrmSoCvXGChODFgQsaCw==}
 
   lezer-glimmer@2.0.4:
     resolution: {integrity: sha512-H7BCQzbSitCw1KFwyND9tNbwkkRYG9hdKjc8eU+uKv7bJNQuI+Mm1H7XqBFsxJKHB8MG9tiOtq6hiID6YxVmTQ==}
@@ -6145,10 +6120,6 @@ packages:
     resolution: {integrity: sha512-NeXtgpIK6jBciHTm9UhiPnyHDdqyVIdRPJ+KdQtZaf/wR74gvhCNbw5li4TYsxRp5u3ZoHEF4DwpECeZqyCw+w==}
     peerDependencies:
       markdown-it: '>= 13.0.0'
-
-  markdown-it@14.3.2:
-    resolution: {integrity: sha512-sHHjZ5fJKlgrG4qns2YwVcdNep35h5fERrfkD2YNsb9UFk0UIHarbiTaHKVMlPuWAoiilyK8Fv/jAm11slsY7Q==}
-    hasBin: true
 
   markdown-it@14.3.3:
     resolution: {integrity: sha512-L//tDAkjTjJCU6pBUSBTgs3Kg4InVaZuUZog/b6V12UKhcDQ7S78877ibbCanRExwPuYP1CZD7Gd2dxSy1GXRg==}
@@ -6882,11 +6853,6 @@ packages:
 
   react-is@17.0.2:
     resolution: {integrity: sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w==}
-
-  reactiveweb@1.9.3:
-    resolution: {integrity: sha512-RG7UVwn8EcokVfHFMi4G/v8Zw/ny5Myy/gZ6ywDnChL7gH1wmNuLHxwhps/BHewYz4Rw89rEMUtY21ddipynhQ==}
-    peerDependencies:
-      '@ember/test-waiters': '>= 3.1.0'
 
   reactiveweb@1.9.4:
     resolution: {integrity: sha512-t0a4uIDCQ8/Mo+dv48ZLXlH83yDOCz1UaqEjS4kZcaipyLVuxFhDH5ox2s3Q1Mp+BTWoPslsJvSkoOXN8wcSMA==}
@@ -10802,11 +10768,6 @@ snapshots:
       '@shikijs/types': 3.23.0
       '@shikijs/vscode-textmate': 10.1.0
 
-  '@glimdown/lezer-glimmer-expression@2.0.3':
-    dependencies:
-      '@lezer/highlight': 1.2.5
-      '@lezer/lr': 1.4.10
-
   '@glimdown/lezer-glimmer-expression@2.0.4':
     dependencies:
       '@lezer/highlight': 1.2.5
@@ -13017,31 +12978,6 @@ snapshots:
       process-nextick-args: 2.0.1
       readable-stream: 2.3.8
 
-  codemirror-lang-glimdown@2.0.4(@codemirror/autocomplete@6.20.3)(@codemirror/lang-css@6.3.1)(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.43.13):
-    dependencies:
-      '@codemirror/lang-html': 6.4.12
-      '@codemirror/lang-javascript': 6.2.5
-      '@codemirror/lang-markdown': 6.5.2
-      '@codemirror/lang-vue': 0.1.3
-      '@codemirror/lang-yaml': 6.1.3
-      '@codemirror/language-data': 6.5.2
-      '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.13
-      '@lezer/common': 1.5.3
-      '@lezer/highlight': 1.2.5
-      '@lezer/html': 1.3.13
-      '@lezer/javascript': 1.5.5
-      '@lezer/lr': 1.4.10
-      '@lezer/markdown': 1.7.2
-      '@replit/codemirror-lang-svelte': 6.0.0(@codemirror/autocomplete@6.20.3)(@codemirror/lang-css@6.3.1)(@codemirror/lang-html@6.4.12)(@codemirror/lang-javascript@6.2.5)(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)(@lezer/common@1.5.3)(@lezer/highlight@1.2.5)(@lezer/javascript@1.5.5)(@lezer/lr@1.4.10)
-      codemirror-lang-glimmer: 2.0.4(@lezer/common@1.5.3)
-      codemirror-lang-glimmer-js: 2.0.4(@codemirror/view@6.43.13)(@lezer/common@1.5.3)
-      codemirror-lang-mermaid: 0.5.0
-    transitivePeerDependencies:
-      - '@codemirror/autocomplete'
-      - '@codemirror/lang-css'
-      - '@codemirror/language'
-
   codemirror-lang-glimdown@2.0.5(@codemirror/autocomplete@6.20.3)(@codemirror/lang-css@6.3.1)(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.39.12):
     dependencies:
       '@codemirror/lang-html': 6.4.12
@@ -13067,19 +13003,30 @@ snapshots:
       - '@codemirror/lang-css'
       - '@codemirror/language'
 
-  codemirror-lang-glimmer-js@2.0.4(@codemirror/view@6.43.13)(@lezer/common@1.5.3):
+  codemirror-lang-glimdown@2.0.5(@codemirror/autocomplete@6.20.3)(@codemirror/lang-css@6.3.1)(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.43.13):
     dependencies:
-      '@codemirror/lang-css': 6.3.1
       '@codemirror/lang-html': 6.4.12
       '@codemirror/lang-javascript': 6.2.5
-      '@codemirror/language': 6.12.4
+      '@codemirror/lang-markdown': 6.5.2
+      '@codemirror/lang-vue': 0.1.3
+      '@codemirror/lang-yaml': 6.1.3
+      '@codemirror/language-data': 6.5.2
+      '@codemirror/state': 6.7.6
       '@codemirror/view': 6.43.13
+      '@lezer/common': 1.5.3
       '@lezer/highlight': 1.2.5
+      '@lezer/html': 1.3.13
       '@lezer/javascript': 1.5.5
       '@lezer/lr': 1.4.10
-      codemirror-lang-glimmer: 2.0.4(@lezer/common@1.5.3)
+      '@lezer/markdown': 1.7.2
+      '@replit/codemirror-lang-svelte': 6.0.0(@codemirror/autocomplete@6.20.3)(@codemirror/lang-css@6.3.1)(@codemirror/lang-html@6.4.12)(@codemirror/lang-javascript@6.2.5)(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)(@lezer/common@1.5.3)(@lezer/highlight@1.2.5)(@lezer/javascript@1.5.5)(@lezer/lr@1.4.10)
+      codemirror-lang-glimmer: 2.0.5(@lezer/common@1.5.3)
+      codemirror-lang-glimmer-js: 2.0.5(@codemirror/view@6.43.13)(@lezer/common@1.5.3)
+      codemirror-lang-mermaid: 0.5.0
     transitivePeerDependencies:
-      - '@lezer/common'
+      - '@codemirror/autocomplete'
+      - '@codemirror/lang-css'
+      - '@codemirror/language'
 
   codemirror-lang-glimmer-js@2.0.5(@codemirror/view@6.39.12)(@lezer/common@1.5.3):
     dependencies:
@@ -13095,21 +13042,19 @@ snapshots:
     transitivePeerDependencies:
       - '@lezer/common'
 
-  codemirror-lang-glimmer@2.0.4(@lezer/common@1.5.3):
+  codemirror-lang-glimmer-js@2.0.5(@codemirror/view@6.43.13)(@lezer/common@1.5.3):
     dependencies:
-      '@codemirror/autocomplete': 6.20.0
       '@codemirror/lang-css': 6.3.1
       '@codemirror/lang-html': 6.4.12
       '@codemirror/lang-javascript': 6.2.5
-      '@codemirror/state': 6.7.6
+      '@codemirror/language': 6.12.4
       '@codemirror/view': 6.43.13
-      '@glimdown/lezer-glimmer-expression': 2.0.3
-      '@lezer/common': 1.5.3
       '@lezer/highlight': 1.2.5
-      '@lezer/html': 1.3.13
       '@lezer/javascript': 1.5.5
       '@lezer/lr': 1.4.10
-      lezer-glimmer: 2.0.3
+      codemirror-lang-glimmer: 2.0.5(@lezer/common@1.5.3)
+    transitivePeerDependencies:
+      - '@lezer/common'
 
   codemirror-lang-glimmer@2.0.5(@lezer/common@1.5.3):
     dependencies:
@@ -13287,8 +13232,6 @@ snapshots:
   content-disposition@2.0.1: {}
 
   content-tag@3.1.3: {}
-
-  content-tag@4.2.0: {}
 
   content-tag@4.3.0: {}
 
@@ -14060,7 +14003,7 @@ snapshots:
     dependencies:
       '@babel/runtime': 7.29.14
       '@ember/test-waiters': 4.1.2(supports-color@11.0.0)
-      '@embroider/addon-shim': 1.10.3(supports-color@11.0.0)
+      '@embroider/addon-shim': 1.11.0
       '@floating-ui/dom': 1.8.0
       '@glimmer/component': 2.2.1(supports-color@11.0.0)
       decorator-transforms: 2.3.2(@babel/core@8.1.8)
@@ -15554,7 +15497,7 @@ snapshots:
 
   kind-of@6.0.3: {}
 
-  kolay@6.0.1(patch_hash=7e6fb9fd4a66dfb99916ac9ed5c7ac0542ae5294780929714b4bd194b5bf5874)(@babel/core@8.1.8)(@codemirror/lang-css@6.3.1)(@ember/test-helpers@5.8.1(@babel/core@8.1.8)(supports-color@11.0.0))(@lezer/javascript@1.5.5)(@lezer/lr@1.4.10)(rolldown@1.5.1)(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.3)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.2)(yaml@2.9.1)):
+  kolay@6.0.2(patch_hash=7e6fb9fd4a66dfb99916ac9ed5c7ac0542ae5294780929714b4bd194b5bf5874)(@babel/core@8.1.8)(@codemirror/lang-css@6.3.1)(@ember/test-helpers@5.8.1(@babel/core@8.1.8)(supports-color@11.0.0))(@lezer/javascript@1.5.5)(@lezer/lr@1.4.10)(rolldown@1.5.1)(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.3)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.2)(yaml@2.9.1)):
     dependencies:
       '@11ty/gray-matter': 3.0.0
       '@ember/test-waiters': 4.1.2(supports-color@11.0.0)
@@ -15562,7 +15505,7 @@ snapshots:
       '@glint/template': 1.11.2
       change-case: 5.4.4
       common-tags: 1.8.2
-      content-tag: 4.2.0
+      content-tag: 4.3.0
       decorator-transforms: 2.4.0(@babel/core@8.1.8)
       ember-modifier: 4.3.0(@babel/core@8.1.8)(supports-color@11.0.0)
       ember-primitives: 0.63.1(@babel/core@8.1.8)(@ember/test-helpers@5.8.1(@babel/core@8.1.8)(supports-color@11.0.0))(@ember/test-waiters@4.1.2(supports-color@11.0.0))(@glimmer/component@2.2.1(supports-color@11.0.0))(@glint/template@1.11.2)(ember-modifier@4.3.0(@babel/core@8.1.8)(supports-color@11.0.0))(ember-resources@7.1.0(@glimmer/component@2.2.1(supports-color@11.0.0))(@glint/template@1.11.2)(supports-color@11.0.0))(supports-color@11.0.0)
@@ -15572,7 +15515,7 @@ snapshots:
       json5: 2.2.3
       lilconfig: 3.1.3
       package-up: 5.0.0
-      reactiveweb: 1.9.3(@babel/core@8.1.8)(@ember/test-waiters@4.1.2(supports-color@11.0.0))(@glimmer/component@2.2.1(supports-color@11.0.0))(@glint/template@1.11.2)(supports-color@11.0.0)
+      reactiveweb: 1.9.4(@babel/core@8.1.8)(@ember/test-waiters@4.1.2(supports-color@11.0.0))(@glimmer/component@2.2.1(supports-color@11.0.0))(@glint/template@1.11.2)(supports-color@11.0.0)
       rehype-raw: 7.0.0
       rehype-stringify: 10.0.1
       remark-frontmatter: 5.0.0(supports-color@11.0.0)
@@ -15631,15 +15574,6 @@ snapshots:
     dependencies:
       prelude-ls: 1.2.1
       type-check: 0.4.0
-
-  lezer-glimmer@2.0.3:
-    dependencies:
-      '@glimdown/lezer-glimmer-expression': 2.0.3
-      '@lezer/common': 1.5.3
-      '@lezer/highlight': 1.2.5
-      '@lezer/html': 1.3.13
-      '@lezer/javascript': 1.5.5
-      '@lezer/lr': 1.4.10
 
   lezer-glimmer@2.0.4:
     dependencies:
@@ -15782,15 +15716,6 @@ snapshots:
       cli-table: 0.3.11
       lodash.merge: 4.6.2
       markdown-it: 14.3.3
-
-  markdown-it@14.3.2:
-    dependencies:
-      argparse: 2.0.1
-      entities: 4.5.0
-      linkify-it: 5.0.2
-      mdurl: 2.1.0
-      punycode.js: 2.3.1
-      uc.micro: 2.1.0
 
   markdown-it@14.3.3:
     dependencies:
@@ -16684,18 +16609,6 @@ snapshots:
 
   react-is@17.0.2: {}
 
-  reactiveweb@1.9.3(@babel/core@8.1.8)(@ember/test-waiters@4.1.2(supports-color@11.0.0))(@glimmer/component@2.2.1(supports-color@11.0.0))(@glint/template@1.11.2)(supports-color@11.0.0):
-    dependencies:
-      '@ember/test-waiters': 4.1.2(supports-color@11.0.0)
-      '@embroider/addon-shim': 1.10.3(supports-color@11.0.0)
-      decorator-transforms: 2.4.0(@babel/core@8.1.8)
-      ember-resources: 7.1.0(@glimmer/component@2.2.1(supports-color@11.0.0))(@glint/template@1.11.2)(supports-color@11.0.0)
-    transitivePeerDependencies:
-      - '@babel/core'
-      - '@glimmer/component'
-      - '@glint/template'
-      - supports-color
-
   reactiveweb@1.9.4(@babel/core@8.1.8)(@ember/test-waiters@4.1.2(supports-color@11.0.0))(@glimmer/component@2.2.1(supports-color@11.0.0))(@glint/template@1.11.2)(supports-color@11.0.0):
     dependencies:
       '@ember/test-waiters': 4.1.2(supports-color@11.0.0)
@@ -16880,9 +16793,9 @@ snapshots:
       '@replit/codemirror-lang-svelte': 6.0.0(@codemirror/autocomplete@6.20.3)(@codemirror/lang-css@6.3.1)(@codemirror/lang-html@6.4.12)(@codemirror/lang-javascript@6.2.5)(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)(@lezer/common@1.5.3)(@lezer/highlight@1.2.5)(@lezer/javascript@1.5.5)(@lezer/lr@1.4.10)
       '@shikijs/rehype': 3.23.0
       codemirror: 6.0.2
-      codemirror-lang-glimdown: 2.0.4(@codemirror/autocomplete@6.20.3)(@codemirror/lang-css@6.3.1)(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)
-      codemirror-lang-glimmer: 2.0.4(@lezer/common@1.5.3)
-      codemirror-lang-glimmer-js: 2.0.4(@codemirror/view@6.43.13)(@lezer/common@1.5.3)
+      codemirror-lang-glimdown: 2.0.5(@codemirror/autocomplete@6.20.3)(@codemirror/lang-css@6.3.1)(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)
+      codemirror-lang-glimmer: 2.0.5(@lezer/common@1.5.3)
+      codemirror-lang-glimmer-js: 2.0.5(@codemirror/view@6.43.13)(@lezer/common@1.5.3)
       codemirror-lang-mermaid: 0.5.0
       codemirror-languageserver: 1.22.1(@codemirror/autocomplete@6.20.3)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)
       comlink: 4.4.2
@@ -16903,7 +16816,7 @@ snapshots:
       resolve.imports: 2.0.4
       tarparser: 0.0.5
       unified: 11.0.5
-      unist-util-visit: 5.1.0
+      unist-util-visit: 5.2.0
       vfile: 6.0.3
     transitivePeerDependencies:
       - '@codemirror/lang-css'
@@ -17952,7 +17865,7 @@ snapshots:
     dependencies:
       '@gerrit0/mini-shiki': 3.23.0
       lunr: 2.3.9
-      markdown-it: 14.3.2
+      markdown-it: 14.3.3
       minimatch: 10.2.6
       typescript: 6.0.3
       yaml: 2.9.1
