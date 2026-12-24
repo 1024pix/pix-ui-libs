@@ -3,7 +3,7 @@
 # Versions kept in sync with package.json (`packageManager`, `engines.node`) by Renovate,
 # through the `customManagers:dockerfileVersions` preset (see renovate.json).
 # renovate: datasource=npm depName=pnpm
-ARG PNPM_VERSION=12.30.0
+ARG PNPM_VERSION=12.30.1
 
 FROM ghcr.io/pnpm/pnpm:${PNPM_VERSION} AS base
 # renovate: datasource=node-version depName=node
