@@ -1,5 +1,15 @@
 # @1024pix/ember-nebulix
 
+## 1.7.0
+
+### Minor Changes
+
+- [#193](https://github.com/1024pix/pix-ui-libs/pull/193) [`77bc619`](https://github.com/1024pix/pix-ui-libs/commit/77bc61985db774922ed2d2b18e4982a2d413045b) - PixCheckbox : Improve a11y for errors displayed
+
+### Patch Changes
+
+- [#524](https://github.com/1024pix/pix-ui-libs/pull/524) [`7a27182`](https://github.com/1024pix/pix-ui-libs/commit/7a27182157ebe8d902f5693d6c7053e45b0bc95a) - Bugfix: Add a vertical-align property on Pix Icon to center it vertically
+
 ## 1.6.0
 
 ### Minor Changes
