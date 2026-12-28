@@ -391,8 +391,8 @@ importers:
         specifier: 8.2.6
         version: 8.2.6(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))
       globals:
-        specifier: 17.15.0
-        version: 17.15.0
+        specifier: 17.15.1
+        version: 17.15.1
       prettier:
         specifier: 3.10.3
         version: 3.10.3
@@ -509,8 +509,8 @@ importers:
         specifier: 5.5.7
         version: 5.5.7(@types/eslint@8.56.12)(eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0)))(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(prettier@3.10.3)
       globals:
-        specifier: 17.15.0
-        version: 17.15.0
+        specifier: 17.15.1
+        version: 17.15.1
       prettier:
         specifier: 3.10.3
         version: 3.10.3
@@ -671,8 +671,8 @@ importers:
         specifier: 8.2.6
         version: 8.2.6(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))
       globals:
-        specifier: 17.15.0
-        version: 17.15.0
+        specifier: 17.15.1
+        version: 17.15.1
       prettier:
         specifier: 3.10.3
         version: 3.10.3
@@ -5463,8 +5463,8 @@ packages:
     resolution: {integrity: sha512-7ACyT3wmyp3I61S4fG682L0VA2RGD9otkqGJIwNUMF1SWUombIIk+af1unuDYgMm082aHYwD+mzJvv9Iu8dsgg==}
     engines: {node: '>=18'}
 
-  globals@17.15.0:
-    resolution: {integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==}
+  globals@17.15.1:
+    resolution: {integrity: sha512-F38EYmQkyFjZRJYF47oJBW7OrGX7bwqDeMJVty5FjcsaP7yxt32w+cx+4unNrLBwfkGTiyDu1S+cHj+/ZL+7gQ==}
     engines: {node: '>=18'}
 
   globalyzer@0.1.0:
@@ -14975,7 +14975,7 @@ snapshots:
 
   globals@15.15.0: {}
 
-  globals@17.15.0: {}
+  globals@17.15.1: {}
 
   globalyzer@0.1.0: {}
 
