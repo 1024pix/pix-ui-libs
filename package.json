@@ -17,7 +17,9 @@
     "lint": "pnpm -r lint",
     "lint:fix": "pnpm -r lint:fix",
     "test": "pnpm build && pnpm --filter test-app --filter docs-app test",
-    "ci:publish": "pnpm publish -r --access=public"
+    "ci:publish": "pnpm publish -r --access=public",
+    "check:styles-changeset": "node scripts/check-styles-changeset/index.mjs",
+    "test:scripts": "node --test \"scripts/**/*.test.mjs\""
   },
   "devDependencies": {
     "@changesets/changelog-github": "2.0.1",
