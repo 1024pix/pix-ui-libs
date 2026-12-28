@@ -6,8 +6,15 @@
 
 export const STYLES_PACKAGE = '@1024pix/nebulix-styles';
 
-/** Directories whose content ends up in the framework packages' builds. */
-export const SHIPPED_STYLES_PATHS = ['core/nebulix-styles/src/', 'core/nebulix-styles/assets/'];
+/**
+ * Directories whose content ends up in the framework packages' builds. The icon
+ * sprite and map are not committed: they are generated from `generate-svg-sprite`.
+ */
+export const SHIPPED_STYLES_PATHS = [
+  'core/nebulix-styles/src/',
+  'core/nebulix-styles/assets/',
+  'core/nebulix-styles/tooling/generate-svg-sprite/',
+];
 
 const MAX_LISTED_FILES = 10;
 
