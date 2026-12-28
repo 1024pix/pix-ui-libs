@@ -23,18 +23,19 @@ function changeset(id, ...names) {
 }
 
 describe('shippedStylesChanges', function () {
-  it('keeps the sources and assets of the styles package only', function () {
+  it('keeps the sources, assets and icons of the styles package only', function () {
     const changes = shippedStylesChanges([
       'core/nebulix-styles/src/components/actions/pix-button.scss',
-      'core/nebulix-styles/assets/svg/pix-sprite.svg',
+      'core/nebulix-styles/assets/fonts/Nunito/Nunito-Bold.woff2',
       'core/nebulix-styles/README.md',
-      'core/nebulix-styles/tooling/generate-svg-sprite/svgo.config.js',
+      'core/nebulix-styles/tooling/generate-svg-sprite/icons/ticket/default.svg',
       'ember/nebulix/src/index.js',
     ]);
 
     assert.deepEqual(changes, [
       'core/nebulix-styles/src/components/actions/pix-button.scss',
-      'core/nebulix-styles/assets/svg/pix-sprite.svg',
+      'core/nebulix-styles/assets/fonts/Nunito/Nunito-Bold.woff2',
+      'core/nebulix-styles/tooling/generate-svg-sprite/icons/ticket/default.svg',
     ]);
   });
 });
