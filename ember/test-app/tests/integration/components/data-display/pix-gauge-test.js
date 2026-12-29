@@ -2,9 +2,79 @@ import { render } from '@1024pix/ember-testing-library';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
+import sinon from 'sinon';
 
 module('Integration | Component | pix-gauge', function (hooks) {
   setupRenderingTest(hooks);
+
+  module('@label', function (hooks) {
+    let warnStub;
+
+    hooks.beforeEach(function () {
+      warnStub = sinon.stub(console, 'warn');
+    });
+
+    hooks.afterEach(function () {
+      warnStub.restore();
+    });
+
+    test('it warns when @label is missing', async function (assert) {
+      // when
+      await render(hbs`<PixGauge @reachedLevel={{1}} @maxLevel={{3}} />`);
+
+      // then
+      assert.ok(warnStub.calledWithExactly('WARNING: PixGauge: @label must be defined'));
+    });
+
+    test('it does not warn when @label is defined', async function (assert) {
+      // when
+      await render(hbs`<PixGauge @label='Niveau atteint' @reachedLevel={{1}} @maxLevel={{3}} />`);
+
+      // then
+      assert.notOk(warnStub.calledWithExactly('WARNING: PixGauge: @label must be defined'));
+    });
+  });
+
+  module('@reachedLevel and @maxLevel', function (hooks) {
+    const reachedLevelWarning = 'WARNING: PixGauge: @reachedLevel must be between 0 and 8';
+    const maxLevelWarning = 'WARNING: PixGauge: @maxLevel must be between 1 and 8';
+    let warnStub;
+
+    hooks.beforeEach(function () {
+      warnStub = sinon.stub(console, 'warn');
+    });
+
+    hooks.afterEach(function () {
+      warnStub.restore();
+    });
+
+    test('it does not warn when levels are within range', async function (assert) {
+      // when
+      await render(hbs`<PixGauge @label='Niveau atteint' @reachedLevel={{0}} @maxLevel={{8}} />`);
+
+      // then
+      assert.notOk(warnStub.calledWithExactly(reachedLevelWarning));
+      assert.notOk(warnStub.calledWithExactly(maxLevelWarning));
+    });
+
+    test('it warns when levels are above range', async function (assert) {
+      // when
+      await render(hbs`<PixGauge @label='Niveau atteint' @reachedLevel={{9}} @maxLevel={{9}} />`);
+
+      // then
+      assert.ok(warnStub.calledWithExactly(reachedLevelWarning));
+      assert.ok(warnStub.calledWithExactly(maxLevelWarning));
+    });
+
+    test('it warns when levels are below range', async function (assert) {
+      // when
+      await render(hbs`<PixGauge @label='Niveau atteint' @reachedLevel={{-1}} @maxLevel={{0}} />`);
+
+      // then
+      assert.ok(warnStub.calledWithExactly(reachedLevelWarning));
+      assert.ok(warnStub.calledWithExactly(maxLevelWarning));
+    });
+  });
 
   module('Big mode', function () {
     test('it renders the correct visual for average and max levels', async function (assert) {
@@ -78,6 +148,16 @@ module('Integration | Component | pix-gauge', function (hooks) {
       assert.notOk(screen.queryByLabelText('1'));
       assert.notOk(screen.queryByLabelText('3'));
     });
+
+    test('it does not set a viewBox', async function (assert) {
+      // when
+      const screen = await render(
+        hbs`<PixGauge @label='Niveau atteint' @reachedLevel={{1}} @maxLevel={{3}} />`,
+      );
+
+      // then
+      assert.dom(screen.getByRole('progressbar')).doesNotHaveAttribute('viewBox');
+    });
   });
   module('Small mode', function () {
     test('it renders the correct visual for average and max levels', async function (assert) {
@@ -128,6 +208,16 @@ module('Integration | Component | pix-gauge', function (hooks) {
       assert.notOk(screen.queryByText('3'));
       assert.notOk(screen.queryByLabelText('novice'));
       assert.notOk(screen.queryByLabelText('expert'));
+    });
+
+    test('it sets a numeric viewBox', async function (assert) {
+      // when
+      const screen = await render(
+        hbs`<PixGauge @label='Niveau atteint' @isSmall={{true}} @reachedLevel={{1}} @maxLevel={{3}} />`,
+      );
+
+      // then
+      assert.dom(screen.getByRole('progressbar')).hasAttribute('viewBox', '0 22 200 32');
     });
   });
 });
