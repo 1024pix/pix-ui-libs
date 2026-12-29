@@ -56,11 +56,9 @@ export default class PixGauge extends Component {
   get maxLevelPercentage() {
     return this.maxLevel / 8;
   }
+
   get viewBox() {
-    if (this.args.isSmall) {
-      return '0 22 200 32';
-    }
-    return '0 0 100% 70';
+    return this.args.isSmall ? '0 22 200 32' : undefined;
   }
 
   get reachedLevelPercentage() {

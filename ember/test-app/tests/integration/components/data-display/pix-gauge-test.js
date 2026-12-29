@@ -78,6 +78,16 @@ module('Integration | Component | pix-gauge', function (hooks) {
       assert.notOk(screen.queryByLabelText('1'));
       assert.notOk(screen.queryByLabelText('3'));
     });
+
+    test('it does not set a viewBox', async function (assert) {
+      // when
+      const screen = await render(
+        hbs`<PixGauge @label='Niveau atteint' @reachedLevel={{1}} @maxLevel={{3}} />`,
+      );
+
+      // then
+      assert.dom(screen.getByRole('progressbar')).doesNotHaveAttribute('viewBox');
+    });
   });
   module('Small mode', function () {
     test('it renders the correct visual for average and max levels', async function (assert) {
@@ -128,6 +138,16 @@ module('Integration | Component | pix-gauge', function (hooks) {
       assert.notOk(screen.queryByText('3'));
       assert.notOk(screen.queryByLabelText('novice'));
       assert.notOk(screen.queryByLabelText('expert'));
+    });
+
+    test('it sets a numeric viewBox', async function (assert) {
+      // when
+      const screen = await render(
+        hbs`<PixGauge @label='Niveau atteint' @isSmall={{true}} @reachedLevel={{1}} @maxLevel={{3}} />`,
+      );
+
+      // then
+      assert.dom(screen.getByRole('progressbar')).hasAttribute('viewBox', '0 22 200 32');
     });
   });
 });
