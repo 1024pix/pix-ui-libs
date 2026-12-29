@@ -35,6 +35,47 @@ module('Integration | Component | pix-gauge', function (hooks) {
     });
   });
 
+  module('@reachedLevel and @maxLevel', function (hooks) {
+    const reachedLevelWarning = 'WARNING: PixGauge: @reachedLevel must be between 0 and 8';
+    const maxLevelWarning = 'WARNING: PixGauge: @maxLevel must be between 1 and 8';
+    let warnStub;
+
+    hooks.beforeEach(function () {
+      warnStub = sinon.stub(console, 'warn');
+    });
+
+    hooks.afterEach(function () {
+      warnStub.restore();
+    });
+
+    test('it does not warn when levels are within range', async function (assert) {
+      // when
+      await render(hbs`<PixGauge @label='Niveau atteint' @reachedLevel={{0}} @maxLevel={{8}} />`);
+
+      // then
+      assert.notOk(warnStub.calledWithExactly(reachedLevelWarning));
+      assert.notOk(warnStub.calledWithExactly(maxLevelWarning));
+    });
+
+    test('it warns when levels are above range', async function (assert) {
+      // when
+      await render(hbs`<PixGauge @label='Niveau atteint' @reachedLevel={{9}} @maxLevel={{9}} />`);
+
+      // then
+      assert.ok(warnStub.calledWithExactly(reachedLevelWarning));
+      assert.ok(warnStub.calledWithExactly(maxLevelWarning));
+    });
+
+    test('it warns when levels are below range', async function (assert) {
+      // when
+      await render(hbs`<PixGauge @label='Niveau atteint' @reachedLevel={{-1}} @maxLevel={{0}} />`);
+
+      // then
+      assert.ok(warnStub.calledWithExactly(reachedLevelWarning));
+      assert.ok(warnStub.calledWithExactly(maxLevelWarning));
+    });
+  });
+
   module('Big mode', function () {
     test('it renders the correct visual for average and max levels', async function (assert) {
       // when

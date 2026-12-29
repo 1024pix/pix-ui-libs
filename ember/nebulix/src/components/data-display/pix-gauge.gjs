@@ -30,7 +30,7 @@ export default class PixGauge extends Component {
   get reachedLevel() {
     warn(
       'PixGauge: @reachedLevel must be between 0 and 8',
-      this.args.reachedLevel <= 8 || this.args.reachedLevel >= 0,
+      this.args.reachedLevel >= 0 && this.args.reachedLevel <= 8,
       {
         id: 'pix-ui.gauge.reachedLevel.not-defined',
       },
@@ -41,7 +41,7 @@ export default class PixGauge extends Component {
   get maxLevel() {
     warn(
       'PixGauge: @maxLevel must be between 1 and 8',
-      this.args.maxLevel <= 8 || this.args.maxLevel >= 1,
+      this.args.maxLevel >= 1 && this.args.maxLevel <= 8,
       {
         id: 'pix-ui.gauge.maxLevel.not-defined',
       },
