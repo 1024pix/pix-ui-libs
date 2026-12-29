@@ -1,5 +1,28 @@
 # @1024pix/ember-nebulix
 
+## 1.7.0
+
+### Minor Changes
+
+- [#193](https://github.com/1024pix/pix-ui-libs/pull/193) [`77bc619`](https://github.com/1024pix/pix-ui-libs/commit/77bc61985db774922ed2d2b18e4982a2d413045b) - PixCheckbox : Improve a11y for errors displayed
+
+### Patch Changes
+
+- [#459](https://github.com/1024pix/pix-ui-libs/pull/459) [`766a8cf`](https://github.com/1024pix/pix-ui-libs/commit/766a8cf691bd6b12e83f0debbbc87563968e2880) - The icon sprite and the icon map are now generated at build time, from one folder per icon.
+  
+  No change for apps using `<PixIcon>`. The symbol ids of `pix-sprite.svg` are now the icon names: apps referencing the sprite directly must update the ids that differed (e.g. `#arrowDown` → `#arrowBottom`, `#closeCircle` → `#cancel`, `#heart` → `#favorite`), including their `_plain` variants.
+
+- [#458](https://github.com/1024pix/pix-ui-libs/pull/458) [`4bfd39a`](https://github.com/1024pix/pix-ui-libs/commit/4bfd39a59742cc565d2c76527a30bdc1b07f6094) - Styles, fonts, icon sprite and icon map now come from the internal `@1024pix/nebulix-styles` workspace package, shared with future framework bindings, and are embedded in this package at build time.
+  
+  No change for apps: the Sass is still published under `dist/styles` (existing `loadPaths` and `@use 'nebulix-styles'` keep working), and fonts and the icon sprite are still served under `/@1024pix/nebulix-ember/…`.
+
+- [#580](https://github.com/1024pix/pix-ui-libs/pull/580) [`1ba175d`](https://github.com/1024pix/pix-ui-libs/commit/1ba175dc4296e76a9fa236362e5727abe314a308) - PixGauge :
+  Remove the invalid `viewBox` set on the default version, which raised an error in the browser console.
+  Warn when `@label` is missing instead of when it is defined.
+  Warn when `@reachedLevel` is not between 0 and 8 or `@maxLevel` is not between 1 and 8.
+
+- [#524](https://github.com/1024pix/pix-ui-libs/pull/524) [`7a27182`](https://github.com/1024pix/pix-ui-libs/commit/7a27182157ebe8d902f5693d6c7053e45b0bc95a) - Bugfix: Add a vertical-align property on Pix Icon to center it vertically
+
 ## 1.6.0
 
 ### Minor Changes
