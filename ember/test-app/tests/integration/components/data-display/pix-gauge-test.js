@@ -2,9 +2,38 @@ import { render } from '@1024pix/ember-testing-library';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
+import sinon from 'sinon';
 
 module('Integration | Component | pix-gauge', function (hooks) {
   setupRenderingTest(hooks);
+
+  module('@label', function (hooks) {
+    let warnStub;
+
+    hooks.beforeEach(function () {
+      warnStub = sinon.stub(console, 'warn');
+    });
+
+    hooks.afterEach(function () {
+      warnStub.restore();
+    });
+
+    test('it warns when @label is missing', async function (assert) {
+      // when
+      await render(hbs`<PixGauge @reachedLevel={{1}} @maxLevel={{3}} />`);
+
+      // then
+      assert.ok(warnStub.calledWithExactly('WARNING: PixGauge: @label must be defined'));
+    });
+
+    test('it does not warn when @label is defined', async function (assert) {
+      // when
+      await render(hbs`<PixGauge @label='Niveau atteint' @reachedLevel={{1}} @maxLevel={{3}} />`);
+
+      // then
+      assert.notOk(warnStub.calledWithExactly('WARNING: PixGauge: @label must be defined'));
+    });
+  });
 
   module('Big mode', function () {
     test('it renders the correct visual for average and max levels', async function (assert) {

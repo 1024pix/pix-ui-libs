@@ -21,7 +21,7 @@ import { eq } from 'ember-truth-helpers';
 
 export default class PixGauge extends Component {
   get label() {
-    warn('PixGauge: @label must be defined', !this.args.label, {
+    warn('PixGauge: @label must be defined', Boolean(this.args.label), {
       id: 'pix-ui.gauge.label.not-defined',
     });
     return this.args.label;
