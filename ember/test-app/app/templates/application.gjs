@@ -58,6 +58,16 @@ export default class ApplicationPage extends Component {
     };
   }
 
+  get texts() {
+    return {
+      openMenu: 'OPEN',
+      closeMenu: 'CLOSE',
+      expandNavigation: 'Expand',
+      shrinkNavigation: 'Shrink',
+      mainNavigation: 'Navigation Principale',
+    };
+  }
+
   @action
   setStructure(option) {
     this.structure = option;
@@ -75,7 +85,7 @@ export default class ApplicationPage extends Component {
       </:banner>
 
       <:navigation>
-        <PixNavigation>
+        <PixNavigation @texts={{this.texts}} @displayShrunkNavigationButton={{true}}>
           <:brand>
             <a href="/">
               <img src="/pix-orga.svg" alt="pix orga" />
