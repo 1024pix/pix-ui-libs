@@ -6,6 +6,7 @@
   // Defaults for a navigation used without PixAppLayout, which overrides them.
   --pix-navigation-color: var(--pix-neutral-0);
   --pix-navigation-text-color: var(--pix-neutral-800-inline);
+  --pix-navigation-spacing-link: var(--pix-spacing-2x);
 }
 
 .pix-navigation {
@@ -82,6 +83,7 @@
       width: 85px;
       height: 32px;
       margin: 0 auto;
+      color: currentColor;
     }
 
     @include breakpoints.device-is('tablet') {
@@ -89,8 +91,10 @@
       padding: 0;
 
       img {
-        width: auto;
-        height: 48px;
+        width: 100%;
+        height: auto;
+        max-height: 48px;
+        object-fit: contain;
       }
     }
   }
@@ -142,7 +146,7 @@
 
     @include breakpoints.device-is('tablet') {
       display: flex;
-      gap: var(--pix-spacing-2x);
+      gap: var(--pix-navigation-spacing-link);
       padding: 0;
     }
   }
@@ -262,5 +266,19 @@
   @include breakpoints.device-is('tablet') {
     visibility: visible;
     opacity: 1;
+  }
+}
+
+.pix-app-layout--primary-light {
+  .pix-navigation__brand img {
+    width: auto;
+    max-width: 100%;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  // The mobile menu of a step-by-step navigation has no footer to separate.
+  .pix-navigation__footer::before {
+    display: none;
   }
 }

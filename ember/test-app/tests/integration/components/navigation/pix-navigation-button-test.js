@@ -184,6 +184,64 @@ module('Integration | Component | pix-navigation-button', function (hooks) {
   });
 
   [
+    { step: 'past', ariaCurrent: null },
+    { step: 'current', ariaCurrent: 'step' },
+    { step: 'upcoming', ariaCurrent: null },
+  ].forEach(function ({ step, ariaCurrent }) {
+    test(`it marks the entry as a ${step} step`, async function (assert) {
+      // given
+      this.step = step;
+
+      // when
+      const screen = await render(
+        hbs`<PixNavigationButton href='#section' @icon='power' @step={{this.step}}>content</PixNavigationButton>`,
+      );
+
+      // then
+      const link = screen.getByRole('link', { name: 'content' });
+      assert.dom(link).hasClass(`pix-navigation-button--step-${step}`);
+      assert.strictEqual(link.getAttribute('aria-current'), ariaCurrent);
+    });
+  });
+
+  [
+    { step: 'past', isPlain: true },
+    { step: 'current', isPlain: true },
+    { step: 'upcoming', isPlain: false },
+  ].forEach(function ({ step, isPlain }) {
+    test(`it ${isPlain ? 'fills' : 'does not fill'} the icon of a hovered ${step} step`, async function (assert) {
+      // given
+      this.step = step;
+      const screen = await render(
+        hbs`<PixNavigationButton href='#section' @icon='signpost' @step={{this.step}}>content</PixNavigationButton>`,
+      );
+      const link = screen.getByRole('link', { name: 'content' });
+      const isIconPlain = () => link.querySelector('use').getAttribute('href').endsWith('plain');
+      assert.false(isIconPlain());
+
+      // when
+      await triggerEvent(link.parentElement, 'mouseenter');
+
+      // then
+      assert.strictEqual(isIconPlain(), isPlain);
+    });
+  });
+
+  test('it announces an upcoming step as a disabled link, without target but focusable', async function (assert) {
+    // when
+    const screen = await render(
+      hbs`<PixNavigationButton @route='hello' @icon='power' @step='upcoming'>content</PixNavigationButton>`,
+    );
+
+    // then
+    const link = screen.getByRole('link', { name: 'content' });
+    assert.dom(link).hasAttribute('aria-disabled', 'true');
+    assert.dom(link).doesNotHaveAttribute('href');
+    await focus(link);
+    assert.dom(link).isFocused();
+  });
+
+  [
     { currentRouteName: 'hello', isActive: true, ariaCurrent: 'page' },
     { currentRouteName: 'hello.child', isActive: true, ariaCurrent: 'true' },
     { currentRouteName: 'bye', isActive: false, ariaCurrent: null },

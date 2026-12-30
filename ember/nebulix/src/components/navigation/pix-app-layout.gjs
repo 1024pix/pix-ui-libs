@@ -2,7 +2,7 @@ import { warn } from '@ember/debug';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
 
-import { VARIANTS } from '../../helpers/variants.js';
+import { APP_LAYOUT_VARIANTS } from '../../helpers/variants.js';
 import onWindowResize from '../../modifiers/on-window-resize.js';
 
 /**
@@ -14,7 +14,7 @@ import onWindowResize from '../../modifiers/on-window-resize.js';
 /**
  * @typedef {object} PixAppLayoutArgs
  * @property {PixAppLayoutTexts} texts - Textes affichés par le composant. À fournir par l'application consommatrice, dans la langue de son choix. Obligatoire.
- * @property {'primary' | 'orga' | 'certif' | 'admin' | 'modulix'} [variant] - Application à laquelle la mise en page appartient, qui détermine ses couleurs. Par défaut : `primary`. La valeur `admin` active le bouton de repli de la navigation.
+ * @property {'primary' | 'orga' | 'certif' | 'admin' | 'modulix' | 'primary-light'} [variant] - Application à laquelle la mise en page appartient, qui détermine ses couleurs. Par défaut : `primary`. La valeur `admin` active le bouton de repli de la navigation.
  * @property {boolean} [hideNavBar] - Masque la navigation et centre le contenu, sur 73rem de large au plus.
  * @property {boolean} [hideFooter] - Masque le pied de page.
  * @property {boolean} [isFullWidth] - Étend le contenu sur toute la largeur disponible, sans marge intérieure.
@@ -74,8 +74,8 @@ export default class PixAppLayout extends Component {
   get variant() {
     const value = this.args.variant ?? 'primary';
     warn(
-      `PixAppLayout: @variant "${value}" should be ${VARIANTS.join(', ')}`,
-      VARIANTS.includes(value),
+      `PixAppLayout: @variant "${value}" should be ${APP_LAYOUT_VARIANTS.join(', ')}`,
+      APP_LAYOUT_VARIANTS.includes(value),
       {
         id: 'pix-ui.pix-app-layout.variant.not-valid',
       },

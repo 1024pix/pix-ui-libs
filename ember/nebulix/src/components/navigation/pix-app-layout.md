@@ -114,10 +114,15 @@ Une page de connexion, par exemple, se passe de navigation et de pied de page :
 ## Variantes
 
 `@variant` accorde la mise en page aux couleurs de l'application : `primary`,
-`orga`, `certif`, `admin` ou `modulix`.
+`orga`, `certif`, `admin`, `modulix` ou `primary-light`.
 
 `admin` a un effet supplémentaire : elle active le bouton qui permet de replier
 la navigation en une colonne d'icônes.
+
+`primary-light` donne une navigation claire et étroite, pensée pour un parcours
+par étapes : elle met en forme l'argument `@step` de `PixNavigationButton`. Passez
+aussi `@iconOnly` à chaque entrée : la navigation est trop étroite pour les
+libellés, qui seraient coupés.
 
 ## API Docs
 

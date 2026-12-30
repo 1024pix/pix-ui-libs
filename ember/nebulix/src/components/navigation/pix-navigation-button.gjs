@@ -16,8 +16,9 @@ import PixIcon from '../graphics/pix-icon.gjs';
  * @property {object} [query] - Paramètres de requête ajoutés à l'URL.
  * @property {string} [target] - Avec `_blank`, ouvre le lien dans un nouvel onglet et le signale par une icône.
  * @property {string} [icon] - Nom d'une icône affichée avant le libellé. Requis pour que l'entrée reste identifiable une fois la navigation repliée.
- * @property {boolean} [iconPlain] - Affiche l'icône dans sa variante pleine. Par défaut, seule l'entrée de la route affichée l'utilise.
+ * @property {boolean} [iconPlain] - Affiche l'icône dans sa variante pleine. Par défaut, seules l'entrée de la route affichée et une étape accessible survolée l'utilisent.
  * @property {boolean} [iconOnly] - N'affiche que l'icône et place le libellé dans une infobulle, même si la navigation n'est pas repliée. Sur mobile, le menu ouvert affiche toujours les libellés.
+ * @property {'past' | 'current' | 'upcoming'} [step] - Position de l'entrée dans un parcours par étapes. `current` ajoute `aria-current="step"`, `upcoming` désactive le lien. Mise en forme avec la variante `primary-light` de `PixAppLayout`.
  */
 
 /**
@@ -58,10 +59,26 @@ export default class PixNavigationButton extends Component {
       classes.push('pix-navigation-button--icon-only');
     }
 
+    if (this.args.step) {
+      classes.push(`pix-navigation-button--step-${this.args.step}`);
+    }
+
     return classes.join(' ');
   }
 
+  get isUpcomingStep() {
+    return this.args.step === 'upcoming';
+  }
+
+  get isRouteLink() {
+    return this.args.route && !this.isUpcomingStep;
+  }
+
   get ariaCurrent() {
+    if (this.args.step) {
+      return this.args.step === 'current' ? 'step' : undefined;
+    }
+
     if (!this.args.route || !this.router.currentRouteName) {
       return undefined;
     }
@@ -77,7 +94,10 @@ export default class PixNavigationButton extends Component {
   }
 
   get plainIcon() {
-    return this.args.iconPlain ?? this.isActiveRoute;
+    const isReachableStep = this.args.step && !this.isUpcomingStep;
+    return (
+      this.args.iconPlain ?? (this.isActiveRoute || (isReachableStep && this.isHoveredOrFocused))
+    );
   }
 
   @action
@@ -106,7 +126,7 @@ export default class PixNavigationButton extends Component {
       {{on "focusout" this.hideTooltip}}
       {{onEscapeAction this.hideTooltip}}
     >
-      {{#if @route}}
+      {{#if this.isRouteLink}}
         <LinkTo
           @route={{@route}}
           @models={{if @model (array @model) this.defaultModel}}
@@ -140,6 +160,10 @@ export default class PixNavigationButton extends Component {
         <a
           class={{this.classNames}}
           target={{if this.isLinkOpenInANewWindow "_blank"}}
+          aria-current={{this.ariaCurrent}}
+          role={{if this.isUpcomingStep "link"}}
+          aria-disabled={{if this.isUpcomingStep "true"}}
+          tabindex={{if this.isUpcomingStep "0"}}
           ...attributes
         >
           {{#if @icon}}

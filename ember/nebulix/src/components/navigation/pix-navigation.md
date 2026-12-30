@@ -63,6 +63,16 @@ navigation repliée.
 infobulle, même si la navigation n'est pas repliée. Le libellé reste le nom du
 lien pour les lecteurs d'écran, et s'affiche normalement dans le menu mobile.
 
+Dans un parcours par étapes, `@step` situe chaque entrée : `past`, `current` ou
+`upcoming`. L'étape en cours reçoit `aria-current="step"`. Avec la variante
+`primary-light` de `PixAppLayout`, elle est mise en avant, les étapes passées
+sont teintées et les suivantes grisées. Une étape `upcoming` est annoncée comme
+un lien désactivé et ignore `@route` ; ne lui donnez pas de `href`. Elle reste
+accessible au clavier, pour que son infobulle puisse être lue.
+
+La navigation de `primary-light` est trop étroite pour les libellés : ajoutez
+`@iconOnly` à ses entrées.
+
 `PixNavigationSeparator` trace un filet entre deux familles d'entrées. Il n'a
 aucun argument.
 

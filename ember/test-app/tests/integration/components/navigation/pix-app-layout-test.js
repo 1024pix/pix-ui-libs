@@ -6,7 +6,7 @@ import sinon from 'sinon';
 
 module('Integration | Component | pix-app-layout', function (hooks) {
   setupRenderingTest(hooks);
-  ['orga', 'default', 'certif', 'admin', 'modulix'].forEach(function (variant) {
+  ['orga', 'default', 'certif', 'admin', 'modulix', 'primary-light'].forEach(function (variant) {
     test(`it add the correct className from ${variant}`, async function (assert) {
       // when
       this.variant = variant;

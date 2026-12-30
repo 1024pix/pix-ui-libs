@@ -1,6 +1,7 @@
 @use 'pix-design-tokens/breakpoints';
 
 .pix-app-layout {
+  --pix-navigation-spacing-link: var(--pix-spacing-2x);
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
@@ -180,12 +181,14 @@
     --pix-navigation-text-color: var(--pix-neutral-0-inline);
   }
 
-  &--modulix {
+  &--modulix,
+  &--primary-light {
     background-color: var(--pix-neutral-0);
 
+    --pix-navigation-spacing-link: var(--pix-spacing-4x);
     --pix-navigation-color: var(--pix-primary-10);
     --pix-navigation-text-color: var(--pix-neutral-800-inline);
     --pix-navigation-width: 88px;
-    --pix-navigation-mobile-button-color: var(--pix-neutral-800);
+    --pix-navigation-mobile-button-color: var(--pix-primary-900);
   }
 }
