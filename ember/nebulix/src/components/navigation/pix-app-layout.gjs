@@ -8,6 +8,9 @@ import onWindowResize from '../../modifiers/on-window-resize.js';
 /**
  * @typedef {object} PixAppLayoutArgs
  * @property {'primary' | 'orga' | 'certif' | 'admin' | 'modulix'} [variant] - Application à laquelle la mise en page appartient, qui détermine ses couleurs. Par défaut : `primary`. La valeur `admin` active le bouton de repli de la navigation.
+ * @property {boolean} [hideNavBar] - Masque la navigation et centre le contenu, sur 73rem de large au plus.
+ * @property {boolean} [hideFooter] - Masque le pied de page.
+ * @property {boolean} [isFullWidth] - Étend le contenu sur toute la largeur disponible, sans marge intérieure.
  */
 
 /**
@@ -57,8 +60,23 @@ export default class PixAppLayout extends Component {
 
     return value;
   }
+
   get classNames() {
-    return ['pix-app-layout', `pix-app-layout--${this.variant}`].join(' ');
+    const cssClassNames = ['pix-app-layout', `pix-app-layout--${this.variant}`];
+
+    if (this.args.isFullWidth) {
+      cssClassNames.push('pix-app-layout--full-width');
+    }
+
+    if (this.args.hideFooter) {
+      cssClassNames.push('pix-app-layout--without-footer');
+    }
+
+    if (this.args.hideNavBar) {
+      cssClassNames.push('pix-app-layout--without-navigation');
+    }
+
+    return cssClassNames.join(' ');
   }
 
   <template>
@@ -70,9 +88,13 @@ export default class PixAppLayout extends Component {
       >
         {{yield to="banner"}}
       </section>
-      <div class="pix-app-layout__navigation">{{yield to="navigation"}}</div>
-      <div class="pix-app-layout__main">{{yield to="main"}}</div>
-      <div class="pix-app-layout__footer">{{yield to="footer"}}</div>
+      {{#if (has-block "navigation")}}
+        <aside class="pix-app-layout__navigation">{{yield to="navigation"}}</aside>
+      {{/if}}
+      <main class="pix-app-layout__main">{{yield to="main"}}</main>
+      {{#if (has-block "footer")}}
+        <footer class="pix-app-layout__footer">{{yield to="footer"}}</footer>
+      {{/if}}
     </div>
   </template>
 }

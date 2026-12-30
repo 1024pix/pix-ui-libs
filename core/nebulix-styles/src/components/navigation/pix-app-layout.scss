@@ -1,18 +1,70 @@
 @use 'pix-design-tokens/breakpoints';
 
 .pix-app-layout {
-  display: grid;
-  grid-template-areas:
-    'banner banner'
-    'navigation main'
-    'navigation footer';
-  grid-template-rows: min-content 1fr;
-  grid-template-columns: min-content 1fr;
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
 
-  @include breakpoints.device-is('mobile') {
-    display: flex;
-    flex-direction: column;
+  @include breakpoints.device-is('tablet') {
+    display: grid;
+    grid-template-areas:
+      'banner banner'
+      'navigation main'
+      'navigation footer';
+    grid-template-rows: min-content 1fr;
+    // minmax(0, …) keeps wide contents, such as tables, from stretching the column.
+    grid-template-columns: min-content minmax(0, 1fr);
+  }
+
+  &--without-footer {
+    .pix-app-layout__footer {
+      padding: 0;
+      display: none;
+      width: 0;
+    }
+  }
+
+  // The space below the content usually comes from the footer.
+  &--without-footer > .pix-app-layout__main,
+  &__main:last-child {
+    padding-bottom: var(--pix-spacing-2x);
+
+    @include breakpoints.device-is('tablet') {
+      padding-bottom: var(--pix-spacing-6x);
+    }
+  }
+
+  &--without-navigation {
+    @include breakpoints.device-is('tablet') {
+      & > .pix-app-layout__main,
+      .pix-app-layout__footer {
+        max-width: calc(100vw - 2 * var(--pix-spacing-6x));
+      }
+    }
+
+    @include breakpoints.device-is('desktop') {
+      & > .pix-app-layout__main,
+      .pix-app-layout__footer {
+        max-width: min(calc(100vw - 2 * var(--pix-spacing-6x)), 73rem);
+      }
+    }
+
+    .pix-app-layout__navigation {
+      padding: 0;
+      display: none;
+      width: 0;
+    }
+  }
+
+  &--full-width {
+    & > .pix-app-layout__main {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    & > .pix-app-layout__footer {
+      max-width: 100%;
+    }
   }
 
   &__banner {
@@ -23,52 +75,56 @@
   }
 
   &__navigation {
-    position: sticky;
-    bottom: var(--pix-spacing-6x);
-    z-index: 1;
     grid-area: navigation;
-    min-height: calc(100vh - var(--pix-spacing-6x));
-    margin: auto 0 0;
-    padding: calc(var(--pix-app-layout-top) + var(--pix-spacing-6x)) 0 0 var(--pix-spacing-6x);
+    padding: var(--pix-spacing-2x) var(--pix-spacing-2x) 0 var(--pix-spacing-2x);
 
-    @include breakpoints.device-is('mobile') {
-      position: unset;
-      z-index: auto;
-      min-height: auto;
-      margin: unset;
-      padding: var(--pix-spacing-2x) var(--pix-spacing-2x) 0 var(--pix-spacing-2x);
+    @include breakpoints.device-is('tablet') {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--pix-spacing-6x) 0 var(--pix-spacing-6x) var(--pix-spacing-6x);
+
+      // The container fills its grid area and the navigation sticks inside it, so
+      // that a navigation taller than the screen never slides under the banner.
+      & > * {
+        position: sticky;
+        bottom: var(--pix-spacing-6x);
+      }
     }
   }
 
   &__main,
   &__footer {
     width: 100%;
-    max-width: min(calc(100vw - var(--pix-navigation-width) - 3 * var(--pix-spacing-6x)), 93rem);
     margin: 0 auto;
-    padding: 0 var(--pix-spacing-6x);
+    padding: 0 var(--pix-spacing-2x);
 
-    @include breakpoints.device-is('mobile') {
-      max-width: none;
-      padding: 0 var(--pix-spacing-2x);
+    @include breakpoints.device-is('tablet') {
+      // Relative to the grid column, so that it follows the navigation while it shrinks.
+      max-width: min(calc(100% - 2 * var(--pix-spacing-6x)), 93rem);
+      padding: 0 var(--pix-spacing-6x);
     }
   }
 
   &__main {
     grid-area: main;
-    padding-top: var(--pix-spacing-6x);
+    margin-bottom: auto;
+    padding-top: var(--pix-spacing-2x);
 
-    @include breakpoints.device-is('mobile') {
-      margin-bottom: auto;
-      padding-top: var(--pix-spacing-2x);
+    @include breakpoints.device-is('tablet') {
+      margin-bottom: 0;
+      padding-top: var(--pix-spacing-6x);
     }
   }
 
   &__footer {
     grid-area: footer;
-    padding-bottom: var(--pix-spacing-6x);
+    padding-bottom: var(--pix-spacing-2x);
 
-    @include breakpoints.device-is('mobile') {
-      padding-bottom: var(--pix-spacing-2x);
+    @include breakpoints.device-is('tablet') {
+      padding-bottom: var(--pix-spacing-6x);
     }
   }
 

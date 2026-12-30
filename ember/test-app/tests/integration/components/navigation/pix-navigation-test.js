@@ -20,24 +20,24 @@ module('Integration | Component | pix-navigation', function (hooks) {
   });
 
   module('Desktop', function () {
-    test('it renders the navigation in a sidebar', async function (assert) {
+    test('it renders a labelled navigation and leaves the aside to PixAppLayout', async function (assert) {
       // when
       const screen = await render(hbs`<PixNavigation @texts={{this.texts}} />`);
-      const aside = screen.getByRole('complementary');
 
       // then
-      assert.ok(within(aside).getByRole('navigation', { name: 'label' }));
+      assert.dom(screen.getByRole('navigation', { name: 'label' })).exists();
+      assert.dom(screen.queryByRole('complementary')).doesNotExist();
     });
 
-    test('it renders content at the header of the aside', async function (assert) {
+    test('it renders content in the header', async function (assert) {
       // when
       const screen = await render(hbs`<PixNavigation @texts={{this.texts}}>
   <:brand>
     <svg role='img'><title>logo</title></svg>
   </:brand>
 </PixNavigation>`);
-      const aside = screen.getByRole('complementary');
-      const header = within(aside).getByRole('banner');
+      const header = screen.getByRole('banner');
+
       // then
       assert.ok(within(header).getByRole('img', { name: 'logo' }));
     });
@@ -62,8 +62,7 @@ module('Integration | Component | pix-navigation', function (hooks) {
     <a href='toto'>mon lien</a>
   </:footer>
 </PixNavigation>`);
-      const navBar = screen.getByRole('complementary');
-      const footer = within(navBar).getByRole('contentinfo');
+      const footer = screen.getByRole('contentinfo');
 
       // then
       assert.ok(within(footer).getByRole('link', { name: 'mon lien' }));

@@ -1,4 +1,4 @@
-import { render } from '@1024pix/ember-testing-library';
+import { render, within } from '@1024pix/ember-testing-library';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
@@ -18,6 +18,96 @@ module('Integration | Component | pix-app-layout', function (hooks) {
         `pix-app-layout pix-app-layout--${variant}`,
       );
     });
+  });
+
+  [
+    { arg: 'hideNavBar', className: 'pix-app-layout--without-navigation' },
+    { arg: 'hideFooter', className: 'pix-app-layout--without-footer' },
+    { arg: 'isFullWidth', className: 'pix-app-layout--full-width' },
+  ].forEach(function ({ arg, className }) {
+    test(`it only adds ${className} when @${arg} is true`, async function (assert) {
+      // given
+      this.layoutArgs = { [arg]: true };
+
+      // when
+      await render(
+        hbs`<PixAppLayout
+  @hideNavBar={{this.layoutArgs.hideNavBar}}
+  @hideFooter={{this.layoutArgs.hideFooter}}
+  @isFullWidth={{this.layoutArgs.isFullWidth}}
+><:main>Hello</:main></PixAppLayout>`,
+      );
+
+      // then
+      assert.strictEqual(
+        this.element.querySelector('.pix-app-layout').className.trim(),
+        `pix-app-layout pix-app-layout--primary ${className}`,
+      );
+    });
+  });
+
+  test('it displays navigation, main and footer by default', async function (assert) {
+    // when
+    const screen = await render(
+      hbs`<PixAppLayout>
+  <:navigation>Menu</:navigation>
+  <:main>Contenu</:main>
+  <:footer>Mentions</:footer>
+</PixAppLayout>`,
+    );
+
+    // then
+    assert.dom(screen.getByText('Menu')).isVisible();
+    assert.dom(screen.getByRole('main')).hasText('Contenu');
+    assert.dom(screen.getByRole('contentinfo')).hasText('Mentions');
+  });
+
+  test('it renders the navigation in a single complementary landmark', async function (assert) {
+    // given
+    this.navigationTexts = {
+      openMenu: 'Ouvrir',
+      closeMenu: 'Fermer',
+      mainNavigation: 'Principale',
+    };
+
+    // when
+    const screen = await render(
+      hbs`<PixAppLayout>
+  <:navigation><PixNavigation @texts={{this.navigationTexts}} /></:navigation>
+</PixAppLayout>`,
+    );
+
+    // then
+    const sidebar = screen.getByRole('complementary');
+    assert.dom(within(sidebar).getByRole('navigation', { name: 'Principale' })).exists();
+    // An aside nested in one of these tags loses its landmark role.
+    assert.strictEqual(sidebar.closest('section, article, main, nav'), null);
+  });
+
+  test('it does not render empty landmarks for missing blocks', async function (assert) {
+    // when
+    const screen = await render(hbs`<PixAppLayout><:main>Contenu</:main></PixAppLayout>`);
+
+    // then
+    assert.dom(screen.getByRole('main')).exists();
+    assert.dom(screen.queryByRole('complementary')).doesNotExist();
+    assert.dom(screen.queryByRole('contentinfo')).doesNotExist();
+  });
+
+  test('it hides navigation and footer but keeps main', async function (assert) {
+    // when
+    const screen = await render(
+      hbs`<PixAppLayout @hideNavBar={{true}} @hideFooter={{true}}>
+  <:navigation>Menu</:navigation>
+  <:main>Contenu</:main>
+  <:footer>Mentions</:footer>
+</PixAppLayout>`,
+    );
+
+    // then
+    assert.dom(screen.getByText('Menu')).isNotVisible();
+    assert.dom(screen.queryByRole('contentinfo')).doesNotExist();
+    assert.dom(screen.getByRole('main')).isVisible();
   });
 
   module('when variant is admin', function () {

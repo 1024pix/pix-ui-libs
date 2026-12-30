@@ -151,27 +151,25 @@ export default class ApplicationPage extends Component {
         {{outlet}}
       </:main>
       <:footer>
-        <footer>
-          <ul>
-            <li>
-              <a href="https://pix.fr/mentions-legales" target="_blank" rel="noopener noreferrer">
-                Mentions légales
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://pix.fr/accessibilite-pix-certif"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Accessibilité : partiellement conforme
-              </a>
-            </li>
-          </ul>
-          <div>
-            <span>© 2024 Pix</span>
-          </div>
-        </footer>
+        <ul>
+          <li>
+            <a href="https://pix.fr/mentions-legales" target="_blank" rel="noopener noreferrer">
+              Mentions légales
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://pix.fr/accessibilite-pix-certif"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Accessibilité : partiellement conforme
+            </a>
+          </li>
+        </ul>
+        <div>
+          <span>© 2024 Pix</span>
+        </div>
       </:footer>
     </PixAppLayout>
   </template>

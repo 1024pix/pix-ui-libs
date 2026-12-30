@@ -119,7 +119,7 @@ export default class PixNavigation extends Component {
   }
 
   <template>
-    <aside
+    <div
       ...attributes
       class="pix-navigation
         {{if this.navigationMenuOpened 'pix-navigation--opened'}}
@@ -157,6 +157,6 @@ export default class PixNavigation extends Component {
         {{yield to="navElements"}}
       </nav>
       <footer class="pix-navigation__footer" id={{this.footerId}}>{{yield to="footer"}}</footer>
-    </aside>
+    </div>
   </template>
 }

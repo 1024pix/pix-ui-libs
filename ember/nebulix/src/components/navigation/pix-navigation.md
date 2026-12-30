@@ -8,7 +8,10 @@ title: PixNavigation
 les entrées de navigation et un pied de menu, et se replie en menu burger sur
 petit écran.
 
-Il s'installe dans le bloc `:navigation` de `PixAppLayout`.
+Il s'installe dans le bloc `:navigation` de `PixAppLayout`, qui fournit la balise
+`<aside>`. Si vous l'utilisez seul, placez-le vous-même dans un `<aside>` : sans
+lui, les lecteurs d'écran prennent la marque et le pied de menu pour l'en-tête et
+le pied de la page.
 
 ## Utilisation
 

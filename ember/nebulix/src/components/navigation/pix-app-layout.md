@@ -21,6 +21,14 @@ import {
   PixNavigationButton,
 } from '@1024pix/nebulix-ember';
 
+const navigationTexts = {
+  openMenu: 'Ouvrir le menu',
+  closeMenu: 'Fermer le menu',
+  mainNavigation: 'Navigation principale',
+  expandNavigation: 'Revenir à la largeur initiale du menu de navigation',
+  shrinkNavigation: 'Réduire la largeur du menu de navigation',
+};
+
 <template>
   <PixAppLayout @variant="orga">
     <:banner>
@@ -30,7 +38,7 @@ import {
     </:banner>
 
     <:navigation>
-      <PixNavigation @openLabel="Ouvrir le menu" @closeLabel="Fermer le menu">
+      <PixNavigation @texts={{navigationTexts}}>
         <:brand>Pix Orga</:brand>
         <:navElements>
           <PixNavigationButton @route="index" @icon="users">Participants</PixNavigationButton>
@@ -54,11 +62,38 @@ import {
 </template>
 ```
 
-Les quatre blocs sont indépendants : laissez `:banner` ou `:footer` vides si
-vous n'en avez pas l'usage.
+Les quatre blocs sont indépendants : n'ajoutez pas `:banner` ou `:footer` si vous
+n'en avez pas l'usage.
 
 `:main` doit contenir le `<h1>` de la page. Le composant ne produit aucun
 titre : la hiérarchie reste entièrement à votre charge.
+
+En revanche, il fournit déjà les balises `<aside>`, `<main>` et `<footer>` : n'en
+ajoutez pas dans les blocs `:navigation`, `:main` et `:footer`. `<aside>` et
+`<footer>` ne sont ajoutées à la page que si leur bloc est fourni.
+
+## Adapter la mise en page
+
+Trois arguments ajustent la mise en page selon la page affichée. Ils sont
+indépendants et peuvent se combiner.
+
+| Argument       | Effet                                                                    |
+| -------------- | ------------------------------------------------------------------------ |
+| `@hideNavBar`  | Masque la navigation et centre le contenu, sur 73rem de large au plus.   |
+| `@hideFooter`  | Masque le pied de page.                                                  |
+| `@isFullWidth` | Étend le contenu sur toute la largeur disponible, sans marge intérieure. |
+
+Une page de connexion, par exemple, se passe de navigation et de pied de page :
+
+```gjs
+<template>
+  <PixAppLayout @hideNavBar={{true}} @hideFooter={{true}} @isFullWidth={{true}}>
+    <:main>
+      <h1>Connexion</h1>
+    </:main>
+  </PixAppLayout>
+</template>
+```
 
 ## Variantes
 
