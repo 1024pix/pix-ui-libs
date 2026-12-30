@@ -67,8 +67,10 @@ Le menu se referme de lui-même à chaque changement de page sur mobile.
 
 ## Navigation repliable
 
-Le bouton de repli n'apparaît que si le service `shrinkNavigationService`
-l'autorise — ce qu'active `PixAppLayout` avec `@variant="admin"`. Une fois
+Par défaut, le bouton de repli n'apparaît que si le service
+`shrinkNavigationService` l'autorise — ce qu'active `PixAppLayout` avec
+`@variant="admin"`. `@displayShrunkNavigationButton` prend le pas sur ce
+réglage : `true` affiche le bouton, `false` le masque. Une fois
 replié, le menu ne montre plus que les icônes, chacune accompagnée d'une
 infobulle au survol et au focus.
 

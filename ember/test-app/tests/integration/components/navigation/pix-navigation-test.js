@@ -72,7 +72,7 @@ module('Integration | Component | pix-navigation', function (hooks) {
     test('it hides the burger menu', async function (assert) {
       // when
       const screen = await render(hbs`<PixNavigation @texts={{this.texts}} />`);
-      assert.notOk(screen.queryByRole('button', { name: 'menu' }));
+      assert.notOk(screen.queryByRole('button', { name: 'open' }));
     });
 
     module('when navigation can be shrink', function () {
@@ -88,6 +88,22 @@ module('Integration | Component | pix-navigation', function (hooks) {
         assert
           .dom(screen.getByRole('button', { name: 'Réduire la largeur du menu de navigation' }))
           .exists();
+      });
+
+      test(`should hide the button when @displayShrunkNavigationButton is false`, async function (assert) {
+        // given
+        const shrinkNavigationService = this.owner.lookup('service:shrinkNavigationService');
+        shrinkNavigationService.canNavigationBeShrunk = true;
+
+        // when
+        const screen = await render(
+          hbs`<PixNavigation @texts={{this.texts}} @displayShrunkNavigationButton={{false}} />`,
+        );
+
+        // then
+        assert
+          .dom(screen.queryByRole('button', { name: 'Réduire la largeur du menu de navigation' }))
+          .doesNotExist();
       });
 
       module(`when the shrink button is clicked`, function () {
