@@ -21,6 +21,11 @@ import {
   PixNavigationButton,
 } from '@1024pix/nebulix-ember';
 
+const layoutTexts = {
+  skipToContent: 'Aller au contenu',
+  skipToFooter: 'Aller au bas de page',
+};
+
 const navigationTexts = {
   openMenu: 'Ouvrir le menu',
   closeMenu: 'Fermer le menu',
@@ -30,7 +35,7 @@ const navigationTexts = {
 };
 
 <template>
-  <PixAppLayout @variant="orga">
+  <PixAppLayout @variant="orga" @texts={{layoutTexts}}>
     <:banner>
       <PixBannerAlert @type="information">
         Une maintenance est prévue samedi de 8 h à 10 h.
@@ -69,8 +74,19 @@ n'en avez pas l'usage.
 titre : la hiérarchie reste entièrement à votre charge.
 
 En revanche, il fournit déjà les balises `<aside>`, `<main>` et `<footer>` : n'en
-ajoutez pas dans les blocs `:navigation`, `:main` et `:footer`. `<aside>` et
-`<footer>` ne sont ajoutées à la page que si leur bloc est fourni.
+ajoutez pas dans les blocs `:navigation`, `:main` et `:footer`. Les deux dernières
+portent les identifiants `main` et `footer`, qui doivent rester uniques dans la page.
+`<aside>` et `<footer>` ne sont ajoutées à la page que si leur bloc est fourni.
+
+## Liens d'évitement
+
+Le composant commence par deux liens qui permettent, au clavier, de passer
+directement au contenu ou au pied de page. Ils n'apparaissent qu'au focus : pour
+les voir, appuyez sur Tab en arrivant sur la page. N'en ajoutez pas d'autres.
+
+`@texts` fournit leurs libellés (`skipToContent`, `skipToFooter`). Il est
+**obligatoire** : un lien sans libellé n'est pas affiché. Le lien vers le pied de
+page disparaît aussi avec `@hideFooter` ou sans bloc `:footer`.
 
 ## Adapter la mise en page
 
@@ -87,7 +103,7 @@ Une page de connexion, par exemple, se passe de navigation et de pied de page :
 
 ```gjs
 <template>
-  <PixAppLayout @hideNavBar={{true}} @hideFooter={{true}} @isFullWidth={{true}}>
+  <PixAppLayout @texts={{texts}} @hideNavBar={{true}} @hideFooter={{true}} @isFullWidth={{true}}>
     <:main>
       <h1>Connexion</h1>
     </:main>

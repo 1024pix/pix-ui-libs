@@ -2,6 +2,7 @@ import { render, within } from '@1024pix/ember-testing-library';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
+import sinon from 'sinon';
 
 module('Integration | Component | pix-app-layout', function (hooks) {
   setupRenderingTest(hooks);
@@ -82,6 +83,85 @@ module('Integration | Component | pix-app-layout', function (hooks) {
     assert.dom(within(sidebar).getByRole('navigation', { name: 'Principale' })).exists();
     // An aside nested in one of these tags loses its landmark role.
     assert.strictEqual(sidebar.closest('section, article, main, nav'), null);
+  });
+
+  module('skip links', function (hooks) {
+    hooks.beforeEach(function () {
+      this.texts = { skipToContent: 'Aller au contenu', skipToFooter: 'Aller au bas de page' };
+    });
+
+    test('it starts with links to the content and the footer', async function (assert) {
+      // when
+      const screen = await render(
+        hbs`<PixAppLayout @texts={{this.texts}}>
+  <:navigation><a href='/menu'>Menu</a></:navigation>
+  <:main>Contenu</:main>
+  <:footer>Mentions</:footer>
+</PixAppLayout>`,
+      );
+
+      // then
+      const [contentLink, footerLink] = screen.getAllByRole('link');
+      assert.dom(contentLink).hasText('Aller au contenu');
+      assert.dom(contentLink).hasAttribute('href', '#main');
+      assert.dom(screen.getByRole('main')).hasAttribute('id', 'main');
+      assert.dom(footerLink).hasText('Aller au bas de page');
+      assert.dom(footerLink).hasAttribute('href', '#footer');
+      assert.dom(screen.getByRole('contentinfo')).hasAttribute('id', 'footer');
+    });
+
+    test('it does not link to a hidden footer', async function (assert) {
+      // when
+      const screen = await render(
+        hbs`<PixAppLayout @texts={{this.texts}} @hideFooter={{true}}>
+  <:main>Contenu</:main>
+  <:footer>Mentions</:footer>
+</PixAppLayout>`,
+      );
+
+      // then
+      assert.dom(screen.getByRole('link', { name: 'Aller au contenu' })).exists();
+      assert.dom(screen.queryByRole('link', { name: 'Aller au bas de page' })).doesNotExist();
+    });
+
+    test('it does not link to a missing footer', async function (assert) {
+      // when
+      const screen = await render(
+        hbs`<PixAppLayout @texts={{this.texts}}><:main>Contenu</:main></PixAppLayout>`,
+      );
+
+      // then
+      assert.dom(screen.queryByRole('link', { name: 'Aller au bas de page' })).doesNotExist();
+    });
+
+    test('it does not display links without label, and warns about them', async function (assert) {
+      // given
+      const warnStub = sinon.stub(console, 'warn');
+
+      // when
+      const screen = await render(
+        hbs`<PixAppLayout><:main>Contenu</:main><:footer>Mentions</:footer></PixAppLayout>`,
+      );
+
+      // then
+      assert.dom(screen.queryByRole('link')).doesNotExist();
+      const warnings = warnStub.args.flat().join();
+      assert.true(warnings.includes('@texts.skipToContent is required'));
+      assert.true(warnings.includes('@texts.skipToFooter is required'));
+    });
+
+    test('it does not warn about the footer link when the footer is hidden', async function (assert) {
+      // given
+      const warnStub = sinon.stub(console, 'warn');
+
+      // when
+      await render(
+        hbs`<PixAppLayout @hideFooter={{true}}><:main>Contenu</:main><:footer>Mentions</:footer></PixAppLayout>`,
+      );
+
+      // then
+      assert.false(warnStub.args.flat().join().includes('@texts.skipToFooter is required'));
+    });
   });
 
   test('it does not render empty landmarks for missing blocks', async function (assert) {

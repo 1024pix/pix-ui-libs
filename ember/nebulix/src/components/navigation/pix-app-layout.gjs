@@ -6,7 +6,14 @@ import { VARIANTS } from '../../helpers/variants.js';
 import onWindowResize from '../../modifiers/on-window-resize.js';
 
 /**
+ * @typedef {object} PixAppLayoutTexts
+ * @property {string} skipToContent - Libellé du lien d'évitement vers le contenu. Obligatoire.
+ * @property {string} skipToFooter - Libellé du lien d'évitement vers le pied de page. Obligatoire, sauf sans pied de page.
+ */
+
+/**
  * @typedef {object} PixAppLayoutArgs
+ * @property {PixAppLayoutTexts} texts - Textes affichés par le composant. À fournir par l'application consommatrice, dans la langue de son choix. Obligatoire.
  * @property {'primary' | 'orga' | 'certif' | 'admin' | 'modulix'} [variant] - Application à laquelle la mise en page appartient, qui détermine ses couleurs. Par défaut : `primary`. La valeur `admin` active le bouton de repli de la navigation.
  * @property {boolean} [hideNavBar] - Masque la navigation et centre le contenu, sur 73rem de large au plus.
  * @property {boolean} [hideFooter] - Masque le pied de page.
@@ -22,6 +29,26 @@ import onWindowResize from '../../modifiers/on-window-resize.js';
 
 export default class PixAppLayout extends Component {
   @service shrinkNavigationService;
+
+  constructor(...args) {
+    super(...args);
+    warn(
+      'PixAppLayout: @texts.skipToContent is required for accessibility.',
+      this.args.texts?.skipToContent,
+      {
+        id: 'pix-ui.pix-app-layout.texts.skip-to-content.required',
+      },
+    );
+  }
+
+  get skipToFooterText() {
+    const text = this.args.texts?.skipToFooter;
+    warn('PixAppLayout: @texts.skipToFooter is required for accessibility.', text, {
+      id: 'pix-ui.pix-app-layout.texts.skip-to-footer.required',
+    });
+
+    return text;
+  }
 
   #computeMarginTopElement(entries) {
     for (const entry of entries) {
@@ -81,6 +108,18 @@ export default class PixAppLayout extends Component {
 
   <template>
     <div class={{this.classNames}} ...attributes>
+      <div class="pix-app-layout__skip-links">
+        {{#if @texts.skipToContent}}
+          <a class="pix-app-layout__skip-link" href="#main">{{@texts.skipToContent}}</a>
+        {{/if}}
+        {{#if (has-block "footer")}}
+          {{#unless @hideFooter}}
+            {{#if this.skipToFooterText}}
+              <a class="pix-app-layout__skip-link" href="#footer">{{this.skipToFooterText}}</a>
+            {{/if}}
+          {{/unless}}
+        {{/if}}
+      </div>
       <section
         class="pix-app-layout__banner"
         id="pix-layout-banner-container"
@@ -91,9 +130,9 @@ export default class PixAppLayout extends Component {
       {{#if (has-block "navigation")}}
         <aside class="pix-app-layout__navigation">{{yield to="navigation"}}</aside>
       {{/if}}
-      <main class="pix-app-layout__main">{{yield to="main"}}</main>
+      <main id="main" class="pix-app-layout__main">{{yield to="main"}}</main>
       {{#if (has-block "footer")}}
-        <footer class="pix-app-layout__footer">{{yield to="footer"}}</footer>
+        <footer id="footer" class="pix-app-layout__footer">{{yield to="footer"}}</footer>
       {{/if}}
     </div>
   </template>

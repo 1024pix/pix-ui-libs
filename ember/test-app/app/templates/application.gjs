@@ -51,12 +51,19 @@ export default class ApplicationPage extends Component {
     },
   ];
 
+  get layoutTexts() {
+    return {
+      skipToContent: 'Aller au contenu',
+      skipToFooter: 'Aller au bas de page',
+    };
+  }
+
   @action
   setStructure(option) {
     this.structure = option;
   }
   <template>
-    <PixAppLayout @variant="orga">
+    <PixAppLayout @variant="orga" @texts={{this.layoutTexts}}>
       <:banner>
         <PixBannerAlert @type="warning">
           WARNING ceci n'est pas un exercice | WARNING ceci n'est pas un exercice | WARNING ceci

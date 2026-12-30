@@ -67,6 +67,24 @@
     }
   }
 
+  &__skip-link {
+    position: fixed;
+    top: var(--pix-spacing-2x);
+    left: var(--pix-spacing-2x);
+    z-index: 1000;
+    padding: var(--pix-spacing-2x) var(--pix-spacing-4x);
+    color: var(--pix-primary-700);
+    font-weight: var(--pix-font-bold);
+    background-color: var(--pix-neutral-0);
+    border-radius: var(--pix-spacing-2x);
+    outline: 2px solid var(--pix-primary-700);
+
+    // Only displayed to keyboard users, once focused.
+    &:not(:focus) {
+      transform: translateY(calc(-100% - var(--pix-spacing-4x)));
+    }
+  }
+
   &__banner {
     position: sticky;
     top: 0;
@@ -97,6 +115,8 @@
 
   &__main,
   &__footer {
+    // Keeps the target of a skip link below the sticky banner.
+    scroll-margin-top: var(--pix-app-layout-top, 0);
     width: 100%;
     margin: 0 auto;
     padding: 0 var(--pix-spacing-2x);
