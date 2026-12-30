@@ -10,8 +10,6 @@
 }
 
 .pix-navigation {
-  --bg-color-focus: rgb(var(--pix-neutral-100-inline), 50%);
-  --bg-color-active: rgb(var(--pix-neutral-100-inline), 30%);
   --pix-navigation-label-width: 0;
 
   display: flex;
@@ -54,16 +52,27 @@
 
     // The opened menu is never shrunk on mobile.
     @include breakpoints.device-is('tablet') {
-      footer > :not(.pix-navigation-button-container) {
+      .pix-navigation__footer > :not(.pix-navigation-button-container) {
         display: none;
-        opacity: 0;
       }
     }
   }
 
-  &__shrunk-container {
+  &__shrink-button-container {
     position: relative;
+    display: none;
     height: 20px;
+
+    @include breakpoints.device-is('tablet') {
+      display: block;
+    }
+  }
+
+  &__shrink-button {
+    position: absolute;
+    left: calc(100% - 4px);
+    background-color: var(--pix-neutral-0);
+    border: 1px solid var(--pix-primary-900);
   }
 
   &__brand {
@@ -83,7 +92,6 @@
       width: 85px;
       height: 32px;
       margin: 0 auto;
-      color: currentColor;
     }
 
     @include breakpoints.device-is('tablet') {
@@ -113,14 +121,13 @@
     .pix-button {
       background-color: transparent;
 
-      &:focus,
-      &:focus-visible {
+      &:hover,
+      &:focus {
         background-color: rgb(var(--pix-neutral-800-inline), 20%);
-        outline: none;
       }
 
-      &:hover {
-        background-color: rgb(var(--pix-neutral-800-inline), 20%);
+      &:focus {
+        outline: none;
       }
 
       &:active {
@@ -195,77 +202,48 @@
       }
     }
 
-    & .pix-button--primary {
+    .pix-button--primary {
       color: var(--pix-navigation-color);
       background-color: rgb(var(--pix-navigation-text-color));
-
-      &:hover {
-        color: currentcolor;
-        background-color: var(--bg-color-focus);
-        fill: currentcolor;
-      }
-
-      &:focus,
-      &:focus-visible {
-        color: currentcolor;
-        background-color: var(--bg-color-focus);
-        outline-color: currentcolor;
-      }
-
-      &:active {
-        color: currentcolor;
-        background-color: var(--bg-color-active);
-      }
     }
 
-    & .pix-button--secondary {
+    .pix-button--secondary {
       color: currentcolor;
       border-color: currentcolor;
+    }
+
+    .pix-button--primary,
+    .pix-button--secondary {
+      &:hover,
+      &:focus,
+      &:active {
+        color: currentcolor;
+        background-color: rgb(var(--pix-neutral-100-inline), 50%);
+      }
 
       &:hover {
-        color: currentcolor;
-        background-color: var(--bg-color-focus);
         fill: currentcolor;
       }
 
-      &:focus,
-      &:focus-visible {
-        color: currentcolor;
-        background-color: var(--bg-color-focus);
+      &:focus {
         outline-color: currentcolor;
       }
 
       &:active {
-        color: currentcolor;
-        background-color: var(--bg-color-active);
+        background-color: rgb(var(--pix-neutral-100-inline), 30%);
       }
     }
 
-    & .pix-button--tertiary {
+    .pix-button--tertiary {
       padding: 0;
-      color: currentcolor;
 
+      &,
       &:hover,
       &:focus,
-      &:active,
-      &:focus-visible {
+      &:active {
         color: currentcolor;
       }
     }
-  }
-}
-
-.pix-navigation-shrunk-button {
-  position: absolute;
-  left: calc(100% - 4px);
-  background-color: var(--pix-neutral-0);
-  border: 1px solid var(--pix-primary-900);
-  visibility: hidden;
-  opacity: 0;
-
-  @include breakpoints.device-is('tablet') {
-    visibility: visible;
-    opacity: 1;
   }
 }
 

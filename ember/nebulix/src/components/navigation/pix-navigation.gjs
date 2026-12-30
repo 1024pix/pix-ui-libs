@@ -127,9 +127,9 @@ export default class PixNavigation extends Component {
     >
       <header class="pix-navigation__brand">{{yield to="brand"}}
         {{#if this.displayCollapsedNavigationButton}}
-          <div class="pix-navigation__shrunk-container">
+          <div class="pix-navigation__shrink-button-container">
             <PixIconButton
-              class="pix-navigation-shrunk-button"
+              class="pix-navigation__shrink-button"
               @iconName={{this.shrunkNavigationIcon}}
               @triggerAction={{this.shrinkNavigation}}
               @ariaLabel="{{this.shrunkNavigationAriaLabel}}"

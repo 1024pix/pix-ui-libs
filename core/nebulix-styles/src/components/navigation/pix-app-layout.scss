@@ -1,12 +1,16 @@
 @use 'pix-design-tokens/breakpoints';
 
 .pix-app-layout {
-  --pix-navigation-spacing-link: var(--pix-spacing-2x);
+  --pix-app-layout-gutter: var(--pix-spacing-2x);
+  --pix-app-layout-content-width: 93rem;
+
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
 
   @include breakpoints.device-is('tablet') {
+    --pix-app-layout-gutter: var(--pix-spacing-6x);
+
     display: grid;
     grid-template-areas:
       'banner banner'
@@ -17,44 +21,19 @@
     grid-template-columns: min-content minmax(0, 1fr);
   }
 
-  &--without-footer {
-    .pix-app-layout__footer {
-      padding: 0;
-      display: none;
-      width: 0;
-    }
+  &--without-footer .pix-app-layout__footer,
+  &--without-navigation .pix-app-layout__navigation {
+    display: none;
   }
 
   // The space below the content usually comes from the footer.
   &--without-footer > .pix-app-layout__main,
   &__main:last-child {
-    padding-bottom: var(--pix-spacing-2x);
-
-    @include breakpoints.device-is('tablet') {
-      padding-bottom: var(--pix-spacing-6x);
-    }
+    padding-bottom: var(--pix-app-layout-gutter);
   }
 
   &--without-navigation {
-    @include breakpoints.device-is('tablet') {
-      & > .pix-app-layout__main,
-      .pix-app-layout__footer {
-        max-width: calc(100vw - 2 * var(--pix-spacing-6x));
-      }
-    }
-
-    @include breakpoints.device-is('desktop') {
-      & > .pix-app-layout__main,
-      .pix-app-layout__footer {
-        max-width: min(calc(100vw - 2 * var(--pix-spacing-6x)), 73rem);
-      }
-    }
-
-    .pix-app-layout__navigation {
-      padding: 0;
-      display: none;
-      width: 0;
-    }
+    --pix-app-layout-content-width: 73rem;
   }
 
   &--full-width {
@@ -95,7 +74,7 @@
 
   &__navigation {
     grid-area: navigation;
-    padding: var(--pix-spacing-2x) var(--pix-spacing-2x) 0 var(--pix-spacing-2x);
+    padding: var(--pix-app-layout-gutter) var(--pix-app-layout-gutter) 0;
 
     @include breakpoints.device-is('tablet') {
       position: relative;
@@ -103,13 +82,14 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: var(--pix-spacing-6x) 0 var(--pix-spacing-6x) var(--pix-spacing-6x);
+      padding: var(--pix-app-layout-gutter) 0 var(--pix-app-layout-gutter)
+        var(--pix-app-layout-gutter);
 
       // The container fills its grid area and the navigation sticks inside it, so
       // that a navigation taller than the screen never slides under the banner.
       & > * {
         position: sticky;
-        bottom: var(--pix-spacing-6x);
+        bottom: var(--pix-app-layout-gutter);
       }
     }
   }
@@ -120,75 +100,77 @@
     scroll-margin-top: var(--pix-app-layout-top, 0);
     width: 100%;
     margin: 0 auto;
-    padding: 0 var(--pix-spacing-2x);
+    padding: 0 var(--pix-app-layout-gutter);
 
     @include breakpoints.device-is('tablet') {
       // Relative to the grid column, so that it follows the navigation while it shrinks.
-      max-width: min(calc(100% - 2 * var(--pix-spacing-6x)), 93rem);
-      padding: 0 var(--pix-spacing-6x);
+      max-width: min(
+        calc(100% - 2 * var(--pix-app-layout-gutter)),
+        var(--pix-app-layout-content-width)
+      );
     }
   }
 
   &__main {
     grid-area: main;
     margin-bottom: auto;
-    padding-top: var(--pix-spacing-2x);
+    padding-top: var(--pix-app-layout-gutter);
 
     @include breakpoints.device-is('tablet') {
       margin-bottom: 0;
-      padding-top: var(--pix-spacing-6x);
     }
   }
 
   &__footer {
     grid-area: footer;
-    padding-bottom: var(--pix-spacing-2x);
-
-    @include breakpoints.device-is('tablet') {
-      padding-bottom: var(--pix-spacing-6x);
-    }
+    padding-bottom: var(--pix-app-layout-gutter);
   }
 
+  &--primary,
+  &--orga,
+  &--certif,
   &--admin {
-    background-color: var(--pix-primary-10);
-
-    --pix-navigation-color: var(--pix-primary-900);
     --pix-navigation-text-color: var(--pix-neutral-0-inline);
   }
 
-  &--orga {
-    background-color: var(--pix-orga-50);
-
-    --pix-navigation-color: var(--pix-orga-500);
-    --pix-navigation-text-color: var(--pix-neutral-0-inline);
-    // A lighter highlight would not leave enough contrast with the white text.
-    --pix-navigation-highlight-color: rgb(var(--pix-neutral-900-inline), 0.3);
-  }
-
+  // A lighter highlight would not leave enough contrast with the white text.
+  &--orga,
   &--certif {
-    background-color: var(--pix-certif-50);
-
-    --pix-navigation-color: var(--pix-certif-500);
-    --pix-navigation-text-color: var(--pix-neutral-0-inline);
-    // A lighter highlight would not leave enough contrast with the white text.
     --pix-navigation-highlight-color: rgb(var(--pix-neutral-900-inline), 0.3);
   }
 
   &--primary {
-    background-color: var(--pix-primary-10);
-
     --pix-navigation-color: var(--pix-primary-700);
-    --pix-navigation-text-color: var(--pix-neutral-0-inline);
+
+    background-color: var(--pix-primary-10);
+  }
+
+  &--orga {
+    --pix-navigation-color: var(--pix-orga-500);
+
+    background-color: var(--pix-orga-50);
+  }
+
+  &--certif {
+    --pix-navigation-color: var(--pix-certif-500);
+
+    background-color: var(--pix-certif-50);
+  }
+
+  &--admin {
+    --pix-navigation-color: var(--pix-primary-900);
+
+    background-color: var(--pix-primary-10);
   }
 
   &--modulix,
   &--primary-light {
-    background-color: var(--pix-neutral-0);
-
     --pix-navigation-spacing-link: var(--pix-spacing-4x);
     --pix-navigation-color: var(--pix-primary-10);
     --pix-navigation-text-color: var(--pix-neutral-800-inline);
     --pix-navigation-width: 88px;
     --pix-navigation-mobile-button-color: var(--pix-primary-900);
+
+    background-color: var(--pix-neutral-0);
   }
 }

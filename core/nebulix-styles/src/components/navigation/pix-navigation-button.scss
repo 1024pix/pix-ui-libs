@@ -1,90 +1,15 @@
 @use 'pix-design-tokens/breakpoints';
 @use 'pix-design-tokens/typography';
 
-.pix-app-layout--primary-light {
-  // Without the tint of a step, the tooltip is as white as the page.
-  .pix-navigation-button:not([aria-current='step'], .pix-navigation-button--step-past)
-    + .pix-navigation-button__tooltip {
-    border: 1px solid var(--pix-primary-100);
-  }
+// Tint of a step, on the entry and on its tooltip, which stands outside of the
+// navigation and needs an opaque background.
+@mixin step-tint($opacity) {
+  $tint: rgb(var(--pix-primary-700-inline), $opacity);
 
-  .pix-navigation-button.pix-navigation-button--step-past {
-    color: currentColor;
-    background-color: rgb(var(--pix-primary-700-inline), 0.2);
+  background-color: $tint;
 
-    + .pix-navigation-button__tooltip {
-      background:
-        linear-gradient(
-          0deg,
-          rgb(var(--pix-primary-700-inline), 0.2) 0%,
-          rgb(var(--pix-primary-700-inline), 0.2) 100%
-        ),
-        var(--pix-neutral-0);
-    }
-  }
-
-  .pix-navigation-button.pix-navigation-button--step-upcoming {
-    color: var(--pix-neutral-500);
-    background-color: unset;
-    cursor: not-allowed;
-
-    &:focus {
-      color: currentColor;
-      background-color: var(--pix-neutral-0);
-    }
-  }
-
-  .pix-navigation-button {
-    border-radius: var(--pix-spacing-2x);
-
-    &:focus,
-    &:focus-visible {
-      outline: 2px solid var(--pix-primary-700);
-      outline-offset: 2px;
-    }
-  }
-
-  .pix-navigation-button[aria-current='step'] {
-    background-color: rgb(var(--pix-primary-700-inline), 0.7);
-    color: var(--pix-neutral-0);
-    border-radius: var(--pix-spacing-2x);
-    font-weight: var(--pix-font-bold);
-
-    + .pix-navigation-button__tooltip {
-      color: var(--pix-neutral-0);
-      background:
-        linear-gradient(
-          0deg,
-          rgb(var(--pix-primary-700-inline), 0.7) 0%,
-          rgb(var(--pix-primary-700-inline), 0.7) 100%
-        ),
-        var(--pix-neutral-0);
-    }
-  }
-
-  .pix-navigation-button:not(
-    [aria-current='step'],
-    .pix-navigation-button--step-past,
-    .pix-navigation-button--step-upcoming
-  ) {
-    &:hover {
-      background-color: rgb(var(--pix-primary-700-inline), 0.2);
-      color: var(--pix-neutral-700);
-    }
-
-    &:focus,
-    &:focus-visible {
-      background-color: rgb(var(--pix-primary-700-inline), 0.7);
-      color: var(--pix-neutral-0);
-      border-radius: var(--pix-spacing-2x);
-    }
-
-    // After the hover, which must not darken the text of the selected entry.
-    &.active {
-      background-color: rgb(var(--pix-primary-700-inline), 0.7);
-      color: var(--pix-neutral-0);
-      font-weight: var(--pix-font-bold);
-    }
+  + .pix-navigation-button__tooltip {
+    background: linear-gradient($tint, $tint), var(--pix-neutral-0);
   }
 }
 
@@ -106,23 +31,20 @@
   font-weight: 400;
   // stylelint-disable-next-line custom-property-pattern
   font-family: var(--_pix-font-family-title);
+  border-radius: var(--pix-spacing-2x);
   overflow: hidden;
   transition: padding 0.3s ease;
 
+  &:hover,
   &:focus,
-  &:focus-visible,
-  &.active,
-  &:hover {
+  &.active {
     background-color: var(
       --pix-navigation-highlight-color,
       rgb(var(--pix-navigation-text-color), 0.2)
     );
-    border-radius: var(--pix-spacing-2x);
   }
 
-  &:focus,
-  &:focus-visible {
-    border-radius: var(--pix-spacing-2x);
+  &:focus {
     outline: 1px solid currentcolor;
   }
 
@@ -195,6 +117,69 @@
 @keyframes pix-navigation-button-tooltip {
   from {
     opacity: 0;
+  }
+}
+
+// After the default styles of the entries, which it overrides.
+.pix-app-layout--primary-light {
+  .pix-navigation-button:focus {
+    outline: 2px solid var(--pix-primary-700);
+    outline-offset: 2px;
+  }
+
+  .pix-navigation-button--step-past {
+    @include step-tint(0.2);
+
+    color: currentcolor;
+  }
+
+  .pix-navigation-button--step-current {
+    @include step-tint(0.7);
+
+    color: var(--pix-neutral-0);
+    font-weight: var(--pix-font-bold);
+
+    + .pix-navigation-button__tooltip {
+      color: var(--pix-neutral-0);
+    }
+  }
+
+  .pix-navigation-button--step-upcoming {
+    color: var(--pix-neutral-500);
+    background-color: unset;
+    cursor: not-allowed;
+
+    &:focus {
+      color: currentcolor;
+      background-color: var(--pix-neutral-0);
+    }
+  }
+
+  // Without the tint of a step, the tooltip is as white as the page.
+  .pix-navigation-button:not(
+      .pix-navigation-button--step-past,
+      .pix-navigation-button--step-current
+    )
+    + .pix-navigation-button__tooltip {
+    border: 1px solid var(--pix-primary-100);
+  }
+
+  .pix-navigation-button:not(
+    .pix-navigation-button--step-past,
+    .pix-navigation-button--step-current,
+    .pix-navigation-button--step-upcoming
+  ) {
+    &:hover {
+      color: currentcolor;
+      background-color: rgb(var(--pix-primary-700-inline), 0.2);
+    }
+
+    // After the hover, which must not darken the text of the selected entry.
+    &:focus,
+    &.active {
+      color: var(--pix-neutral-0);
+      background-color: rgb(var(--pix-primary-700-inline), 0.7);
+    }
   }
 }
 
