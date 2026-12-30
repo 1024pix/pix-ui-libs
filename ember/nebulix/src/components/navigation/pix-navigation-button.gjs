@@ -61,6 +61,21 @@ export default class PixNavigationButton extends Component {
     return classes.join(' ');
   }
 
+  get ariaCurrent() {
+    if (!this.args.route || !this.router.currentRouteName) {
+      return undefined;
+    }
+
+    const models = this.args.model ? [this.args.model] : [];
+    const queryParams = this.args.query ?? {};
+    if (!this.router.isActive(this.args.route, ...models, { queryParams })) {
+      return undefined;
+    }
+
+    // The entry of a parent route is highlighted too, but is not the page itself.
+    return this.isActiveRoute ? 'page' : 'true';
+  }
+
   get plainIcon() {
     return this.args.iconPlain ?? this.isActiveRoute;
   }
@@ -98,6 +113,7 @@ export default class PixNavigationButton extends Component {
           @query={{if @query @query this.defaultParams}}
           class={{this.classNames}}
           target={{if this.isLinkOpenInANewWindow "_blank"}}
+          aria-current={{this.ariaCurrent}}
           ...attributes
         >
           {{#if @icon}}

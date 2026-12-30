@@ -106,7 +106,7 @@ export default class PixStructureSwitcher extends Component {
           aria-controls={{this.listId}}
           id={{this.switcherId}}
           @triggerAction={{this.toggleMenu}}
-          aria-expanded={{this.isMenuOpen}}
+          aria-expanded={{if this.isMenuOpen "true" "false"}}
         >{{@label}}</PixButton>
         {{#if this.isMenuOpen}}
           <div

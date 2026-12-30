@@ -50,8 +50,8 @@ Tous sont **obligatoires**.
 ## Les entrées
 
 `PixNavigationButton` est une entrée de menu. Avec `@route`, l'entrée
-correspondant à la page affichée est mise en avant automatiquement — vous
-n'avez pas d'état actif à gérer.
+correspondant à la page affichée est mise en avant automatiquement, y compris
+pour les lecteurs d'écran (`aria-current`) — vous n'avez pas d'état actif à gérer.
 
 Donnez à chaque entrée un `@icon` : c'est tout ce qui subsiste une fois la
 navigation repliée.

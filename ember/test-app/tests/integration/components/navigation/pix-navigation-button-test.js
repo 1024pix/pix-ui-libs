@@ -183,6 +183,27 @@ module('Integration | Component | pix-navigation-button', function (hooks) {
     assert.dom('.pix-navigation-button__tooltip').doesNotExist();
   });
 
+  [
+    { currentRouteName: 'hello', isActive: true, ariaCurrent: 'page' },
+    { currentRouteName: 'hello.child', isActive: true, ariaCurrent: 'true' },
+    { currentRouteName: 'bye', isActive: false, ariaCurrent: null },
+  ].forEach(function ({ currentRouteName, isActive, ariaCurrent }) {
+    test(`it sets aria-current to ${ariaCurrent} when current route is ${currentRouteName}`, async function (assert) {
+      // given
+      const routerService = this.owner.lookup('service:router');
+      sinon.stub(routerService, 'currentRouteName').value(currentRouteName);
+      sinon.stub(routerService, 'isActive').returns(isActive);
+
+      // when
+      const screen = await render(
+        hbs`<PixNavigationButton @route='hello' @icon='power'>content</PixNavigationButton>`,
+      );
+
+      // then
+      assert.strictEqual(screen.getByRole('link').getAttribute('aria-current'), ariaCurrent);
+    });
+  });
+
   test('it displays the plain icon of an EmberJS link with @iconPlain', async function (assert) {
     // when
     await render(

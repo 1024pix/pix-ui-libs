@@ -138,7 +138,7 @@ export default class PixNavigation extends Component {
         {{/if}}
         <div class="pix-navigation__burger-menu"><PixButton
             aria-controls="{{this.navigationId}} {{this.footerId}}"
-            aria-expanded={{this.navigationMenuOpened}}
+            aria-expanded={{if this.navigationMenuOpened "true" "false"}}
             @iconBefore={{if this.navigationMenuOpened "close" "menu"}}
             @triggerAction={{this.toggleNavigationMenu}}
           >

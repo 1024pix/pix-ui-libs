@@ -52,6 +52,22 @@ module('Integration | Component | pix-structure-switcher', function (hooks) {
       assert.ok(screen.getByRole('option', { name: 'Tomate' }));
     });
 
+    test('it announces whether the dropdown is opened', async function (assert) {
+      // given
+      const screen = await render(
+        hbs`<PixStructureSwitcher @label='Changer de structure' @structures={{this.structures}} />`,
+      );
+      const button = screen.getByRole('button', { name: 'Changer de structure' });
+      assert.dom(button).hasAttribute('aria-expanded', 'false');
+
+      // when
+      await userEvent.click(button);
+      await screen.findByRole('option', { name: 'Tomate' });
+
+      // then
+      assert.dom(button).hasAttribute('aria-expanded', 'true');
+    });
+
     test('it not display default option', async function (assert) {
       // given
       const screen = await render(

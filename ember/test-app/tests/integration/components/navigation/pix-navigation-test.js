@@ -191,6 +191,19 @@ module('Integration | Component | pix-navigation', function (hooks) {
       });
     });
 
+    test('it should announce whether the menu is opened', async function (assert) {
+      // given
+      const screen = await render(hbs`<PixNavigation @texts={{this.texts}} />`);
+      const menuButton = screen.getByText('open').closest('button');
+      assert.dom(menuButton).hasAttribute('aria-expanded', 'false');
+
+      // when
+      await click(menuButton);
+
+      // then
+      assert.dom(menuButton).hasAttribute('aria-expanded', 'true');
+    });
+
     test('it should close the menu on route change', async function (assert) {
       // given
       const router = this.owner.lookup('service:router');
