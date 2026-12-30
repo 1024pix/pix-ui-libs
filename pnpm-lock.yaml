@@ -249,8 +249,8 @@ importers:
         specifier: 7.1.0
         version: 7.1.0(@glimmer/component@2.2.1(supports-color@11.0.0))(@glint/template@1.11.2)(supports-color@11.0.0)
       kolay:
-        specifier: 6.0.3
-        version: 6.0.3(patch_hash=7e6fb9fd4a66dfb99916ac9ed5c7ac0542ae5294780929714b4bd194b5bf5874)(@babel/core@8.1.9)(@codemirror/lang-css@6.3.1)(@ember/test-helpers@5.8.1(@babel/core@8.1.9)(supports-color@11.0.0))(@lezer/javascript@1.5.5)(@lezer/lr@1.4.10)(rolldown@1.5.1)(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.3)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.2)(yaml@2.9.1))
+        specifier: 6.0.4
+        version: 6.0.4(patch_hash=7e6fb9fd4a66dfb99916ac9ed5c7ac0542ae5294780929714b4bd194b5bf5874)(@babel/core@8.1.9)(@codemirror/lang-css@6.3.1)(@ember/test-helpers@5.8.1(@babel/core@8.1.9)(supports-color@11.0.0))(@lezer/javascript@1.5.5)(@lezer/lr@1.4.10)(rolldown@1.5.1)(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.3)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.2)(yaml@2.9.1))
       shiki:
         specifier: 4.8.2
         version: 4.8.2
@@ -5939,8 +5939,8 @@ packages:
     resolution: {integrity: sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==}
     engines: {node: '>=0.10.0'}
 
-  kolay@6.0.3:
-    resolution: {integrity: sha512-/FBzF+Xt11pH8AJ5Kzimzk8QdTUws6dU2/Ug/ozUqXKdY/FoMOqq+pHvN0JMmvZg8WoD1PCEQNl0FBWhRArxaw==}
+  kolay@6.0.4:
+    resolution: {integrity: sha512-vPee3OK53vOVyQE31iO9DHm3gt8wW2/I2Nr2ix39QY85sIROSrfrRZacTlmD7JZRBX/QihngyRTnX6jxFVt2pg==}
     engines: {node: '>= 18'}
 
   kuler@2.0.0:
@@ -15512,7 +15512,7 @@ snapshots:
 
   kind-of@6.0.3: {}
 
-  kolay@6.0.3(patch_hash=7e6fb9fd4a66dfb99916ac9ed5c7ac0542ae5294780929714b4bd194b5bf5874)(@babel/core@8.1.9)(@codemirror/lang-css@6.3.1)(@ember/test-helpers@5.8.1(@babel/core@8.1.9)(supports-color@11.0.0))(@lezer/javascript@1.5.5)(@lezer/lr@1.4.10)(rolldown@1.5.1)(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.3)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.2)(yaml@2.9.1)):
+  kolay@6.0.4(patch_hash=7e6fb9fd4a66dfb99916ac9ed5c7ac0542ae5294780929714b4bd194b5bf5874)(@babel/core@8.1.9)(@codemirror/lang-css@6.3.1)(@ember/test-helpers@5.8.1(@babel/core@8.1.9)(supports-color@11.0.0))(@lezer/javascript@1.5.5)(@lezer/lr@1.4.10)(rolldown@1.5.1)(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.3)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.2)(yaml@2.9.1)):
     dependencies:
       '@11ty/gray-matter': 3.0.0
       '@ember/test-waiters': 4.1.2(supports-color@11.0.0)
