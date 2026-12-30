@@ -76,35 +76,39 @@
     background-color: var(--pix-primary-10);
 
     --pix-navigation-color: var(--pix-primary-900);
-    --pix-navigation-text-color: var(--pix-neutral-0);
+    --pix-navigation-text-color: var(--pix-neutral-0-inline);
   }
 
   &--orga {
     background-color: var(--pix-orga-50);
 
     --pix-navigation-color: var(--pix-orga-500);
-    --pix-navigation-text-color: var(--pix-neutral-0);
+    --pix-navigation-text-color: var(--pix-neutral-0-inline);
+    // A lighter highlight would not leave enough contrast with the white text.
+    --pix-navigation-highlight-color: rgb(var(--pix-neutral-900-inline), 0.3);
   }
 
   &--certif {
     background-color: var(--pix-certif-50);
 
     --pix-navigation-color: var(--pix-certif-500);
-    --pix-navigation-text-color: var(--pix-neutral-0);
+    --pix-navigation-text-color: var(--pix-neutral-0-inline);
+    // A lighter highlight would not leave enough contrast with the white text.
+    --pix-navigation-highlight-color: rgb(var(--pix-neutral-900-inline), 0.3);
   }
 
   &--primary {
     background-color: var(--pix-primary-10);
 
     --pix-navigation-color: var(--pix-primary-700);
-    --pix-navigation-text-color: var(--pix-neutral-0);
+    --pix-navigation-text-color: var(--pix-neutral-0-inline);
   }
 
   &--modulix {
     background-color: var(--pix-neutral-0);
 
     --pix-navigation-color: var(--pix-primary-10);
-    --pix-navigation-text-color: var(--pix-neutral-800);
+    --pix-navigation-text-color: var(--pix-neutral-800-inline);
     --pix-navigation-width: 88px;
     --pix-navigation-mobile-button-color: var(--pix-neutral-800);
   }

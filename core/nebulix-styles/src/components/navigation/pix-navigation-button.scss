@@ -14,40 +14,21 @@
   // stylelint-disable-next-line custom-property-pattern
   font-family: var(--_pix-font-family-title);
 
-  &:focus::before,
-  &:focus-visible::before,
-  &.active::before,
-  &:hover::before {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: currentcolor;
+  &:focus,
+  &:focus-visible,
+  &.active,
+  &:hover {
+    background-color: var(
+      --pix-navigation-highlight-color,
+      rgb(var(--pix-navigation-text-color), 0.2)
+    );
     border-radius: var(--pix-spacing-2x);
-    content: '';
-  }
-
-  &:hover::before {
-    opacity: 0.3;
   }
 
   &:focus,
   &:focus-visible {
     border-radius: var(--pix-spacing-2x);
     outline: 1px solid currentcolor;
-
-    &::before {
-      opacity: 0.3;
-    }
-  }
-
-  &:active::before {
-    opacity: 0.5;
-  }
-
-  &.active::before {
-    opacity: 0.2;
   }
 
   &.active {

@@ -3,7 +3,9 @@
 
 :root {
   --pix-navigation-width: 15rem;
-  --pix-navigation-mobile-button-color: --pix-neutral-0;
+  // Defaults for a navigation used without PixAppLayout, which overrides them.
+  --pix-navigation-color: var(--pix-neutral-0);
+  --pix-navigation-text-color: var(--pix-neutral-800-inline);
 }
 
 .pix-navigation {
@@ -16,14 +18,14 @@
   align-items: stretch;
   justify-content: space-between;
   width: 100%;
-  color: var(--pix-navigation-text-color);
+  color: rgb(var(--pix-navigation-text-color));
   background-color: var(--pix-navigation-color);
   border-radius: var(--pix-spacing-6x);
   transition: all 0.3s ease;
 
   @include breakpoints.device-is('tablet') {
     width: var(--pix-navigation-width);
-    min-height: calc(100vh - var(--pix-app-layout-top) - 2 * var(--pix-spacing-6x));
+    min-height: calc(100vh - var(--pix-app-layout-top, 0rem) - 2 * var(--pix-spacing-6x));
     padding: var(--pix-spacing-6x) var(--pix-spacing-4x);
   }
 
@@ -89,7 +91,7 @@
     }
 
     svg {
-      color: var(--pix-navigation-mobile-button-color);
+      color: var(--pix-navigation-mobile-button-color, rgb(var(--pix-navigation-text-color)));
     }
 
     .pix-button {
@@ -179,7 +181,7 @@
 
     & .pix-button--primary {
       color: var(--pix-navigation-color);
-      background-color: var(--pix-navigation-text-color);
+      background-color: rgb(var(--pix-navigation-text-color));
 
       &:hover {
         color: currentcolor;
