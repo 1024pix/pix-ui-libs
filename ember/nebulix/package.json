@@ -139,7 +139,6 @@
       "./components/pix-breadcrumb.js": "./dist/_app_/components/pix-breadcrumb.js",
       "./components/pix-navigation-button.js": "./dist/_app_/components/pix-navigation-button.js",
       "./components/pix-navigation-separator.js": "./dist/_app_/components/pix-navigation-separator.js",
-      "./components/pix-navigation-shrunk-button.js": "./dist/_app_/components/pix-navigation-shrunk-button.js",
       "./components/pix-navigation.js": "./dist/_app_/components/pix-navigation.js",
       "./components/pix-pagination.js": "./dist/_app_/components/pix-pagination.js",
       "./components/pix-segmented-control.js": "./dist/_app_/components/pix-segmented-control.js",

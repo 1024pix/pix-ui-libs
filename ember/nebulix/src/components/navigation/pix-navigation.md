@@ -56,6 +56,10 @@ n'avez pas d'état actif à gérer.
 Donnez à chaque entrée un `@icon` : c'est tout ce qui subsiste une fois la
 navigation repliée.
 
+`@iconOnly` réduit une entrée à son icône et place son libellé dans une
+infobulle, même si la navigation n'est pas repliée. Le libellé reste le nom du
+lien pour les lecteurs d'écran, et s'affiche normalement dans le menu mobile.
+
 `PixNavigationSeparator` trace un filet entre deux familles d'entrées. Il n'a
 aucun argument.
 

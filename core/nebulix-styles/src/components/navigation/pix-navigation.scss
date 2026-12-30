@@ -11,6 +11,7 @@
 .pix-navigation {
   --bg-color-focus: rgb(var(--pix-neutral-100-inline), 50%);
   --bg-color-active: rgb(var(--pix-neutral-100-inline), 30%);
+  --pix-navigation-label-width: 0;
 
   display: flex;
   flex-direction: column;
@@ -23,7 +24,17 @@
   border-radius: var(--pix-spacing-6x);
   transition: all 0.3s ease;
 
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
   @include breakpoints.device-is('tablet') {
+    // Room left for a label in an expanded navigation (15rem), once removed the
+    // paddings of the navigation and of the button, the icon and its gap.
+    --pix-navigation-label-width: calc(
+      15rem - 2 * var(--pix-spacing-4x) - 2 * var(--pix-spacing-3x) - 1.5rem - var(--pix-spacing-2x)
+    );
+
     width: var(--pix-navigation-width);
     min-height: calc(100vh - var(--pix-app-layout-top, 0rem) - 2 * var(--pix-spacing-6x));
     padding: var(--pix-spacing-6x) var(--pix-spacing-4x);
@@ -40,11 +51,12 @@
   &--shrunk {
     --pix-navigation-width: 88px;
 
-    transition: all 0.3s ease;
-
-    footer > :not(.navigation-tooltip) {
-      display: none;
-      opacity: 0;
+    // The opened menu is never shrunk on mobile.
+    @include breakpoints.device-is('tablet') {
+      footer > :not(.pix-navigation-button-container) {
+        display: none;
+        opacity: 0;
+      }
     }
   }
 
@@ -120,7 +132,7 @@
   &__nav {
     display: none;
     flex-direction: column;
-    gap: 0;
+    gap: var(--pix-spacing-1x);
     align-self: stretch;
     padding: 0 var(--pix-spacing-6x);
 
