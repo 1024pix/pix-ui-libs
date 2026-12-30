@@ -24,6 +24,7 @@ PixNavigation :
 
 - Add `@displayShrunkNavigationButton` to show or hide the shrink button
 - Announce to screen readers whether the mobile menu is opened
+- Close the mobile menu with the escape key, and give the focus back to its button
 - Space out the entries of the opened mobile menu, which now applies the `gap` set by apps
 - Fix the color of the mobile menu button without PixAppLayout
 - Keep the whole footer of the mobile menu when the navigation has been shrunk on a larger screen

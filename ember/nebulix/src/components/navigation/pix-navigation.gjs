@@ -6,6 +6,7 @@ import { service } from '@ember/service';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
+import onEscapeAction from '../../modifiers/on-escape-action.js';
 import PixButton from '../actions/pix-button.gjs';
 import PixIconButton from '../actions/pix-icon-button.gjs';
 
@@ -86,6 +87,15 @@ export default class PixNavigation extends Component {
   }
 
   @action
+  closeNavigationOnEscape(event) {
+    // The key may already have closed an element of the menu, such as PixStructureSwitcher.
+    if (!this.navigationMenuOpened || event.defaultPrevented) return;
+
+    this.toggleNavigationMenu();
+    document.getElementById(this.menuButtonId).focus();
+  }
+
+  @action
   shrinkNavigation() {
     this.shrinkNavigationService.shrinkNavigation();
   }
@@ -108,6 +118,10 @@ export default class PixNavigation extends Component {
     return `${this._navigationId}-nav`;
   }
 
+  get menuButtonId() {
+    return `${this._navigationId}-menu-button`;
+  }
+
   get footerId() {
     return `${this._navigationId}-footer`;
   }
@@ -124,6 +138,7 @@ export default class PixNavigation extends Component {
       class="pix-navigation
         {{if this.navigationMenuOpened 'pix-navigation--opened'}}
         {{if this.shrinkNavigationService.isShrunk 'pix-navigation--shrunk'}}"
+      {{onEscapeAction this.closeNavigationOnEscape}}
     >
       <header class="pix-navigation__brand">{{yield to="brand"}}
         {{#if this.displayCollapsedNavigationButton}}
@@ -137,6 +152,7 @@ export default class PixNavigation extends Component {
           </div>
         {{/if}}
         <div class="pix-navigation__burger-menu"><PixButton
+            id={{this.menuButtonId}}
             aria-controls="{{this.navigationId}} {{this.footerId}}"
             aria-expanded={{if this.navigationMenuOpened "true" "false"}}
             @iconBefore={{if this.navigationMenuOpened "close" "menu"}}

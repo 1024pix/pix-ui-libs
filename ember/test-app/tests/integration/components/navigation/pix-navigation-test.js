@@ -1,5 +1,5 @@
 import { render, within } from '@1024pix/ember-testing-library';
-import { click, settled } from '@ember/test-helpers';
+import { click, focus, settled, triggerKeyEvent } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
@@ -201,6 +201,78 @@ module('Integration | Component | pix-navigation', function (hooks) {
 
       // then
       assert.dom(menuButton).hasAttribute('aria-expanded', 'true');
+    });
+
+    test('it should close the menu with the escape key and focus its button', async function (assert) {
+      // given
+      const screen = await render(
+        hbs`<PixNavigation @texts={{this.texts}}>
+  <:navElements>
+    <PixNavigationButton @icon='power' @step='upcoming'>Étape à venir</PixNavigationButton>
+  </:navElements>
+</PixNavigation>`,
+      );
+      const menuButton = screen.getByText('open').closest('button');
+      // Tests run on a large screen, where this button is hidden and cannot be focused.
+      menuButton.parentElement.style.display = 'block';
+      await click(menuButton);
+      const link = screen.getByText('Étape à venir').closest('a');
+      await focus(link);
+
+      // when
+      await triggerKeyEvent(link, 'keyup', 'Escape');
+
+      // then
+      assert.dom(menuButton).hasAttribute('aria-expanded', 'false');
+      assert.dom(menuButton).isFocused();
+    });
+
+    test('it should first close an opened PixStructureSwitcher with the escape key', async function (assert) {
+      // given
+      this.structures = [{ value: '1', label: 'Structure 1' }];
+      this.onChange = () => {};
+      const screen = await render(
+        hbs`<PixNavigation @texts={{this.texts}}>
+  <:footer>
+    <PixStructureSwitcher
+      @label='Structures'
+      @value='1'
+      @structures={{this.structures}}
+      @onChange={{this.onChange}}
+    />
+  </:footer>
+</PixNavigation>`,
+      );
+      const menuButton = screen.getByText('open').closest('button');
+      await click(menuButton);
+      const switcherButton = screen.getByText('Structures', { selector: 'button' });
+      await click(switcherButton);
+      assert.dom(switcherButton).hasAttribute('aria-expanded', 'true');
+
+      // when / then
+      await triggerKeyEvent(switcherButton, 'keyup', 'Escape');
+      assert.dom(switcherButton).hasAttribute('aria-expanded', 'false');
+      assert.dom(menuButton).hasAttribute('aria-expanded', 'true');
+
+      await triggerKeyEvent(switcherButton, 'keyup', 'Escape');
+      assert.dom(menuButton).hasAttribute('aria-expanded', 'false');
+    });
+
+    test('it should not move the focus with the escape key when the menu is closed', async function (assert) {
+      // given
+      const screen = await render(
+        hbs`<PixNavigation @texts={{this.texts}}>
+  <:navElements><a href='/toto'>mon lien</a></:navElements>
+</PixNavigation>`,
+      );
+      const link = screen.getByText('mon lien');
+      await focus(link);
+
+      // when
+      await triggerKeyEvent(link, 'keyup', 'Escape');
+
+      // then
+      assert.dom(link).isFocused();
     });
 
     test('it should close the menu on route change', async function (assert) {

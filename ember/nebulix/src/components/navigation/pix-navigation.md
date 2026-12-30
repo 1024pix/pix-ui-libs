@@ -76,7 +76,8 @@ La navigation de `primary-light` est trop étroite pour les libellés : ajoutez
 `PixNavigationSeparator` trace un filet entre deux familles d'entrées. Il n'a
 aucun argument.
 
-Le menu se referme de lui-même à chaque changement de page sur mobile.
+Sur mobile, le menu se referme de lui-même à chaque changement de page, ou avec la
+touche Échap.
 
 ## Navigation repliable
 
