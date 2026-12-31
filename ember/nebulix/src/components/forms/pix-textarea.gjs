@@ -37,8 +37,16 @@ export default class PixTextarea extends Component {
     return `${this.id}-error`;
   }
 
+  get lengthIndicatorId() {
+    return `${this.id}-length`;
+  }
+
   get ariaDescribedBy() {
-    return this.args.errorMessage ? this.errorId : null;
+    const ids = [
+      this.args.maxlength && this.lengthIndicatorId,
+      this.args.errorMessage && this.errorId,
+    ];
+    return ids.filter(Boolean).join(' ') || null;
   }
 
   get remainingCharacters() {
@@ -81,7 +89,7 @@ export default class PixTextarea extends Component {
 
         {{#if @maxlength}}
           {{! prettier-ignore }}
-          <p class="pix-textarea-container__text-length-indicator">{{this.textLengthIndicator}} / {{@maxlength}}</p>
+          <p id={{this.lengthIndicatorId}} class="pix-textarea-container__text-length-indicator">{{this.textLengthIndicator}} / {{@maxlength}}</p>
         {{/if}}
 
         {{#if @errorMessage}}
