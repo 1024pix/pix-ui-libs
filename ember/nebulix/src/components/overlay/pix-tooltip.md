@@ -8,7 +8,8 @@ title: PixTooltip
 d'une icône, le détail d'un calcul, un intitulé tronqué.
 
 L'infobulle est un complément, jamais le seul support d'une information : elle
-ne s'affiche pas au toucher, et disparaît dès que le pointeur s'éloigne. Ce qui
+ne s'affiche pas au toucher, et disparaît dès que le pointeur s'éloigne ou avec la
+touche Échap. Ce qui
 est indispensable doit rester visible dans la page.
 
 ## Utilisation
@@ -40,10 +41,9 @@ Les deux blocs sont attendus : `:triggerElement` porte l'élément déclencheur,
 qui fait annoncer l'infobulle par les lecteurs d'écran. Sans lui, le texte leur
 reste invisible.
 
-Le composant rend le déclencheur accessible au clavier de lui-même. Si celui-ci
-l'est déjà — un bouton, un lien — indiquez-le avec
-`@isTriggerElementFocusable={{true}}`, pour éviter un arrêt de tabulation en
-double.
+Le composant rend le déclencheur accessible au clavier de lui-même, sauf s'il
+contient déjà un élément qui l'est — un bouton, un lien. Vous n'avez rien à indiquer :
+`@isTriggerElementFocusable={{true}}` ne sert qu'à empêcher cet ajout dans tous les cas.
 
 ## Position
 

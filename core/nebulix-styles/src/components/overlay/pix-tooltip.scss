@@ -11,23 +11,7 @@
     width: 100%;
   }
 
-  &__trigger-element:hover + .pix-tooltip__content {
-    visibility: visible;
-    opacity: 1;
-  }
-}
-
-@supports selector(:has(*)) {
-  .pix-tooltip--visible:has(.pix-tooltip__trigger-element :focus-visible) {
-    .pix-tooltip__content {
-      visibility: visible;
-      opacity: 1;
-    }
-  }
-}
-
-@supports not selector(:has(*)) {
-  .pix-tooltip--visible .pix-tooltip__trigger-element:focus-within + .pix-tooltip__content {
+  &--visible > .pix-tooltip__content {
     visibility: visible;
     opacity: 1;
   }
@@ -48,7 +32,19 @@
   visibility: hidden;
   opacity: 0;
   transition: opacity 0.3s;
-  pointer-events: none;
+
+  // Fills the gap with the trigger, so that the pointer can reach the tooltip.
+  &::after {
+    position: absolute;
+    inset: -10px 0;
+    z-index: -1;
+    content: '';
+  }
+
+  &--left::after,
+  &--right::after {
+    inset: 0 -10px;
+  }
 
   &--inline {
     white-space: nowrap;
