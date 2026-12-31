@@ -1,6 +1,9 @@
 @use 'pix-design-tokens/typography';
 
 .pix-button {
+  // Keeps a 3:1 contrast on white, even with the opacity of a disabled button.
+  --pix-button-focus-color: var(--pix-primary-900);
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -9,6 +12,12 @@
   border: 2px solid transparent;
   outline: none;
   cursor: pointer;
+
+  // Default focus indicator, for the variants and states which do not have their own.
+  &:focus-visible {
+    outline: 2px solid var(--pix-button-focus-color);
+    outline-offset: 2px;
+  }
 
   &[aria-disabled='true'] {
     cursor: not-allowed;
@@ -53,6 +62,8 @@
   }
 
   &--primary-white {
+    --pix-button-focus-color: var(--pix-neutral-0);
+
     color: var(--pix-primary-500);
     background-color: var(--pix-neutral-0);
 
@@ -128,6 +139,8 @@
   }
 
   &--secondary-white {
+    --pix-button-focus-color: var(--pix-neutral-0);
+
     color: var(--pix-neutral-0);
     background-color: transparent;
     border: 2px solid var(--pix-neutral-0);
@@ -175,6 +188,8 @@
   }
 
   &--tertiary-white {
+    --pix-button-focus-color: var(--pix-neutral-0);
+
     padding-right: 0;
     padding-left: 0;
     color: var(--pix-neutral-0);
@@ -230,6 +245,8 @@
 
   // DO NOT USE DEPRECATED
   &--transparent-dark {
+    --pix-button-focus-color: var(--pix-neutral-0);
+
     color: var(--pix-neutral-0);
     background-color: transparent;
 
