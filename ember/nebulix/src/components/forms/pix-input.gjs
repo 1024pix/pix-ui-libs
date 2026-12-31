@@ -55,7 +55,7 @@ export default class PixInput extends PixInputBase {
             id={{this.id}}
             class="pix-input__input {{this.validationStatusClassName}}"
             value={{@value}}
-            aria-required="{{if @requiredLabel true false}}"
+            aria-required={{if @requiredLabel "true"}}
             required={{if @requiredLabel true false}}
             aria-invalid={{this.ariaInvalid}}
             aria-describedby={{this.ariaDescribedBy}}

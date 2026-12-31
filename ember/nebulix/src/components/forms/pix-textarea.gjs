@@ -70,7 +70,7 @@ export default class PixTextarea extends Component {
           id={{this.id}}
           value={{@value}}
           maxlength={{if @maxlength @maxlength}}
-          aria-required="{{if @requiredLabel true false}}"
+          aria-required={{if @requiredLabel "true"}}
           required={{if @requiredLabel true false}}
           aria-invalid={{if @errorMessage "true"}}
           aria-describedby={{this.ariaDescribedBy}}

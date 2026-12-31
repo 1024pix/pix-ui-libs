@@ -62,7 +62,7 @@ export default class PixCode extends PixInputBase {
           class="pix-code"
           style={{this.style}}
           value={{@value}}
-          aria-required="{{if @requiredLabel true false}}"
+          aria-required={{if @requiredLabel "true"}}
           required={{if @requiredLabel true false}}
           maxlength={{this.length}}
           minlength={{this.length}}

@@ -77,7 +77,7 @@ export default class PixInputPassword extends PixInputBase {
             id={{this.id}}
             type={{if this.isPasswordVisible "text" "password"}}
             value={{@value}}
-            aria-required="{{if @requiredLabel true false}}"
+            aria-required={{if @requiredLabel "true"}}
             required={{if @requiredLabel true false}}
             aria-invalid={{this.ariaInvalid}}
             aria-describedby={{this.ariaDescribedBy}}

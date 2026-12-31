@@ -119,7 +119,7 @@ module('Integration | Component | PixCode', function (hooks) {
       );
     });
 
-    test('it has no error attribute by default', async function (assert) {
+    test('it has no error nor required attribute by default', async function (assert) {
       // when
       const screen = await render(hbs`<PixCode @length={{10}}><:label>Champ</:label></PixCode>`);
 
@@ -127,6 +127,7 @@ module('Integration | Component | PixCode', function (hooks) {
       const field = screen.getByLabelText('Champ');
       assert.dom(field).doesNotHaveAttribute('aria-invalid');
       assert.dom(field).doesNotHaveAttribute('aria-describedby');
+      assert.dom(field).doesNotHaveAttribute('aria-required');
     });
   });
 });

@@ -155,7 +155,7 @@ module('Integration | Component | PixInput', function (hooks) {
       );
     });
 
-    test('it has no error attribute by default', async function (assert) {
+    test('it has no error nor required attribute by default', async function (assert) {
       // when
       const screen = await render(hbs`<PixInput><:label>Champ</:label></PixInput>`);
 
@@ -163,6 +163,7 @@ module('Integration | Component | PixInput', function (hooks) {
       const field = screen.getByLabelText('Champ');
       assert.dom(field).doesNotHaveAttribute('aria-invalid');
       assert.dom(field).doesNotHaveAttribute('aria-describedby');
+      assert.dom(field).doesNotHaveAttribute('aria-required');
     });
   });
 });

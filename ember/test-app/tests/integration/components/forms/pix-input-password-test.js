@@ -139,7 +139,7 @@ module('Integration | Component | pix-input-password', function (hooks) {
       );
     });
 
-    test('it has no error attribute by default', async function (assert) {
+    test('it has no error nor required attribute by default', async function (assert) {
       // when
       const screen = await render(hbs`<PixInputPassword><:label>Champ</:label></PixInputPassword>`);
 
@@ -147,6 +147,7 @@ module('Integration | Component | pix-input-password', function (hooks) {
       const field = screen.getByLabelText('Champ');
       assert.dom(field).doesNotHaveAttribute('aria-invalid');
       assert.dom(field).doesNotHaveAttribute('aria-describedby');
+      assert.dom(field).doesNotHaveAttribute('aria-required');
     });
   });
 });
