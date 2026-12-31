@@ -183,6 +183,23 @@ module('Integration | Component | checkbox', function (hooks) {
       assert.dom(checkbox).hasAttribute('aria-invalid', 'true');
     });
 
+    test(`it should depend on the state, and not on the texts, to be invalid`, async function (assert) {
+      // given
+      const texts = { stateError: 'Sélection incorrecte' };
+
+      // when
+      const screen = await render(
+        <template>
+          <PixCheckbox @state="error"><:label>En erreur</:label></PixCheckbox>
+          <PixCheckbox @texts={{texts}}><:label>Sans état</:label></PixCheckbox>
+        </template>,
+      );
+
+      // then
+      assert.dom(screen.getByLabelText('En erreur')).hasAttribute('aria-invalid', 'true');
+      assert.dom(screen.getByLabelText('Sans état')).hasAttribute('aria-invalid', 'false');
+    });
+
     test(`it should read declarative state info if given`, async function (assert) {
       // given
       const isDisabled = true;

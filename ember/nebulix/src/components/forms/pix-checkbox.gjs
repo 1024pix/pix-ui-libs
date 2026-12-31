@@ -76,7 +76,7 @@ export default class PixCheckbox extends Component {
   }
 
   get ariaInvalidAttribute() {
-    return this.stateErrorMessage ? 'true' : 'false';
+    return this.hasErrorState ? 'true' : 'false';
   }
 
   get isDisabled() {
