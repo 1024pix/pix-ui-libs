@@ -8,10 +8,9 @@ import sinon from 'sinon';
 module('Integration | Component | toast', function (hooks) {
   setupRenderingTest(hooks);
 
-  let ariaLabel, message, toast;
+  let message, toast;
 
   hooks.beforeEach(function () {
-    ariaLabel = 'ariaLabel';
     message = 'message';
 
     toast = {
@@ -20,21 +19,18 @@ module('Integration | Component | toast', function (hooks) {
     };
 
     this.set('toast', toast);
-    this.set('closeButtonAriaLabel', ariaLabel);
+    this.set('texts', { closeButton: 'Fermer la notification' });
   });
   test('renders a component with a container, an icon, a message and a "close" icon button', async function (assert) {
     // when
-    const screen = await render(
-      hbs`<PixToast @toast={{this.toast}} @closeButtonAriaLabel={{this.closeButtonAriaLabel}} />`,
-    );
+    const screen = await render(hbs`<PixToast @toast={{this.toast}} @texts={{this.texts}} />`);
 
     // then
     const icons = await screen.getAllByRole('img', { hidden: true });
 
     assert.dom(screen.getByRole('status')).exists();
-    assert.dom(screen.queryByText(ariaLabel)).exists();
     assert.dom(screen.queryByText(message)).exists();
-    assert.dom(screen.getByRole('button')).exists();
+    assert.dom(screen.getByRole('button', { name: 'Fermer la notification' })).exists();
     assert.strictEqual(icons.length, 2);
   });
 
@@ -45,7 +41,7 @@ module('Integration | Component | toast', function (hooks) {
       pixToastService.removeNotification = sinon.stub();
 
       // when
-      const screen = await render(hbs`<PixToast @toast={{this.toast}} />`);
+      const screen = await render(hbs`<PixToast @toast={{this.toast}} @texts={{this.texts}} />`);
       await click(screen.getByRole('button'));
 
       // then
@@ -59,10 +55,29 @@ module('Integration | Component | toast', function (hooks) {
     this.set('toast', { message, type: 'error' });
 
     // when
-    const screen = await render(hbs`<PixToast @toast={{this.toast}} />`);
+    const screen = await render(hbs`<PixToast @toast={{this.toast}} @texts={{this.texts}} />`);
 
     // then
     assert.dom(screen.getByRole('alert')).exists();
     assert.dom(screen.queryByRole('status')).doesNotExist();
+  });
+
+  test('it should warn when @texts.closeButton is missing', async function (assert) {
+    // given
+    const warnStub = sinon.stub(console, 'warn');
+
+    // when
+    try {
+      await render(hbs`<PixToast @toast={{this.toast}} />`);
+    } finally {
+      warnStub.restore();
+    }
+
+    // then
+    assert.ok(
+      warnStub.calledWithExactly(
+        'WARNING: PixToastContainer: @texts.closeButton is required for accessibility.',
+      ),
+    );
   });
 });
