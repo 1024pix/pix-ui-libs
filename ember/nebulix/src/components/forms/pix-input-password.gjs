@@ -79,6 +79,7 @@ export default class PixInputPassword extends PixInputBase {
             value={{@value}}
             aria-required="{{if @requiredLabel true false}}"
             required={{if @requiredLabel true false}}
+            aria-invalid={{this.ariaInvalid}}
             aria-describedby={{this.ariaDescribedBy}}
             ...attributes
           />
@@ -113,7 +114,7 @@ export default class PixInputPassword extends PixInputBase {
         </div>
 
         {{#if this.hasErrorMessage}}
-          <p id={{this.ariaDescribedBy}} class="pix-input-password__error-message">
+          <p id={{this.errorId}} class="pix-input-password__error-message">
             {{@errorMessage}}
           </p>
         {{/if}}

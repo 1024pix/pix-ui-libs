@@ -43,7 +43,8 @@ import { PixTextarea } from '@1024pix/nebulix-ember';
 ## Erreur
 
 `@errorMessage` affiche un message sous le champ et lui applique le style
-d'erreur. Écrivez-y ce qu'il faut faire pour corriger.
+d'erreur. Écrivez-y ce qu'il faut faire pour corriger. Le message est rattaché au
+champ par `aria-describedby`.
 
 ```gjs live nebulix
 import { PixTextarea } from '@1024pix/nebulix-ember';

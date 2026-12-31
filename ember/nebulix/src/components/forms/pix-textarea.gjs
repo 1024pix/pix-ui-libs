@@ -33,6 +33,14 @@ export default class PixTextarea extends Component {
     return 'textarea-' + guidFor(this);
   }
 
+  get errorId() {
+    return `${this.id}-error`;
+  }
+
+  get ariaDescribedBy() {
+    return this.args.errorMessage ? this.errorId : null;
+  }
+
   get remainingCharacters() {
     if (!this.args.maxlength) return undefined;
     return Number(this.args.maxlength) - this.textLengthIndicator;
@@ -64,6 +72,8 @@ export default class PixTextarea extends Component {
           maxlength={{if @maxlength @maxlength}}
           aria-required="{{if @requiredLabel true false}}"
           required={{if @requiredLabel true false}}
+          aria-invalid={{if @errorMessage "true"}}
+          aria-describedby={{this.ariaDescribedBy}}
           class="pix-textarea-container__input {{if @errorMessage 'pix-textarea--error'}}"
           {{trackTextLength this.updateTextLength @value}}
           ...attributes
@@ -75,10 +85,7 @@ export default class PixTextarea extends Component {
         {{/if}}
 
         {{#if @errorMessage}}
-          <label
-            for={{this.id}}
-            class="pix-textarea-container__error-message"
-          >{{@errorMessage}}</label>
+          <p id={{this.errorId}} class="pix-textarea-container__error-message">{{@errorMessage}}</p>
         {{/if}}
       </div>
 

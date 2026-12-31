@@ -290,4 +290,18 @@ module('Integration | Component | pix-textarea', function (hooks) {
     // then
     assert.contains('Veuillez remplir ce champ.');
   });
+
+  test('it links the error message to the field, without adding it to its name', async function (assert) {
+    // when
+    const screen = await render(
+      hbs`<PixTextarea @errorMessage='Veuillez remplir ce champ.'><:label>Motif</:label></PixTextarea>`,
+    );
+
+    // then
+    const textarea = screen.getByRole('textbox', {
+      name: 'Motif',
+      description: 'Veuillez remplir ce champ.',
+    });
+    assert.dom(textarea).hasAttribute('aria-invalid', 'true');
+  });
 });

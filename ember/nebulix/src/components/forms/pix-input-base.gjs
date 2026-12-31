@@ -36,8 +36,16 @@ export default class PixInputBase extends Component {
     return this.inputValidationError[this.args.validationStatus] || '';
   }
 
+  get errorId() {
+    return `${this.id}-error`;
+  }
+
   get ariaDescribedBy() {
-    return this.args.validationStatus === 'error' ? this.prefix + '-error' : null;
+    return this.hasErrorMessage ? this.errorId : null;
+  }
+
+  get ariaInvalid() {
+    return this.hasError ? 'true' : null;
   }
 
   get rootClassNames() {

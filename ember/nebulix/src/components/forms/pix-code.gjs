@@ -66,12 +66,13 @@ export default class PixCode extends PixInputBase {
           required={{if @requiredLabel true false}}
           maxlength={{this.length}}
           minlength={{this.length}}
+          aria-invalid={{this.ariaInvalid}}
           aria-describedby={{this.ariaDescribedBy}}
           ...attributes
         />
 
         {{#if this.hasErrorMessage}}
-          <p id={{this.ariaDescribedBy}} class="pix-code__error-message">{{@errorMessage}}</p>
+          <p id={{this.errorId}} class="pix-code__error-message">{{@errorMessage}}</p>
         {{/if}}
       </div>
     </div>

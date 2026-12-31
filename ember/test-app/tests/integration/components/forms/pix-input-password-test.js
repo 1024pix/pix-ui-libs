@@ -116,4 +116,37 @@ module('Integration | Component | pix-input-password', function (hooks) {
       assert.dom(screen.getByLabelText('Mot de passe *')).isFocused();
     });
   });
+
+  module('error accessibility', function () {
+    test('it links each error message to its own field', async function (assert) {
+      // when
+      const screen = await render(
+        hbs`<PixInputPassword @validationStatus='error' @errorMessage='Première erreur'><:label>Premier</:label></PixInputPassword>
+<PixInputPassword @validationStatus='error' @errorMessage='Seconde erreur'><:label>Second</:label></PixInputPassword>`,
+      );
+
+      // then
+      const first = screen.getByLabelText('Premier');
+      const second = screen.getByLabelText('Second');
+      assert.dom(first).hasAttribute('aria-invalid', 'true');
+      assert.strictEqual(
+        document.getElementById(first.getAttribute('aria-describedby')).textContent.trim(),
+        'Première erreur',
+      );
+      assert.strictEqual(
+        document.getElementById(second.getAttribute('aria-describedby')).textContent.trim(),
+        'Seconde erreur',
+      );
+    });
+
+    test('it has no error attribute by default', async function (assert) {
+      // when
+      const screen = await render(hbs`<PixInputPassword><:label>Champ</:label></PixInputPassword>`);
+
+      // then
+      const field = screen.getByLabelText('Champ');
+      assert.dom(field).doesNotHaveAttribute('aria-invalid');
+      assert.dom(field).doesNotHaveAttribute('aria-describedby');
+    });
+  });
 });
