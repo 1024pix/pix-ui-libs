@@ -77,7 +77,9 @@ La navigation de `primary-light` est trop étroite pour les libellés : ajoutez
 aucun argument.
 
 Sur mobile, le menu se referme de lui-même à chaque changement de page, ou avec la
-touche Échap.
+touche Échap. Tant qu'il est ouvert, la touche Tab ne parcourt que le menu et son
+bouton. À la fermeture, le focus revient sur ce bouton, sauf si vous l'avez déjà placé
+dans la page.
 
 ## Navigation repliable
 

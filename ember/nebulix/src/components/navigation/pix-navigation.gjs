@@ -10,6 +10,24 @@ import onEscapeAction from '../../modifiers/on-escape-action.js';
 import PixButton from '../actions/pix-button.gjs';
 import PixIconButton from '../actions/pix-icon-button.gjs';
 
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]',
+].join();
+
+function isReachableWithTab(element) {
+  return (
+    element.tabIndex >= 0 &&
+    element.getClientRects().length > 0 &&
+    getComputedStyle(element).visibility === 'visible' &&
+    !element.closest('[inert]')
+  );
+}
+
 /**
  * @typedef {object} PixNavigationTexts
  * @property {string} openMenu - Nom du bouton qui ouvre le menu sur mobile, lu par les lecteurs d'écran. Obligatoire.
@@ -81,8 +99,41 @@ export default class PixNavigation extends Component {
     const disabledElement = event?.srcElement?.closest('[aria-disabled=true]');
 
     if (!disabledElement && this.navigationMenuOpened) {
+      this.focusMenuButtonWhenLeavingMenu();
       this.navigationMenuOpened = false;
       this.router.off('routeDidChange', this.closeNavigation);
+    }
+  }
+
+  // The focused entry is about to be hidden, unless the focus already moved to the page.
+  focusMenuButtonWhenLeavingMenu() {
+    const isFocusInMenu = [this.navigationId, this.footerId].some((id) =>
+      document.getElementById(id)?.contains(document.activeElement),
+    );
+
+    if (isFocusInMenu) {
+      document.getElementById(this.menuButtonId).focus({ preventScroll: true });
+    }
+  }
+
+  @action
+  keepFocusInOpenedMenu(event) {
+    if (event.key !== 'Tab' || !this.navigationMenuOpened || event.defaultPrevented) return;
+
+    // The menu can stay opened while the window grows: it no longer covers the page then.
+    const menuButton = document.getElementById(this.menuButtonId);
+    if (!isReachableWithTab(menuButton)) return;
+
+    const elements = [...event.currentTarget.querySelectorAll(FOCUSABLE_SELECTOR)].filter(
+      isReachableWithTab,
+    );
+    const [leavingElement, nextElement] = event.shiftKey
+      ? [elements.at(0), elements.at(-1)]
+      : [elements.at(-1), elements.at(0)];
+
+    if (document.activeElement === leavingElement) {
+      event.preventDefault();
+      nextElement.focus();
     }
   }
 
@@ -139,6 +190,7 @@ export default class PixNavigation extends Component {
         {{if this.navigationMenuOpened 'pix-navigation--opened'}}
         {{if this.shrinkNavigationService.isShrunk 'pix-navigation--shrunk'}}"
       {{onEscapeAction this.closeNavigationOnEscape}}
+      {{on "keydown" this.keepFocusInOpenedMenu}}
     >
       <header class="pix-navigation__brand">{{yield to="brand"}}
         {{#if this.displayCollapsedNavigationButton}}
