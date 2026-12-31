@@ -165,4 +165,49 @@ module('Integration | Component | PixButton', function (hooks) {
     // then
     assert.dom(button).doesNotHaveAttribute('aria-busy');
   });
+
+  module('in a form', function (hooks) {
+    hooks.beforeEach(function () {
+      this.onSubmit = sinon.stub().callsFake((event) => event.preventDefault());
+    });
+
+    test('it submits the form when it is enabled', async function (assert) {
+      // given
+      const screen = await render(
+        hbs`<form {{on 'submit' this.onSubmit}}><PixButton @type='submit'>Envoyer</PixButton></form>`,
+      );
+
+      // when
+      await click(screen.getByRole('button', { name: 'Envoyer' }));
+
+      // then
+      assert.true(this.onSubmit.calledOnce);
+    });
+
+    test('it does not submit the form when it is disabled', async function (assert) {
+      // given
+      const screen = await render(
+        hbs`<form {{on 'submit' this.onSubmit}}><PixButton @type='submit' @isDisabled={{true}}>Envoyer</PixButton></form>`,
+      );
+
+      // when
+      await click(screen.getByRole('button', { name: 'Envoyer' }));
+
+      // then
+      assert.true(this.onSubmit.notCalled);
+    });
+
+    test('it does not submit the form while it is loading', async function (assert) {
+      // given
+      const screen = await render(
+        hbs`<form {{on 'submit' this.onSubmit}}><PixButton @type='submit' @isLoading={{true}}>Envoyer</PixButton></form>`,
+      );
+
+      // when
+      await click(screen.getByRole('button', { name: 'Envoyer' }));
+
+      // then
+      assert.true(this.onSubmit.notCalled);
+    });
+  });
 });

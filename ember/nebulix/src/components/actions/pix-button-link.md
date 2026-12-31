@@ -80,6 +80,9 @@ import { PixButtonLink } from '@1024pix/nebulix-ember';
 </template>
 ```
 
+Un lien désactivé n'a plus de destination, mais reste atteignable au clavier et
+annoncé comme indisponible.
+
 ## Bordures
 
 `@isBorderVisible` ne doit être utilisé seulement quand le `@variant` est `secondary`

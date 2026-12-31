@@ -97,7 +97,13 @@ export default class PixButton extends PixButtonBase {
 
   @action
   async triggerAction(params) {
-    if (this.isDisabled || (this.type === 'submit' && !this.args.triggerAction)) return;
+    if (this.isDisabled) {
+      // `aria-disabled` alone would let the browser submit the form.
+      params.preventDefault();
+      return;
+    }
+
+    if (this.type === 'submit' && !this.args.triggerAction) return;
 
     try {
       this.isTriggering = true;

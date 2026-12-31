@@ -45,7 +45,7 @@ export default class PixButtonLink extends PixButtonBase {
         @query={{if @query @query this.defaultParams}}
         @replace={{@replace}}
         class={{this.className}}
-        aria-disabled="{{@isDisabled}}"
+        aria-disabled={{if @isDisabled "true"}}
         ...attributes
       >
         <PixButtonContent
@@ -59,7 +59,15 @@ export default class PixButtonLink extends PixButtonBase {
       </LinkTo>
     {{else}}
       {{! template-lint-disable no-unsupported-role-attributes }}
-      <a href={{@href}} class={{this.className}} aria-disabled="{{@isDisabled}}" ...attributes>
+      {{! Without href, a disabled link cannot be followed. It remains a link reachable with the keyboard. }}
+      <a
+        href={{unless @isDisabled @href}}
+        role={{if @isDisabled "link"}}
+        tabindex={{if @isDisabled "0"}}
+        class={{this.className}}
+        aria-disabled={{if @isDisabled "true"}}
+        ...attributes
+      >
         <PixButtonContent
           @iconBefore={{@iconBefore}}
           @iconAfter={{@iconAfter}}
