@@ -99,6 +99,10 @@ export default class ToastTypesDemo extends Component {
 > Envoyer deux fois le même message et le même type ne crée pas deux
 > notifications : la première est retirée puis réaffichée.
 
+Une notification de type `error` porte `role="alert"` : les lecteurs d'écran l'annoncent en
+interrompant la lecture en cours. Les autres types portent `role="status"`, annoncé
+à la prochaine pause.
+
 ## Vider toute les notifications
 
 Le service `pixToast` expose la mthode `removeAllNotifications` pour effacer

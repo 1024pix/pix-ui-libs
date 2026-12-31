@@ -56,6 +56,10 @@ export default class PixBannerAlert extends Component {
     return types.includes(this.args.type) ? this.args.type : TYPE_INFO;
   }
 
+  get role() {
+    return this.type === TYPE_ERROR ? 'alert' : 'status';
+  }
+
   get icon() {
     return icons[this.type];
   }
@@ -86,7 +90,11 @@ export default class PixBannerAlert extends Component {
 
   <template>
     {{#if this.displayBanner}}
-      <div class="pix-banner-alert pix-banner-alert--{{this.type}}" role="alert" ...attributes>
+      <div
+        class="pix-banner-alert pix-banner-alert--{{this.type}}"
+        role={{this.role}}
+        ...attributes
+      >
         <PixIcon
           @name={{this.icon}}
           @plainIcon={{true}}

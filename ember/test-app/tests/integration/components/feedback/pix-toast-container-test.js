@@ -33,7 +33,8 @@ module('Integration | Component | toast-container', function (hooks) {
       // then
       assert.dom(screen.queryByText(toasts[0].message)).exists();
       assert.dom(screen.queryByText(toasts[1].message)).exists();
-      assert.strictEqual(screen.getAllByRole('alert').length, 2);
+      assert.dom(screen.getByRole('status')).containsText(toasts[0].message);
+      assert.dom(screen.getByRole('alert')).containsText(toasts[1].message);
       assert.strictEqual(screen.getAllByText('Fermer la notification').length, 2);
     });
   });
