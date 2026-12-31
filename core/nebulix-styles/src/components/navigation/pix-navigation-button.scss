@@ -1,4 +1,23 @@
+@use 'pix-design-tokens/breakpoints';
 @use 'pix-design-tokens/typography';
+
+// Tint of a step, on the entry and on its tooltip, which stands outside of the
+// navigation and needs an opaque background.
+@mixin step-tint($opacity) {
+  $tint: rgb(var(--pix-primary-700-inline), $opacity);
+
+  background-color: $tint;
+
+  + .pix-navigation-button__tooltip {
+    background: linear-gradient($tint, $tint), var(--pix-neutral-0);
+  }
+}
+
+.pix-navigation-button-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
 
 .pix-navigation-button {
   @extend %pix-body-s;
@@ -7,47 +26,26 @@
   display: flex;
   gap: var(--pix-spacing-2x);
   align-items: center;
-  width: max-content;
   width: 100%;
   padding: var(--pix-spacing-2x) var(--pix-spacing-3x);
   font-weight: 400;
   // stylelint-disable-next-line custom-property-pattern
   font-family: var(--_pix-font-family-title);
+  border-radius: var(--pix-spacing-2x);
+  overflow: hidden;
+  transition: padding 0.3s ease;
 
-  &:focus::before,
-  &:focus-visible::before,
-  &.active::before,
-  &:hover::before {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: currentcolor;
-    border-radius: var(--pix-spacing-2x);
-    content: '';
-  }
-
-  &:hover::before {
-    opacity: 0.3;
-  }
-
+  &:hover,
   &:focus,
-  &:focus-visible {
-    border-radius: var(--pix-spacing-2x);
+  &.active {
+    background-color: var(
+      --pix-navigation-highlight-color,
+      rgb(var(--pix-navigation-text-color), 0.2)
+    );
+  }
+
+  &:focus {
     outline: 1px solid currentcolor;
-
-    &::before {
-      opacity: 0.3;
-    }
-  }
-
-  &:active::before {
-    opacity: 0.5;
-  }
-
-  &.active::before {
-    opacity: 0.2;
   }
 
   &.active {
@@ -55,6 +53,143 @@
   }
 }
 
+.pix-navigation-button__icon {
+  flex-shrink: 0;
+}
+
+// The label keeps its expanded width while the navigation shrinks: the button
+// clips it, so the text never wraps differently during the transition.
+.pix-navigation-button__label {
+  flex: 1 1 auto;
+  min-width: var(--pix-navigation-label-width, 0);
+  max-height: 6rem;
+  text-align: start;
+  transition:
+    opacity 0.3s ease,
+    max-height 0.3s ease;
+}
+
 .pix-navigation-button__external-icon {
   width: 1rem;
+  margin-left: var(--pix-spacing-1x);
+}
+
+// The opened menu always displays its labels on mobile, hence no tooltip there.
+.pix-navigation-button--shrunk,
+.pix-navigation-button--icon-only {
+  @include breakpoints.device-is('tablet') {
+    padding-inline: var(--pix-spacing-4x);
+
+    .pix-navigation-button__label {
+      max-height: 1.5rem;
+      opacity: 0;
+    }
+  }
+}
+
+.pix-navigation-button--icon-only {
+  @include breakpoints.device-is('tablet') {
+    // Centers the icon, which is 1.5rem wide, whatever the navigation width.
+    padding-inline: calc(50% - 0.75rem);
+  }
+}
+
+.pix-navigation-button__tooltip {
+  @extend %pix-title-xxs;
+
+  position: absolute;
+  left: calc(100% + 10px);
+  z-index: 1;
+  display: none;
+  width: max-content;
+  padding: var(--pix-spacing-1x) var(--pix-spacing-4x);
+  color: var(--pix-neutral-800);
+  background-color: var(--pix-neutral-0);
+  border-radius: var(--pix-spacing-2x);
+  animation: pix-navigation-button-tooltip 0.3s;
+  pointer-events: none;
+
+  @include breakpoints.device-is('tablet') {
+    display: block;
+  }
+}
+
+@keyframes pix-navigation-button-tooltip {
+  from {
+    opacity: 0;
+  }
+}
+
+// After the default styles of the entries, which it overrides.
+.pix-app-layout--primary-light {
+  .pix-navigation-button:focus {
+    outline: 2px solid var(--pix-primary-700);
+    outline-offset: 2px;
+  }
+
+  .pix-navigation-button--step-past {
+    @include step-tint(0.2);
+
+    color: currentcolor;
+  }
+
+  .pix-navigation-button--step-current {
+    @include step-tint(0.7);
+
+    color: var(--pix-neutral-0);
+    font-weight: var(--pix-font-bold);
+
+    + .pix-navigation-button__tooltip {
+      color: var(--pix-neutral-0);
+    }
+  }
+
+  .pix-navigation-button--step-upcoming {
+    color: var(--pix-neutral-500);
+    background-color: unset;
+    cursor: not-allowed;
+
+    &:focus {
+      color: currentcolor;
+      background-color: var(--pix-neutral-0);
+    }
+  }
+
+  // Without the tint of a step, the tooltip is as white as the page.
+  .pix-navigation-button:not(
+      .pix-navigation-button--step-past,
+      .pix-navigation-button--step-current
+    )
+    + .pix-navigation-button__tooltip {
+    border: 1px solid var(--pix-primary-100);
+  }
+
+  .pix-navigation-button:not(
+    .pix-navigation-button--step-past,
+    .pix-navigation-button--step-current,
+    .pix-navigation-button--step-upcoming
+  ) {
+    &:hover {
+      color: currentcolor;
+      background-color: rgb(var(--pix-primary-700-inline), 0.2);
+    }
+
+    // After the hover, which must not darken the text of the selected entry.
+    &:focus,
+    &.active {
+      color: var(--pix-neutral-0);
+      background-color: rgb(var(--pix-primary-700-inline), 0.7);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pix-navigation-button,
+  .pix-navigation-button__label {
+    transition: none;
+  }
+
+  .pix-navigation-button__tooltip {
+    animation: none;
+  }
 }

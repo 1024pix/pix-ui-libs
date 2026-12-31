@@ -1,18 +1,68 @@
 @use 'pix-design-tokens/breakpoints';
 
 .pix-app-layout {
-  display: grid;
-  grid-template-areas:
-    'banner banner'
-    'navigation main'
-    'navigation footer';
-  grid-template-rows: min-content 1fr;
-  grid-template-columns: min-content 1fr;
+  --pix-app-layout-gutter: var(--pix-spacing-2x);
+  --pix-app-layout-content-width: 93rem;
+
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
 
-  @include breakpoints.device-is('mobile') {
-    display: flex;
-    flex-direction: column;
+  @include breakpoints.device-is('tablet') {
+    --pix-app-layout-gutter: var(--pix-spacing-6x);
+
+    display: grid;
+    grid-template-areas:
+      'banner banner'
+      'navigation main'
+      'navigation footer';
+    grid-template-rows: min-content 1fr;
+    // minmax(0, …) keeps wide contents, such as tables, from stretching the column.
+    grid-template-columns: min-content minmax(0, 1fr);
+  }
+
+  &--without-footer .pix-app-layout__footer,
+  &--without-navigation .pix-app-layout__navigation {
+    display: none;
+  }
+
+  // The space below the content usually comes from the footer.
+  &--without-footer > .pix-app-layout__main,
+  &__main:last-child {
+    padding-bottom: var(--pix-app-layout-gutter);
+  }
+
+  &--without-navigation {
+    --pix-app-layout-content-width: 73rem;
+  }
+
+  &--full-width {
+    & > .pix-app-layout__main {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    & > .pix-app-layout__footer {
+      max-width: 100%;
+    }
+  }
+
+  &__skip-link {
+    position: fixed;
+    top: var(--pix-spacing-2x);
+    left: var(--pix-spacing-2x);
+    z-index: 1000;
+    padding: var(--pix-spacing-2x) var(--pix-spacing-4x);
+    color: var(--pix-primary-700);
+    font-weight: var(--pix-font-bold);
+    background-color: var(--pix-neutral-0);
+    border-radius: var(--pix-spacing-2x);
+    outline: 2px solid var(--pix-primary-700);
+
+    // Only displayed to keyboard users, once focused.
+    &:not(:focus) {
+      transform: translateY(calc(-100% - var(--pix-spacing-4x)));
+    }
   }
 
   &__banner {
@@ -23,89 +73,104 @@
   }
 
   &__navigation {
-    position: sticky;
-    bottom: var(--pix-spacing-6x);
-    z-index: 1;
     grid-area: navigation;
-    min-height: calc(100vh - var(--pix-spacing-6x));
-    margin: auto 0 0;
-    padding: calc(var(--pix-app-layout-top) + var(--pix-spacing-6x)) 0 0 var(--pix-spacing-6x);
+    padding: var(--pix-app-layout-gutter) var(--pix-app-layout-gutter) 0;
 
-    @include breakpoints.device-is('mobile') {
-      position: unset;
-      z-index: auto;
-      min-height: auto;
-      margin: unset;
-      padding: var(--pix-spacing-2x) var(--pix-spacing-2x) 0 var(--pix-spacing-2x);
+    @include breakpoints.device-is('tablet') {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--pix-app-layout-gutter) 0 var(--pix-app-layout-gutter)
+        var(--pix-app-layout-gutter);
+
+      // The container fills its grid area and the navigation sticks inside it, so
+      // that a navigation taller than the screen never slides under the banner.
+      & > * {
+        position: sticky;
+        bottom: var(--pix-app-layout-gutter);
+      }
     }
   }
 
   &__main,
   &__footer {
+    // Keeps the target of a skip link below the sticky banner.
+    scroll-margin-top: var(--pix-app-layout-top, 0);
     width: 100%;
-    max-width: min(calc(100vw - var(--pix-navigation-width) - 3 * var(--pix-spacing-6x)), 93rem);
     margin: 0 auto;
-    padding: 0 var(--pix-spacing-6x);
+    padding: 0 var(--pix-app-layout-gutter);
 
-    @include breakpoints.device-is('mobile') {
-      max-width: none;
-      padding: 0 var(--pix-spacing-2x);
+    @include breakpoints.device-is('tablet') {
+      // Relative to the grid column, so that it follows the navigation while it shrinks.
+      max-width: min(
+        calc(100% - 2 * var(--pix-app-layout-gutter)),
+        var(--pix-app-layout-content-width)
+      );
     }
   }
 
   &__main {
     grid-area: main;
-    padding-top: var(--pix-spacing-6x);
+    margin-bottom: auto;
+    padding-top: var(--pix-app-layout-gutter);
 
-    @include breakpoints.device-is('mobile') {
-      margin-bottom: auto;
-      padding-top: var(--pix-spacing-2x);
+    @include breakpoints.device-is('tablet') {
+      margin-bottom: 0;
     }
   }
 
   &__footer {
     grid-area: footer;
-    padding-bottom: var(--pix-spacing-6x);
-
-    @include breakpoints.device-is('mobile') {
-      padding-bottom: var(--pix-spacing-2x);
-    }
+    padding-bottom: var(--pix-app-layout-gutter);
   }
 
+  &--primary,
+  &--orga,
+  &--certif,
   &--admin {
-    background-color: var(--pix-primary-10);
-
-    --pix-navigation-color: var(--pix-primary-900);
-    --pix-navigation-text-color: var(--pix-neutral-0);
+    --pix-navigation-text-color: var(--pix-neutral-0-inline);
   }
 
-  &--orga {
-    background-color: var(--pix-orga-50);
-
-    --pix-navigation-color: var(--pix-orga-500);
-    --pix-navigation-text-color: var(--pix-neutral-0);
-  }
-
+  // A lighter highlight would not leave enough contrast with the white text.
+  &--orga,
   &--certif {
-    background-color: var(--pix-certif-50);
-
-    --pix-navigation-color: var(--pix-certif-500);
-    --pix-navigation-text-color: var(--pix-neutral-0);
+    --pix-navigation-highlight-color: rgb(var(--pix-neutral-900-inline), 0.3);
   }
 
   &--primary {
-    background-color: var(--pix-primary-10);
-
     --pix-navigation-color: var(--pix-primary-700);
-    --pix-navigation-text-color: var(--pix-neutral-0);
+
+    background-color: var(--pix-primary-10);
   }
 
-  &--modulix {
-    background-color: var(--pix-neutral-0);
+  &--orga {
+    --pix-navigation-color: var(--pix-orga-500);
 
+    background-color: var(--pix-orga-50);
+  }
+
+  &--certif {
+    --pix-navigation-color: var(--pix-certif-500);
+
+    background-color: var(--pix-certif-50);
+  }
+
+  &--admin {
+    --pix-navigation-color: var(--pix-primary-900);
+
+    background-color: var(--pix-primary-10);
+  }
+
+  &--modulix,
+  &--primary-light {
+    --pix-navigation-spacing-link: var(--pix-spacing-4x);
     --pix-navigation-color: var(--pix-primary-10);
-    --pix-navigation-text-color: var(--pix-neutral-800);
+    --pix-navigation-text-color: var(--pix-neutral-800-inline);
     --pix-navigation-width: 88px;
-    --pix-navigation-mobile-button-color: var(--pix-neutral-800);
+    --pix-navigation-mobile-button-color: var(--pix-primary-900);
+
+    background-color: var(--pix-neutral-0);
   }
 }

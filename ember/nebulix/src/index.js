@@ -35,7 +35,6 @@ export { default as PixBreadcrumb } from './components/navigation/pix-breadcrumb
 export { default as PixNavigation } from './components/navigation/pix-navigation.gjs';
 export { default as PixNavigationButton } from './components/navigation/pix-navigation-button.gjs';
 export { default as PixNavigationSeparator } from './components/navigation/pix-navigation-separator.gjs';
-export { default as PixNavigationShrunkButton } from './components/navigation/pix-navigation-shrunk-button.gjs';
 export { default as PixPagination } from './components/navigation/pix-pagination.gjs';
 export { default as PixSegmentedControl } from './components/navigation/pix-segmented-control.gjs';
 export { default as PixStepper } from './components/navigation/pix-stepper.gjs';

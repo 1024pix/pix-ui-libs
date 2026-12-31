@@ -12,8 +12,10 @@
     --pix-structure-bg-hover: var(--pix-certif-50);
   }
 
-  @include breakpoints.device-is('mobile') {
-    width: 100%;
+  width: 100%;
+
+  @include breakpoints.device-is('tablet') {
+    width: auto;
   }
 
   .pix-button {
@@ -39,6 +41,8 @@
     animation: fade-in-dropdown 150ms ease-in-out forwards;
     animation-delay: 50ms;
 
+    // Not written mobile first: these !important override the inline position
+    // of PixFloating, which larger screens could not restore.
     @include breakpoints.device-is('mobile') {
       position: static !important;
       display: none;
@@ -90,7 +94,7 @@
   }
 
   .pix-select-list-category__option--selected {
-    color: var(--pix-navigation-text-color);
+    color: rgb(var(--pix-navigation-text-color));
     font-weight: var(--pix-font-bold);
     background-color: var(--pix-navigation-color);
 
