@@ -16,6 +16,7 @@ import PixLabel from './pix-label.gjs';
  * @property {boolean} [screenReaderOnly] - Masque le libellé visuellement, tout en le laissant lisible par les lecteurs d'écran.
  * @property {boolean} [inlineLabel] - Place le libellé sur la même ligne que le champ.
  * @property {string} [errorMessage] - Message d'erreur affiché sous le champ. Sa présence applique le style d'erreur.
+ * @property {string} [describedBy] - Identifiants des éléments qui décrivent le champ, séparés par des espaces. S'ajoutent au lien vers le message d'erreur, alors qu'un attribut `aria-describedby` le remplacerait.
  */
 
 /**
@@ -43,6 +44,7 @@ export default class PixTextarea extends Component {
 
   get ariaDescribedBy() {
     const ids = [
+      this.args.describedBy,
       this.args.maxlength && this.lengthIndicatorId,
       this.args.errorMessage && this.errorId,
     ];

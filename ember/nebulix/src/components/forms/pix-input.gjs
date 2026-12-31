@@ -14,6 +14,7 @@ import PixLabel from './pix-label.gjs';
  * @property {boolean} [isFullWidth] - Étend le champ à toute la largeur disponible.
  * @property {'default' | 'error' | 'success'} [validationStatus] - État de validation du champ. Par défaut : `default`.
  * @property {string} [errorMessage] - Message affiché sous le champ lorsque `validationStatus` vaut `error`.
+ * @property {string} [describedBy] - Identifiants des éléments qui décrivent le champ, séparés par des espaces. S'ajoutent au lien vers le message d'erreur, alors qu'un attribut `aria-describedby` le remplacerait.
  */
 
 /**

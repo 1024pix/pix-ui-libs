@@ -665,17 +665,19 @@ module('Integration | Component | PixSelect', function (hooks) {
       assert.dom(screen.getByText("Tu t'es trompé !")).exists();
     });
 
-    test('it links the error message to the button', async function (assert) {
+    test('it links the error message and the given description to the button', async function (assert) {
       // given & when
-      const screen = await render(hbs`<PixSelect
+      const screen = await render(hbs`<p id='hint'>Un seul choix.</p>
+<PixSelect
   @options={{this.options}}
   @texts={{this.texts}}
+  @describedBy='hint'
   @errorMessage='Choix obligatoire'
 ><:label>{{this.label}}</:label></PixSelect>`);
 
       // then
       assert
-        .dom(screen.getByRole('button', { description: 'Choix obligatoire' }))
+        .dom(screen.getByRole('button', { description: 'Un seul choix. Choix obligatoire' }))
         .exists();
     });
   });

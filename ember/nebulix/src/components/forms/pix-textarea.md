@@ -46,6 +46,10 @@ import { PixTextarea } from '@1024pix/nebulix-ember';
 d'erreur. Écrivez-y ce qu'il faut faire pour corriger. Le message est rattaché au
 champ par `aria-describedby`.
 
+Pour relier une autre description au champ, une consigne par exemple, passez son
+identifiant à `@describedBy`. Un attribut `aria-describedby` remplacerait le lien
+vers le message d'erreur.
+
 ```gjs live nebulix
 import { PixTextarea } from '@1024pix/nebulix-ember';
 

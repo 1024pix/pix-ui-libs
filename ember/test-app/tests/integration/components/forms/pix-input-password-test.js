@@ -139,6 +139,23 @@ module('Integration | Component | pix-input-password', function (hooks) {
       );
     });
 
+    test('it keeps the given description along with the error message', async function (assert) {
+      // when
+      const screen = await render(
+        hbs`<PixInputPassword
+  @id='field'
+  @describedBy='hint'
+  @validationStatus='error'
+  @errorMessage='Une erreur'
+><:label>Champ</:label></PixInputPassword>`,
+      );
+
+      // then
+      assert
+        .dom(screen.getByLabelText('Champ'))
+        .hasAttribute('aria-describedby', 'hint field-error');
+    });
+
     test('it has no error nor required attribute by default', async function (assert) {
       // when
       const screen = await render(hbs`<PixInputPassword><:label>Champ</:label></PixInputPassword>`);

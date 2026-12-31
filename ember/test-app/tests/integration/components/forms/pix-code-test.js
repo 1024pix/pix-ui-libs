@@ -119,6 +119,23 @@ module('Integration | Component | PixCode', function (hooks) {
       );
     });
 
+    test('it keeps the given description along with the error message', async function (assert) {
+      // when
+      const screen = await render(
+        hbs`<PixCode @length={{10}}
+  @id='field'
+  @describedBy='hint'
+  @validationStatus='error'
+  @errorMessage='Une erreur'
+><:label>Champ</:label></PixCode>`,
+      );
+
+      // then
+      assert
+        .dom(screen.getByLabelText('Champ'))
+        .hasAttribute('aria-describedby', 'hint field-error');
+    });
+
     test('it has no error nor required attribute by default', async function (assert) {
       // when
       const screen = await render(hbs`<PixCode @length={{10}}><:label>Champ</:label></PixCode>`);

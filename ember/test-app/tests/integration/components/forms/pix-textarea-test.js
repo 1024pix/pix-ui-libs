@@ -305,16 +305,17 @@ module('Integration | Component | pix-textarea', function (hooks) {
     assert.dom(textarea).hasAttribute('aria-invalid', 'true');
   });
 
-  test('it links the character counter to the field', async function (assert) {
+  test('it links the character counter and the given description to the field', async function (assert) {
     // when
     const screen = await render(
-      hbs`<PixTextarea @maxlength={{20}} @value='abc'><:label>Motif</:label></PixTextarea>`,
+      hbs`<p id='hint'>Soyez précis.</p>
+<PixTextarea @describedBy='hint' @maxlength={{20}} @value='abc'><:label>Motif</:label></PixTextarea>`,
     );
 
     // then
     const textarea = screen.getByRole('textbox', {
       name: 'Motif',
-      description: '3 / 20',
+      description: 'Soyez précis. 3 / 20',
     });
     assert.dom(textarea).doesNotHaveAttribute('aria-invalid');
     assert.dom(textarea).doesNotHaveAttribute('aria-required');

@@ -52,6 +52,7 @@ import PixSelectList from './pix-select-list.gjs';
  * @property {boolean} [inlineLabel] - Place le libellé sur la même ligne que le champ.
  * @property {boolean} [isFullWidth] - Étend le champ à toute la largeur disponible.
  * @property {string} [errorMessage] - Message d'erreur affiché sous le champ. Sa présence applique le style d'erreur.
+ * @property {string} [describedBy] - Identifiants des éléments qui décrivent le champ, séparés par des espaces. S'ajoutent au lien vers le message d'erreur, alors qu'un attribut `aria-describedby` le remplacerait.
  * @property {string} [className] - Classes CSS ajoutées au bouton d'ouverture.
  * @property {string} [placement] - Position de la liste par rapport au champ, au sens de Floating UI. Par défaut : `bottom-start`.
  * @property {boolean} [isComputeWidthDisabled] - Désactive l'alignement automatique de la largeur du champ sur celle de la liste.
@@ -131,7 +132,8 @@ export default class PixSelect extends Component {
   }
 
   get ariaDescribedBy() {
-    return this.args.errorMessage ? this.errorId : null;
+    const ids = [this.args.describedBy, this.args.errorMessage && this.errorId];
+    return ids.filter(Boolean).join(' ') || null;
   }
 
   get isAriaExpanded() {
