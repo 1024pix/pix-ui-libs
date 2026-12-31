@@ -217,7 +217,11 @@
       &:focus,
       &:active {
         color: currentcolor;
-        background-color: rgb(var(--pix-neutral-100-inline), 50%);
+        // Same highlight as the entries, which keeps a 4.5:1 contrast with the text.
+        background-color: var(
+          --pix-navigation-highlight-color,
+          rgb(var(--pix-navigation-text-color), 0.2)
+        );
       }
 
       &:hover {
@@ -229,7 +233,7 @@
       }
 
       &:active {
-        background-color: rgb(var(--pix-neutral-100-inline), 30%);
+        background-color: rgb(var(--pix-neutral-900-inline), 30%);
       }
     }
 
