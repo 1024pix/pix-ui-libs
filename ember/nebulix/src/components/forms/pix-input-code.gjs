@@ -64,7 +64,8 @@ export default class PixInputCode extends Component {
   }
 
   get placeholder() {
-    return this.inputType === 'number' ? '0' : null;
+    // An example the field accepts: `0` is refused.
+    return this.inputType === 'number' ? '1' : null;
   }
 
   focusElement(index) {
