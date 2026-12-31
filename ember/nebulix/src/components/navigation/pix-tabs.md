@@ -17,8 +17,10 @@ c'est le rôle de `PixSegmentedControl`.
 import { PixTabs } from '@1024pix/nebulix-ember';
 import { LinkTo } from '@ember/routing';
 
+const texts = { ariaLabel: 'Sections de la campagne' };
+
 <template>
-  <PixTabs @ariaLabel="Sections de la campagne">
+  <PixTabs @texts={{texts}}>
     <LinkTo @route="index">Participants</LinkTo>
     <LinkTo @route="index">Résultats</LinkTo>
     <LinkTo @route="index">Paramètres</LinkTo>
@@ -29,7 +31,7 @@ import { LinkTo } from '@ember/routing';
 Les onglets sont des `<LinkTo>` que vous fournissez : l'onglet actif est
 déterminé par la route courante, sans travail de votre part.
 
-`@ariaLabel` est **obligatoire** : il nomme cette navigation pour les lecteurs
+`@texts.ariaLabel` est **obligatoire** : il nomme cette navigation pour les lecteurs
 d'écran, qui la distinguent ainsi du menu principal. Décrivez ce que les
 onglets découpent — « Sections de la campagne » plutôt que « Onglets ».
 
