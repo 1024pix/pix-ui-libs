@@ -71,6 +71,10 @@ export default class PixFilterableAndSearchableSelect extends Component {
     });
   }
 
+  get errorId() {
+    return `${this.pixSelectId}-error`;
+  }
+
   @action
   selectCategories(categories) {
     this.selectedCategories = categories;
@@ -143,6 +147,7 @@ export default class PixFilterableAndSearchableSelect extends Component {
         <PixSelect
           @id={{this.pixSelectId}}
           @texts={{hash placeholder=@placeholder selectSearchLabel=@searchLabel}}
+          @describedBy={{if @errorMessage this.errorId}}
           @value={{@value}}
           @options={{this.selectableOptions}}
           @onChange={{@onChange}}
@@ -154,7 +159,9 @@ export default class PixFilterableAndSearchableSelect extends Component {
         />
       </div>
       {{#if @errorMessage}}
-        <p class="pix-filterable-and-searchable-select__error-message">{{@errorMessage}}</p>
+        <p id={{this.errorId}} class="pix-filterable-and-searchable-select__error-message">
+          {{@errorMessage}}
+        </p>
       {{/if}}
     </div>
   </template>

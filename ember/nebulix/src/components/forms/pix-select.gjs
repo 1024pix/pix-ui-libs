@@ -126,6 +126,14 @@ export default class PixSelect extends Component {
     return classes.join(' ');
   }
 
+  get errorId() {
+    return `${this.selectId}-error`;
+  }
+
+  get ariaDescribedBy() {
+    return this.args.errorMessage ? this.errorId : null;
+  }
+
   get isAriaExpanded() {
     return this.isExpanded ? 'true' : 'false';
   }
@@ -248,6 +256,7 @@ export default class PixSelect extends Component {
             aria-expanded={{this.isAriaExpanded}}
             aria-controls={{this.listId}}
             aria-disabled={{@isDisabled}}
+            aria-describedby={{this.ariaDescribedBy}}
           >
             {{#if @iconName}}
               <PixIcon
@@ -305,7 +314,7 @@ export default class PixSelect extends Component {
           </div>
         </PixFloating>
         {{#if @errorMessage}}
-          <p class="pix-select__error-message">{{@errorMessage}}</p>
+          <p id={{this.errorId}} class="pix-select__error-message">{{@errorMessage}}</p>
         {{/if}}
       </div>
     </div>

@@ -664,6 +664,20 @@ module('Integration | Component | PixSelect', function (hooks) {
 ><:label>{{this.label}}</:label></PixSelect>`);
       assert.dom(screen.getByText("Tu t'es trompé !")).exists();
     });
+
+    test('it links the error message to the button', async function (assert) {
+      // given & when
+      const screen = await render(hbs`<PixSelect
+  @options={{this.options}}
+  @texts={{this.texts}}
+  @errorMessage='Choix obligatoire'
+><:label>{{this.label}}</:label></PixSelect>`);
+
+      // then
+      assert
+        .dom(screen.getByRole('button', { description: 'Choix obligatoire' }))
+        .exists();
+    });
   });
 
   module('#className', function () {
