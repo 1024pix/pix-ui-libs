@@ -1,5 +1,5 @@
 import { PixButton, PixModal } from '@1024pix/nebulix-ember';
-import { fn } from '@ember/helper';
+import { fn, hash } from '@ember/helper';
 import { action } from '@ember/object';
 import { LinkTo } from '@ember/routing';
 import Component from '@glimmer/component';
@@ -20,6 +20,7 @@ export default class ModalPage extends Component {
       @onCloseButtonClick={{fn (mut this.showModal) (not this.showModal)}}
       @iconName="hearing"
       @subtitle="Voici le sous-titre de cette modale."
+      @texts={{hash closeButton="Fermer"}}
     >
       <:content>
         <LinkTo @route="hello" class="internal-link">My link</LinkTo>

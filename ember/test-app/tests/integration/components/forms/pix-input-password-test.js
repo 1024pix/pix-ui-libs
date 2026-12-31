@@ -3,6 +3,7 @@ import { click } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
+import sinon from 'sinon';
 
 module('Integration | Component | pix-input-password', function (hooks) {
   setupRenderingTest(hooks);
@@ -13,7 +14,7 @@ module('Integration | Component | pix-input-password', function (hooks) {
   test('it should be possible to have an input label', async function (assert) {
     // given & when
     const screen = await render(
-      hbs`<PixInputPassword @id='password'><:label>Mot de passe</:label></PixInputPassword>`,
+      hbs`<PixInputPassword @id='password' @texts={{hash showPassword='Afficher le mot de passe' hidePassword='Masquer le mot de passe'}}><:label>Mot de passe</:label></PixInputPassword>`,
     );
 
     // then
@@ -23,7 +24,7 @@ module('Integration | Component | pix-input-password', function (hooks) {
   test('it should be possible to add extra information to input', async function (assert) {
     // given & when
     const screen = await render(
-      hbs`<PixInputPassword @id='password' @subLabel='une brève information'><:label>Mot de passe</:label></PixInputPassword>`,
+      hbs`<PixInputPassword @id='password' @subLabel='une brève information' @texts={{hash showPassword='Afficher le mot de passe' hidePassword='Masquer le mot de passe'}}><:label>Mot de passe</:label></PixInputPassword>`,
     );
 
     // then
@@ -37,6 +38,7 @@ module('Integration | Component | pix-input-password', function (hooks) {
   @id='password'
   @errorMessage="Un message d'erreur."
   @validationStatus='error'
+  @texts={{hash showPassword='Afficher le mot de passe' hidePassword='Masquer le mot de passe'}}
 ><:label>Mot de passe</:label></PixInputPassword>`,
     );
 
@@ -44,10 +46,26 @@ module('Integration | Component | pix-input-password', function (hooks) {
     assert.dom(screen.getByText("Un message d'erreur.")).exists();
   });
 
+  test('it is possible to translate the visibility button', async function (assert) {
+    // given
+    const screen = await render(
+      hbs`<PixInputPassword
+  @id='password'
+  @texts={{hash showPassword='Show password' hidePassword='Hide password'}}
+><:label>Password</:label></PixInputPassword>`,
+    );
+
+    // when
+    await click(screen.getByRole('button', { name: 'Show password' }));
+
+    // then
+    assert.dom(screen.getByRole('button', { name: 'Hide password' })).exists();
+  });
+
   test('it should display an input prefix if necessary', async function (assert) {
     // given & when
     await render(
-      hbs`<PixInputPassword @id='password' @prefix='A prefix'><:label>Mot de passe</:label></PixInputPassword>`,
+      hbs`<PixInputPassword @id='password' @prefix='A prefix' @texts={{hash showPassword='Afficher le mot de passe' hidePassword='Masquer le mot de passe'}}><:label>Mot de passe</:label></PixInputPassword>`,
     );
 
     // then
@@ -57,7 +75,7 @@ module('Integration | Component | pix-input-password', function (hooks) {
   test('it should be possible to add more params to input', async function (assert) {
     // given & when
     await render(
-      hbs`<PixInputPassword @id='password' autocomplete='off'><:label>Mot de passe</:label></PixInputPassword>`,
+      hbs`<PixInputPassword @id='password' @texts={{hash showPassword='Afficher le mot de passe' hidePassword='Masquer le mot de passe'}} autocomplete='off'><:label>Mot de passe</:label></PixInputPassword>`,
     );
 
     // then
@@ -70,7 +88,7 @@ module('Integration | Component | pix-input-password', function (hooks) {
   test('it renders PixInputPassword with password visibility button', async function (assert) {
     // given & when
     await render(
-      hbs`<PixInputPassword @id='password'><:label>Mot de passe</:label></PixInputPassword>`,
+      hbs`<PixInputPassword @id='password' @texts={{hash showPassword='Afficher le mot de passe' hidePassword='Masquer le mot de passe'}}><:label>Mot de passe</:label></PixInputPassword>`,
     );
 
     // then
@@ -81,7 +99,7 @@ module('Integration | Component | pix-input-password', function (hooks) {
   test('it should be possible to track value of input', async function (assert) {
     // given && when
     await render(
-      hbs`<PixInputPassword @id='password' @value='pix123'><:label>Mot de passe</:label></PixInputPassword>`,
+      hbs`<PixInputPassword @id='password' @value='pix123' @texts={{hash showPassword='Afficher le mot de passe' hidePassword='Masquer le mot de passe'}}><:label>Mot de passe</:label></PixInputPassword>`,
     );
 
     // then
@@ -94,7 +112,7 @@ module('Integration | Component | pix-input-password', function (hooks) {
   test('it should be possible to make pix input password required', async function (assert) {
     // given & when
     const screen = await render(
-      hbs`<PixInputPassword @id='password' @requiredLabel='Champ obligatoire'><:label>Mot de passe</:label></PixInputPassword>`,
+      hbs`<PixInputPassword @id='password' @requiredLabel='Champ obligatoire' @texts={{hash showPassword='Afficher le mot de passe' hidePassword='Masquer le mot de passe'}}><:label>Mot de passe</:label></PixInputPassword>`,
     );
 
     // then
@@ -106,7 +124,7 @@ module('Integration | Component | pix-input-password', function (hooks) {
     test('it should focus on input', async function (assert) {
       // given
       const screen = await render(
-        hbs`<PixInputPassword @id='password' @requiredLabel='Champ obligatoire'><:label>Mot de passe</:label></PixInputPassword>`,
+        hbs`<PixInputPassword @id='password' @requiredLabel='Champ obligatoire' @texts={{hash showPassword='Afficher le mot de passe' hidePassword='Masquer le mot de passe'}}><:label>Mot de passe</:label></PixInputPassword>`,
       );
 
       // when
@@ -165,6 +183,60 @@ module('Integration | Component | pix-input-password', function (hooks) {
       assert.dom(field).doesNotHaveAttribute('aria-invalid');
       assert.dom(field).doesNotHaveAttribute('aria-describedby');
       assert.dom(field).doesNotHaveAttribute('aria-required');
+    });
+  });
+
+  module('texts warning', function (hooks) {
+    let warnStub;
+
+    hooks.beforeEach(function () {
+      warnStub = sinon.stub(console, 'warn');
+    });
+
+    hooks.afterEach(function () {
+      warnStub.restore();
+    });
+
+    test('it warns when the visibility button has no texts', async function (assert) {
+      // when
+      await render(
+        hbs`<PixInputPassword @id='password'><:label>Password</:label></PixInputPassword>`,
+      );
+
+      // then
+      assert.true(
+        warnStub.calledWith(
+          'WARNING: PixInputPassword: @texts.showPassword and @texts.hidePassword are required for accessibility.',
+        ),
+      );
+    });
+
+    test('it warns when one of the texts is missing', async function (assert) {
+      // when
+      await render(
+        hbs`<PixInputPassword @id='password' @texts={{hash showPassword='Show password'}}><:label>Password</:label></PixInputPassword>`,
+      );
+
+      // then
+      assert.true(
+        warnStub.calledWith(
+          'WARNING: PixInputPassword: @texts.showPassword and @texts.hidePassword are required for accessibility.',
+        ),
+      );
+    });
+
+    test('it does not warn when both texts are given', async function (assert) {
+      // when
+      await render(
+        hbs`<PixInputPassword @id='password' @texts={{hash showPassword='Show password' hidePassword='Hide password'}}><:label>Password</:label></PixInputPassword>`,
+      );
+
+      // then
+      assert.false(
+        warnStub.calledWith(
+          'WARNING: PixInputPassword: @texts.showPassword and @texts.hidePassword are required for accessibility.',
+        ),
+      );
     });
   });
 });

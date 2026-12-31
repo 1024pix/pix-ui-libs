@@ -14,6 +14,7 @@ détail d'une ligne, un formulaire de plusieurs champs, des filtres avancés.
 
 ```gjs live preview nebulix
 import { PixButton, PixSidePanel } from '@1024pix/nebulix-ember';
+import { hash } from '@ember/helper';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
@@ -35,6 +36,7 @@ export default class SidePanelDemo extends Component {
       @iconName="userCircle"
       @showSidePanel={{this.estOuvert}}
       @onClose={{this.basculer}}
+      @texts={{hash closeButton="Fermer"}}
     >
       <:content>
         <p>Parcours commencé le 4 mars 2024.</p>
@@ -54,6 +56,9 @@ pas l'action qui a ouvert le panneau.
 
 `@onClose` est appelée pour toute demande de fermeture : bouton, clic sur le
 fond, touche Échap.
+
+`@texts.closeButton` nomme le bouton de fermeture dans la langue de la page. Ce
+texte est **obligatoire**.
 
 Attention : bien qu'il laisse la page visible, le panneau la rend inaccessible
 tant qu'il est ouvert. Si l'utilisateur doit consulter la page en même temps,

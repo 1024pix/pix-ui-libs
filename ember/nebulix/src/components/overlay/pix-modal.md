@@ -17,6 +17,7 @@ d'information, `PixSidePanel` laisse la page visible.
 
 ```gjs live preview nebulix
 import { PixButton, PixModal } from '@1024pix/nebulix-ember';
+import { hash } from '@ember/helper';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
@@ -37,6 +38,7 @@ export default class ModalDemo extends Component {
       @subtitle="Compétences numériques 2024"
       @showModal={{this.estOuverte}}
       @onCloseButtonClick={{this.basculer}}
+      @texts={{hash closeButton="Fermer"}}
     >
       <:content>
         Les résultats des 138 participants seront définitivement perdus.
@@ -79,6 +81,9 @@ temps.
 
 Le titre est rendu dans un `<h1>` et rattaché à la modale : il est annoncé dès
 l'ouverture.
+
+`@texts.closeButton` nomme le bouton de fermeture dans la langue de la page. Ce
+texte est **obligatoire**.
 
 ## Variantes
 

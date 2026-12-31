@@ -183,7 +183,7 @@ module('Integration | Component | pix-textarea', function (hooks) {
       // given
       this.set('value', '');
       const screen = await render(
-        hbs`<PixModal @title='Modal with a textarea' @showModal={{true}}>
+        hbs`<PixModal @title='Modal with a textarea' @showModal={{true}} @texts={{hash closeButton='Fermer'}}>
   <:content>
     <PixTextarea @value={{this.value}} @maxlength='20' @id='textarea-id'><:label
       >label</:label></PixTextarea>

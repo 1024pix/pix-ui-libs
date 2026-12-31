@@ -1,3 +1,4 @@
+import { warn } from '@ember/debug';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
 
@@ -7,9 +8,16 @@ import PixInputBase from './pix-input-base.gjs';
 import PixLabel from './pix-label.gjs';
 
 /**
+ * @typedef {object} PixInputPasswordTexts
+ * @property {string} showPassword - Nom du bouton qui affiche le mot de passe, lu par les lecteurs d'écran. Obligatoire.
+ * @property {string} hidePassword - Nom du bouton qui masque le mot de passe, lu par les lecteurs d'écran. Obligatoire.
+ */
+
+/**
  * @typedef {object} PixInputPasswordArgs
  * @property {string} [id] - Identifiant du champ. Généré automatiquement s'il n'est pas fourni.
  * @property {string} [value] - Valeur du champ.
+ * @property {PixInputPasswordTexts} texts - Textes du composant. À fournir par l'application consommatrice, dans la langue de son choix. Obligatoire.
  * @property {string} [prefix] - Texte affiché avant le champ, à l'intérieur de la bordure.
  * @property {'small' | 'default' | 'large'} [size] - Taille du libellé. Par défaut : `default`.
  * @property {string} [requiredLabel] - Rend le champ obligatoire et affiche un astérisque, dont ce texte est l'infobulle.
@@ -31,6 +39,14 @@ import PixLabel from './pix-label.gjs';
 export default class PixInputPassword extends PixInputBase {
   constructor() {
     super(...arguments);
+
+    warn(
+      'PixInputPassword: @texts.showPassword and @texts.hidePassword are required for accessibility.',
+      Boolean(this.args.texts?.showPassword && this.args.texts?.hidePassword),
+      {
+        id: 'pix-ui.input-password.texts.show-hide-password.required',
+      },
+    );
 
     this.prefix = 'pix-input-password';
     this.inputValidationError = {
@@ -89,11 +105,7 @@ export default class PixInputPassword extends PixInputBase {
             class="pix-input-password__button"
             @iconName={{if this.isPasswordVisible "eye" "eyeOff"}}
             @plainIcon={{true}}
-            @ariaLabel={{if
-              this.isPasswordVisible
-              "Masquer le mot de passe"
-              "Afficher le mot de passe"
-            }}
+            @ariaLabel={{if this.isPasswordVisible @texts.hidePassword @texts.showPassword}}
             @triggerAction={{this.togglePasswordVisibility}}
             @size="small"
           />
