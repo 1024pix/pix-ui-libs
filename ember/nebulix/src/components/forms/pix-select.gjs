@@ -311,7 +311,6 @@ export default class PixSelect extends Component {
             class="pix-select__dropdown {{unless this.isExpanded ' pix-select__dropdown--closed'}}"
             inert={{not this.isExpanded}}
             {{on "transitionend" this.focus}}
-            aria-hidden={{this.isExpanded undefined "true"}}
           >
             {{#if @isSearchable}}
               <div class="pix-select__search">

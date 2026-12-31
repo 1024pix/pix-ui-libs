@@ -269,7 +269,6 @@ export default class PixMultiSelect extends Component {
             class="pix-multi-select-list {{unless this.isExpanded 'pix-multi-select-list--hidden'}}"
             id={{this.listId}}
             role="menu"
-            aria-hidden={{this.isExpanded undefined "true"}}
             {{on "transitionend" this.focus}}
           >
             {{#if @isSearchable}}
