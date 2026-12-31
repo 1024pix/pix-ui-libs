@@ -91,10 +91,49 @@ module('Integration | Component | pixNotificationAlert', function (hooks) {
 
       // then
       const icon = screen.getByRole('img', { hidden: true });
-      const container = screen.getByRole('paragraph');
+      const container = screen.getByRole('status');
 
       assert.true(icon.innerHTML.includes('#campaign'));
       assert.true(container.classList.contains(`pix-notification-alert--${type}`));
     });
+  });
+
+  [undefined, 'success', 'warning', 'communication'].forEach(function (type) {
+    test(`it is announced as a status when the type is ${type}`, async function (assert) {
+      // given
+      this.type = type;
+
+      // when
+      const screen = await render(
+        hbs`<PixNotificationAlert @type={{this.type}}>Message</PixNotificationAlert>`,
+      );
+
+      // then
+      assert.dom(screen.getByRole('status')).containsText('Message');
+      assert.dom(screen.queryByRole('alert')).doesNotExist();
+    });
+  });
+
+  test('it is announced as an alert when the type is error', async function (assert) {
+    // given
+    this.type = 'error';
+
+    // when
+    const screen = await render(
+      hbs`<PixNotificationAlert @type={{this.type}}>Message</PixNotificationAlert>`,
+    );
+
+    // then
+    assert.dom(screen.getByRole('alert')).containsText('Message');
+  });
+
+  test('it is possible to override the role', async function (assert) {
+    // when
+    const screen = await render(
+      hbs`<PixNotificationAlert role='alert'>Message</PixNotificationAlert>`,
+    );
+
+    // then
+    assert.dom(screen.getByRole('alert')).exists();
   });
 });
