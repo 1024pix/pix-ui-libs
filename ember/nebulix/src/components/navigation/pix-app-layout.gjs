@@ -16,6 +16,7 @@ import onWindowResize from '../../modifiers/on-window-resize.js';
  * @property {PixAppLayoutTexts} texts - Textes affichés par le composant. À fournir par l'application consommatrice, dans la langue de son choix. Obligatoire.
  * @property {'primary' | 'orga' | 'certif' | 'admin' | 'modulix' | 'primary-light'} [variant] - Application à laquelle la mise en page appartient, qui détermine ses couleurs. Par défaut : `primary`. La valeur `admin` active le bouton de repli de la navigation.
  * @property {boolean} [hideNavBar] - Masque la navigation et centre le contenu, sur 73rem de large au plus.
+ * @property {boolean} [hideHeader] - N'affiche pas l'en-tête.
  * @property {boolean} [hideFooter] - Masque le pied de page.
  * @property {boolean} [isFullWidth] - Étend le contenu sur toute la largeur disponible, sans marge intérieure.
  */
@@ -24,7 +25,7 @@ import onWindowResize from '../../modifiers/on-window-resize.js';
  * @typedef {object} PixAppLayoutSignature
  * @property {HTMLDivElement} Element
  * @property {PixAppLayoutArgs} Args
- * @property {{ banner: [], navigation: [], main: [], footer: [] }} Blocks
+ * @property {{ banner: [], navigation: [], header: [], main: [], footer: [] }} Blocks
  */
 
 export default class PixAppLayout extends Component {
@@ -129,6 +130,11 @@ export default class PixAppLayout extends Component {
       </section>
       {{#if (has-block "navigation")}}
         <aside class="pix-app-layout__navigation">{{yield to="navigation"}}</aside>
+      {{/if}}
+      {{#if (has-block "header")}}
+        {{#unless @hideHeader}}
+          <header class="pix-app-layout__header">{{yield to="header"}}</header>
+        {{/unless}}
       {{/if}}
       <main id="main" class="pix-app-layout__main">{{yield to="main"}}</main>
       {{#if (has-block "footer")}}

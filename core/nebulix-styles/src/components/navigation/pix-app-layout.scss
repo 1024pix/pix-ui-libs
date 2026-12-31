@@ -14,9 +14,10 @@
     display: grid;
     grid-template-areas:
       'banner banner'
+      'navigation header'
       'navigation main'
       'navigation footer';
-    grid-template-rows: min-content 1fr;
+    grid-template-rows: min-content min-content 1fr;
     // minmax(0, …) keeps wide contents, such as tables, from stretching the column.
     grid-template-columns: min-content minmax(0, 1fr);
   }
@@ -42,6 +43,7 @@
       padding: 0;
     }
 
+    & > .pix-app-layout__header,
     & > .pix-app-layout__footer {
       max-width: 100%;
     }
@@ -94,6 +96,7 @@
     }
   }
 
+  &__header,
   &__main,
   &__footer {
     // Keeps the target of a skip link below the sticky banner.
@@ -109,6 +112,11 @@
         var(--pix-app-layout-content-width)
       );
     }
+  }
+
+  &__header {
+    grid-area: header;
+    padding-top: var(--pix-app-layout-gutter);
   }
 
   &__main {

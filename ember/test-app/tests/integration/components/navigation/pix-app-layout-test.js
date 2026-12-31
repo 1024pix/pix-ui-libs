@@ -63,6 +63,35 @@ module('Integration | Component | pix-app-layout', function (hooks) {
     assert.dom(screen.getByRole('contentinfo')).hasText('Mentions');
   });
 
+  test('it renders the header before the main content', async function (assert) {
+    // when
+    const screen = await render(
+      hbs`<PixAppLayout>
+  <:header>En-tête</:header>
+  <:main>Contenu</:main>
+</PixAppLayout>`,
+    );
+
+    // then
+    const header = screen.getByRole('banner');
+    assert.dom(header).hasText('En-tête');
+    assert.strictEqual(header.closest('main'), null);
+    assert.strictEqual(header.nextElementSibling, screen.getByRole('main'));
+  });
+
+  test('it does not render the header when @hideHeader is true', async function (assert) {
+    // when
+    const screen = await render(
+      hbs`<PixAppLayout @hideHeader={{true}}>
+  <:header>En-tête</:header>
+  <:main>Contenu</:main>
+</PixAppLayout>`,
+    );
+
+    // then
+    assert.dom(screen.queryByRole('banner')).doesNotExist();
+  });
+
   test('it renders the navigation in a single complementary landmark', async function (assert) {
     // given
     this.navigationTexts = {
@@ -171,6 +200,7 @@ module('Integration | Component | pix-app-layout', function (hooks) {
     // then
     assert.dom(screen.getByRole('main')).exists();
     assert.dom(screen.queryByRole('complementary')).doesNotExist();
+    assert.dom(screen.queryByRole('banner')).doesNotExist();
     assert.dom(screen.queryByRole('contentinfo')).doesNotExist();
   });
 

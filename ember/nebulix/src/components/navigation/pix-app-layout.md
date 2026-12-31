@@ -55,6 +55,10 @@ const navigationTexts = {
       </PixNavigation>
     </:navigation>
 
+    <:header>
+      <p>Camille Martin</p>
+    </:header>
+
     <:main>
       <h1>Campagnes</h1>
       <p>Le contenu de la page vient ici.</p>
@@ -67,16 +71,21 @@ const navigationTexts = {
 </template>
 ```
 
-Les quatre blocs sont indépendants : n'ajoutez pas `:banner` ou `:footer` si vous
+Les cinq blocs sont indépendants : n'ajoutez pas `:banner`, `:header` ou `:footer` si vous
 n'en avez pas l'usage.
 
 `:main` doit contenir le `<h1>` de la page. Le composant ne produit aucun
 titre : la hiérarchie reste entièrement à votre charge.
 
-En revanche, il fournit déjà les balises `<aside>`, `<main>` et `<footer>` : n'en
-ajoutez pas dans les blocs `:navigation`, `:main` et `:footer`. Les deux dernières
-portent les identifiants `main` et `footer`, qui doivent rester uniques dans la page.
-`<aside>` et `<footer>` ne sont ajoutées à la page que si leur bloc est fourni.
+`:header` accueille l'en-tête de la page : compte de l'utilisateur, actions
+communes à toutes les pages. Ne le placez pas dans `:main` : les lecteurs d'écran ne
+l'annonceraient plus comme l'en-tête, et le lien « aller au contenu » mènerait avant lui.
+
+En revanche, le composant fournit déjà les balises `<aside>`, `<header>`, `<main>` et
+`<footer>` : n'en ajoutez pas dans les blocs `:navigation`, `:header`, `:main` et
+`:footer`. Les deux dernières portent les identifiants `main` et `footer`, qui doivent
+rester uniques dans la page. `<aside>`, `<header>` et `<footer>` ne sont ajoutées à la
+page que si leur bloc est fourni.
 
 ## Liens d'évitement
 
@@ -90,12 +99,13 @@ page disparaît aussi avec `@hideFooter` ou sans bloc `:footer`.
 
 ## Adapter la mise en page
 
-Trois arguments ajustent la mise en page selon la page affichée. Ils sont
+Quatre arguments ajustent la mise en page selon la page affichée. Ils sont
 indépendants et peuvent se combiner.
 
 | Argument       | Effet                                                                    |
 | -------------- | ------------------------------------------------------------------------ |
 | `@hideNavBar`  | Masque la navigation et centre le contenu, sur 73rem de large au plus.   |
+| `@hideHeader`  | N'affiche pas l'en-tête.                                                 |
 | `@hideFooter`  | Masque le pied de page.                                                  |
 | `@isFullWidth` | Étend le contenu sur toute la largeur disponible, sans marge intérieure. |
 
