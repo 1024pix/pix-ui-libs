@@ -1,5 +1,5 @@
 import { warn } from '@ember/debug';
-import { concat } from '@ember/helper';
+import { concat, hash } from '@ember/helper';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
@@ -73,7 +73,7 @@ export default class PixToast extends Component {
       </p>
       <div class="pix-toast__close-button-container">
         <PixIconButton
-          @ariaLabel={{@closeButtonAriaLabel}}
+          @texts={{hash ariaLabel=@closeButtonAriaLabel}}
           @iconName="close"
           @size="small"
           @triggerAction={{this.removeNotification}}

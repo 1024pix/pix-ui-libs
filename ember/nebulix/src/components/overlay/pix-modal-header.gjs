@@ -1,3 +1,4 @@
+import { hash } from '@ember/helper';
 import Component from '@glimmer/component';
 
 import { MODAL_VARIANTS } from '../../helpers/variants.js';
@@ -63,7 +64,7 @@ export default class PixModalHeader extends Component {
       <PixIconButton
         @iconName="close"
         @triggerAction={{@onCloseButtonClick}}
-        @ariaLabel={{@texts.closeButton}}
+        @texts={{hash ariaLabel=@texts.closeButton}}
         @size="small"
         @withBackground={{true}}
         class="pix-modal-header__close-button"

@@ -12,16 +12,19 @@ et `@plainIcon` pour sélectionner l'icône à utiliser.
 ```gjs live preview nebulix
 import { PixIconButton } from '@1024pix/nebulix-ember';
 
+const texts = { ariaLabel: 'Modifier le profil' };
+
 const modifier = () => {
   // votre action
 };
 
-<template>
-  <PixIconButton @iconName="edit" @ariaLabel="Modifier le profil" @triggerAction={{modifier}} />
-</template>
+<template><PixIconButton @iconName="edit" @texts={{texts}} @triggerAction={{modifier}} /></template>
 ```
 
-`@ariaLabel` est **obligatoire** pour l'accessibilité de ce composant.
+`@texts.ariaLabel` est **obligatoire** : le bouton n'affiche aucun texte, c'est
+donc le seul nom que lisent les lecteurs d'écran. Décrivez l'action — « Modifier
+le profil » plutôt que « Crayon ». S'il manque, un avertissement s'affiche dans la
+console en développement.
 
 ## Tailles
 
@@ -30,32 +33,23 @@ const modifier = () => {
 ```gjs live nebulix
 import { PixIconButton } from '@1024pix/nebulix-ember';
 
+const texts = { ariaLabel: 'Supprimer' };
 const noop = () => {};
 
 <template>
   <div class="demo-sizes">
     <figure>
-      <PixIconButton @iconName="delete" @ariaLabel="Supprimer" @triggerAction={{noop}} />
+      <PixIconButton @iconName="delete" @texts={{texts}} @triggerAction={{noop}} />
       <figcaption>big</figcaption>
     </figure>
 
     <figure>
-      <PixIconButton
-        @iconName="delete"
-        @ariaLabel="Supprimer"
-        @size="small"
-        @triggerAction={{noop}}
-      />
+      <PixIconButton @iconName="delete" @texts={{texts}} @size="small" @triggerAction={{noop}} />
       <figcaption>small</figcaption>
     </figure>
 
     <figure>
-      <PixIconButton
-        @iconName="delete"
-        @ariaLabel="Supprimer"
-        @size="xsmall"
-        @triggerAction={{noop}}
-      />
+      <PixIconButton @iconName="delete" @texts={{texts}} @size="xsmall" @triggerAction={{noop}} />
       <figcaption>xsmall</figcaption>
     </figure>
   </div>
@@ -92,19 +86,20 @@ const noop = () => {};
 ```gjs live nebulix
 import { PixIconButton } from '@1024pix/nebulix-ember';
 
+const texts = { ariaLabel: 'Supprimer' };
 const noop = () => {};
 
 <template>
   <div class="demo-variants">
     <figure>
-      <PixIconButton @iconName="delete" @ariaLabel="Supprimer" @triggerAction={{noop}} />
+      <PixIconButton @iconName="delete" @texts={{texts}} @triggerAction={{noop}} />
       <figcaption>par défaut</figcaption>
     </figure>
 
     <figure>
       <PixIconButton
         @iconName="delete"
-        @ariaLabel="Supprimer"
+        @texts={{texts}}
         @variant="secondary"
         @triggerAction={{noop}}
       />

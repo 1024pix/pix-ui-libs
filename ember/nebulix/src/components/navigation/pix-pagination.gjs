@@ -1,3 +1,4 @@
+import { hash } from '@ember/helper';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
@@ -153,7 +154,7 @@ export default class PixPagination extends Component {
           <PixIconButton
             class="pix-pagination-navigation__action-button"
             @iconName="arrowLeft"
-            @ariaLabel={{@texts.previousPage}}
+            @texts={{hash ariaLabel=@texts.previousPage}}
             @triggerAction={{this.goToPreviousPage}}
             @withBackground={{false}}
             @size="big"
@@ -167,7 +168,7 @@ export default class PixPagination extends Component {
           <PixIconButton
             class="pix-pagination-navigation__action-button"
             @iconName="arrowRight"
-            @ariaLabel={{@texts.nextPage}}
+            @texts={{hash ariaLabel=@texts.nextPage}}
             @triggerAction={{this.goToNextPage}}
             @withBackground={{false}}
             @size="big"

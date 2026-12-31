@@ -1,4 +1,5 @@
 import { warn } from '@ember/debug';
+import { hash } from '@ember/helper';
 import Component from '@glimmer/component';
 
 import PixIconButton from '../actions/pix-icon-button.gjs';
@@ -125,7 +126,7 @@ export default class PixTableColumn extends Component {
           {{yield to="header"}}
           {{#if this.sortable}}
             <PixIconButton
-              @ariaLabel={{this.iconLabel}}
+              @texts={{hash ariaLabel=this.iconLabel}}
               @iconName={{this.iconName}}
               @triggerAction={{@onSort}}
               @size="small"

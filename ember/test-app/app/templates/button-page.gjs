@@ -1,6 +1,7 @@
 import './button-page.css';
 
 import { PixButton, PixIconButton, PixSegmentedControl } from '@1024pix/nebulix-ember';
+import { hash } from '@ember/helper';
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
@@ -27,13 +28,13 @@ export default class ButtonPage extends Component {
 
   <template>
     <PixIconButton
-      @ariaLabel="Mon joli bouton"
+      @texts={{hash ariaLabel="Mon joli bouton"}}
       @iconName="conversionPath"
       @triggerAction={{this.onClick}}
     />
 
     <PixIconButton
-      @ariaLabel="Mon joli bouton"
+      @texts={{hash ariaLabel="Mon joli bouton"}}
       @iconName="conversionPath"
       @triggerAction={{this.onClick}}
       @isDisabled={{true}}

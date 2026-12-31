@@ -3,6 +3,7 @@ import { click } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
+import sinon from 'sinon';
 
 module('Integration | Component | icon-button', function (hooks) {
   setupRenderingTest(hooks);
@@ -16,7 +17,7 @@ module('Integration | Component | icon-button', function (hooks) {
     const screen = await render(
       hbs`<PixIconButton
   @triggerAction={{this.triggerAction}}
-  @ariaLabel='action du bouton'
+  @texts={{hash ariaLabel='action du bouton'}}
   @iconName='add'
 />`,
     );
@@ -36,7 +37,7 @@ module('Integration | Component | icon-button', function (hooks) {
   @triggerAction={{this.triggerAction}}
   @iconName='add'
   disabled={{true}}
-  @ariaLabel='action du bouton'
+  @texts={{hash ariaLabel='action du bouton'}}
 />`,
     );
 
@@ -57,7 +58,7 @@ module('Integration | Component | icon-button', function (hooks) {
         hbs`<PixIconButton
   @isDisabled={{true}}
   @triggerAction={{this.triggerAction}}
-  @ariaLabel='action du bouton'
+  @texts={{hash ariaLabel='action du bouton'}}
 />`,
       );
 
@@ -76,7 +77,7 @@ module('Integration | Component | icon-button', function (hooks) {
     test('it renders PixIconButton with the default design', async function (assert) {
       // when
       const screen = await render(
-        hbs`<PixIconButton @iconName='add' @ariaLabel='action du bouton' />`,
+        hbs`<PixIconButton @iconName='add' @texts={{hash ariaLabel='action du bouton'}} />`,
       );
 
       // then
@@ -89,12 +90,46 @@ module('Integration | Component | icon-button', function (hooks) {
     test('it renders PixIconButton with the secondary variant class', async function (assert) {
       // when
       const screen = await render(
-        hbs`<PixIconButton @iconName='add' @ariaLabel='action du bouton' @variant='secondary' />`,
+        hbs`<PixIconButton @iconName='add' @texts={{hash ariaLabel='action du bouton'}} @variant='secondary' />`,
       );
 
       // then
       const pixIconButton = screen.getByRole('button', { name: 'action du bouton' });
       assert.dom(pixIconButton).hasClass('pix-icon-button--secondary');
+    });
+  });
+
+  module('@texts', function (hooks) {
+    let warnStub;
+
+    hooks.beforeEach(function () {
+      warnStub = sinon.stub(console, 'warn');
+    });
+
+    hooks.afterEach(function () {
+      warnStub.restore();
+    });
+
+    test('it should warn when @texts.ariaLabel is missing', async function (assert) {
+      // when
+      await render(hbs`<PixIconButton @iconName='add' />`);
+
+      // then
+      assert.ok(
+        warnStub.calledWithExactly(
+          'WARNING: PixIconButton: @texts.ariaLabel is required for accessibility.',
+        ),
+      );
+    });
+
+    test('it should not warn when @texts.ariaLabel is given', async function (assert) {
+      // when
+      await render(
+        hbs`<PixIconButton @iconName='add' @texts={{hash ariaLabel='action du bouton'}} />`,
+      );
+
+      // then
+      assert.ok(warnStub.notCalled);
     });
   });
 });
