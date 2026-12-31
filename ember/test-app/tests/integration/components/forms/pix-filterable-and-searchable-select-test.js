@@ -1,4 +1,4 @@
-import { clickByName, fillByLabel, render } from '@1024pix/ember-testing-library';
+import { fillByLabel, render } from '@1024pix/ember-testing-library';
 import { click } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
@@ -55,7 +55,7 @@ module('Integration | Component | PixFilterableAndSearchableSelect', function (h
   <:categoriesLabel>{{this.categoriesLabel}}</:categoriesLabel>
 </PixFilterableAndSearchableSelect>`);
 
-    await clickByName(this.label);
+    await click(screen.getByLabelText(this.label));
     const options = await screen.findAllByRole('option');
 
     const labels = options.map((option) => {
@@ -143,7 +143,7 @@ module('Integration | Component | PixFilterableAndSearchableSelect', function (h
     await click(screen.getByText(`${this.categoriesPlaceholder} (0)`));
 
     await click(await screen.findByRole('checkbox', { name: 'Kebab' }));
-    await click(await screen.findByRole('button', { name: this.label }));
+    await click(await screen.findByLabelText(this.label));
 
     // then
     assert.dom(screen.getByText('Mache')).exists();
@@ -173,7 +173,7 @@ module('Integration | Component | PixFilterableAndSearchableSelect', function (h
 
     await click(await screen.findByRole('checkbox', { name: 'Hamburger' }));
     await click(await screen.findByRole('checkbox', { name: 'Sushi' }));
-    await click(await screen.findByRole('button', { name: this.label }));
+    await click(await screen.findByLabelText(this.label));
 
     const options = await screen.findAllByRole('option');
 
@@ -203,7 +203,7 @@ module('Integration | Component | PixFilterableAndSearchableSelect', function (h
   <:categoriesLabel>{{this.categoriesLabel}}</:categoriesLabel>
 </PixFilterableAndSearchableSelect>`);
 
-    await click(screen.getByRole('button', { name: this.label }));
+    await click(screen.getByLabelText(this.label));
     await click(await screen.findByRole('option', { name: 'Tomate' }));
 
     // then
@@ -231,7 +231,7 @@ module('Integration | Component | PixFilterableAndSearchableSelect', function (h
   <:categoriesLabel>{{this.categoriesLabel}}</:categoriesLabel>
 </PixFilterableAndSearchableSelect>`);
 
-    await click(screen.getByRole('button', { name: this.label }));
+    await click(screen.getByLabelText(this.label));
     await fillByLabel('Rechercher', 'Tom');
 
     const items = await screen.findAllByRole('option');
@@ -264,7 +264,7 @@ module('Integration | Component | PixFilterableAndSearchableSelect', function (h
   <:categoriesLabel>{{this.categoriesLabel}}</:categoriesLabel>
 </PixFilterableAndSearchableSelect>`);
 
-    await click(screen.getByRole('button', { name: this.label }));
+    await click(screen.getByLabelText(this.label));
     const option = await screen.findByRole('option', { selected: true });
 
     // then

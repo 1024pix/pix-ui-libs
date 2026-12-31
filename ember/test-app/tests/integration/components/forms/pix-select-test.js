@@ -1,4 +1,4 @@
-import { clickByName, fillByLabel, render } from '@1024pix/ember-testing-library';
+import { fillByLabel, render } from '@1024pix/ember-testing-library';
 import { click, fillIn } from '@ember/test-helpers';
 import { fireEvent, waitForElementToBeRemoved } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
@@ -80,7 +80,7 @@ module('Integration | Component | PixSelect', function (hooks) {
       );
 
       // when
-      await clickByName('Mon menu déroulant');
+      await click(screen.getByLabelText('Mon menu déroulant'));
 
       await screen.findByRole('listbox');
       // then
@@ -94,7 +94,7 @@ module('Integration | Component | PixSelect', function (hooks) {
   >{{this.label}}</:label></PixSelect>`);
 
       // when
-      await clickByName('Mon menu déroulant');
+      await click(screen.getByLabelText('Mon menu déroulant'));
 
       await screen.findByRole('listbox');
       // then
@@ -116,7 +116,7 @@ module('Integration | Component | PixSelect', function (hooks) {
       );
 
       // when
-      await clickByName('Mon menu déroulant');
+      await click(screen.getByLabelText('Mon menu déroulant'));
 
       await screen.findByRole('listbox');
 
@@ -127,6 +127,46 @@ module('Integration | Component | PixSelect', function (hooks) {
   });
 
   module('a11y', function () {
+    test('it names the button after its label and the selected value', async function (assert) {
+      // given
+      this.value = '2';
+      const screen =
+        await render(hbs`<PixSelect @options={{this.options}} @texts={{this.texts}} @value={{this.value}}><:label
+  >{{this.label}}</:label></PixSelect>`);
+      assert.dom(screen.getByRole('button', { name: 'Mon menu déroulant Tomate' })).exists();
+
+      // when
+      this.set('value', null);
+
+      // then
+      const button = screen.getByRole('button', {
+        name: 'Mon menu déroulant Choisissez une option',
+      });
+      assert.dom(button).hasAttribute('aria-haspopup', 'listbox');
+    });
+
+    test('it names the list after the label', async function (assert) {
+      // given
+      const screen =
+        await render(hbs`<PixSelect @options={{this.options}} @texts={{this.texts}}><:label
+  >{{this.label}}</:label></PixSelect>`);
+
+      // when
+      await click(screen.getByLabelText('Mon menu déroulant'));
+
+      // then
+      assert.dom(await screen.findByRole('listbox', { name: 'Mon menu déroulant' })).exists();
+    });
+
+    test('it can be named after an external label', async function (assert) {
+      // when
+      const screen = await render(hbs`<span id='external'>Garniture</span>
+<PixSelect @options={{this.options}} @texts={{this.texts}} @value='1' @labelledBy='external' />`);
+
+      // then
+      assert.dom(screen.getByRole('button', { name: 'Garniture Salade' })).exists();
+    });
+
     module('disabled dropdown', function () {
       test('it should not display list on click', async function (assert) {
         // given
@@ -422,7 +462,7 @@ module('Integration | Component | PixSelect', function (hooks) {
   >{{this.label}}</:label></PixSelect>`);
 
       // when
-      await clickByName('Mon menu déroulant');
+      await click(screen.getByLabelText('Mon menu déroulant'));
 
       await screen.findByRole('listbox');
 
@@ -448,7 +488,7 @@ module('Integration | Component | PixSelect', function (hooks) {
 ><:label>{{this.label}}</:label></PixSelect>`);
 
       // when
-      await clickByName('Mon menu déroulant');
+      await click(screen.getByLabelText('Mon menu déroulant'));
 
       await screen.findByRole('listbox');
 
@@ -470,7 +510,7 @@ module('Integration | Component | PixSelect', function (hooks) {
 ><:label>{{this.label}}</:label></PixSelect>`);
 
       // when
-      await clickByName('Mon menu déroulant');
+      await click(screen.getByLabelText('Mon menu déroulant'));
 
       await screen.findByRole('listbox');
 
@@ -492,7 +532,7 @@ module('Integration | Component | PixSelect', function (hooks) {
 ><:label>{{this.label}}</:label></PixSelect>`);
 
       // when
-      await clickByName('Mon menu déroulant');
+      await click(screen.getByLabelText('Mon menu déroulant'));
 
       await screen.findByRole('listbox');
       assert.dom(screen.getByLabelText('Rechercher')).exists();
@@ -507,7 +547,7 @@ module('Integration | Component | PixSelect', function (hooks) {
 ><:label>{{this.label}}</:label></PixSelect>`);
 
       // when
-      await clickByName('Mon menu déroulant');
+      await click(screen.getByLabelText('Mon menu déroulant'));
       await screen.findByRole('listbox');
       fireEvent(document.querySelector('.pix-select__dropdown'), new Event('transitionend'));
       assert.dom(screen.getByLabelText('Rechercher')).isFocused();
@@ -522,7 +562,7 @@ module('Integration | Component | PixSelect', function (hooks) {
 ><:label>{{this.label}}</:label></PixSelect>`);
 
       // when
-      await clickByName('Mon menu déroulant');
+      await click(screen.getByLabelText('Mon menu déroulant'));
       await fillByLabel('Rechercher', 'Sal');
 
       await screen.findByRole('listbox');
@@ -541,7 +581,7 @@ module('Integration | Component | PixSelect', function (hooks) {
 ><:label>{{this.label}}</:label></PixSelect>`);
 
       // when
-      await clickByName('Mon menu déroulant');
+      await click(screen.getByLabelText('Mon menu déroulant'));
       await fillByLabel('Rechercher', 'sal');
 
       await screen.findByRole('listbox');
@@ -557,7 +597,7 @@ module('Integration | Component | PixSelect', function (hooks) {
 ><:label>{{this.label}}</:label></PixSelect>`);
 
       // when
-      await clickByName('Mon menu déroulant');
+      await click(screen.getByLabelText('Mon menu déroulant'));
       await fillByLabel('Rechercher', ' sal ');
 
       await screen.findByRole('listbox');
@@ -573,7 +613,7 @@ module('Integration | Component | PixSelect', function (hooks) {
 ><:label>{{this.label}}</:label></PixSelect>`);
 
       // when
-      await clickByName('Mon menu déroulant');
+      await click(screen.getByLabelText('Mon menu déroulant'));
 
       await screen.findByRole('listbox');
       assert.dom(screen.getByPlaceholderText('Placeholder de la recherche')).exists();
@@ -589,7 +629,7 @@ module('Integration | Component | PixSelect', function (hooks) {
 ><:label>{{this.label}}</:label></PixSelect>`);
 
       // when
-      await click(screen.getByRole('button', { name: 'Mon menu déroulant' }));
+      await click(screen.getByLabelText('Mon menu déroulant'));
 
       await fillIn(await screen.findByRole('textbox', { name: 'Rechercher' }), 'Cheddar');
       assert.ok(screen.getByText('Aucune option'));
@@ -600,7 +640,7 @@ module('Integration | Component | PixSelect', function (hooks) {
         this.isSearchable = true;
         this.onSearch = sinon.spy();
 
-        await render(hbs`<PixSelect
+        const screen = await render(hbs`<PixSelect
   @options={{this.options}}
   @texts={{this.texts}}
   @isSearchable={{this.isSearchable}}
@@ -610,7 +650,7 @@ module('Integration | Component | PixSelect', function (hooks) {
 </PixSelect>`);
 
         // when
-        await clickByName('Mon menu déroulant');
+        await click(screen.getByLabelText('Mon menu déroulant'));
         await fillByLabel('Rechercher', 'Sal');
 
         assert.ok(this.onSearch.calledOnce);
@@ -631,7 +671,7 @@ module('Integration | Component | PixSelect', function (hooks) {
 </PixSelect>`);
 
         // when
-        await clickByName('Mon menu déroulant');
+        await click(screen.getByLabelText('Mon menu déroulant'));
         await fillByLabel('Rechercher', 'Sal');
 
         await screen.findByRole('listbox');

@@ -1,4 +1,5 @@
 import { warn } from '@ember/debug';
+import { concat } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import { guidFor } from '@ember/object/internals';
@@ -41,6 +42,7 @@ import PixSelectList from './pix-select-list.gjs';
  * @property {PixSelectTexts} texts - Textes du composant. Obligatoire.
  * @property {string} [value] - Valeur de l'option sélectionnée.
  * @property {string} [id] - Identifiant du champ. Généré automatiquement s'il n'est pas fourni.
+ * @property {string} [labelledBy] - Identifiant d'une étiquette externe, quand le bloc `label` n'est pas fourni. Le nom du champ est cette étiquette suivie de la valeur choisie.
  * @property {boolean} [isDisabled] - Désactive le champ.
  * @property {boolean} [isSearchable] - Ajoute un champ de recherche en tête de liste.
  * @property {(value: string) => unknown} [onSearch] - Prend en charge la recherche à la place du filtrage interne, pour interroger un serveur par exemple.
@@ -125,6 +127,14 @@ export default class PixSelect extends Component {
     }
 
     return classes.join(' ');
+  }
+
+  get labelId() {
+    return `${this.selectId}-label`;
+  }
+
+  get valueId() {
+    return `${this.selectId}-value`;
   }
 
   get errorId() {
@@ -231,6 +241,7 @@ export default class PixSelect extends Component {
     >
       {{#if (has-block "label")}}
         <PixLabel
+          id={{this.labelId}}
           @for={{this.selectId}}
           @requiredLabel={{@texts.requiredLabel}}
           @subLabel={{@texts.subLabel}}
@@ -255,6 +266,11 @@ export default class PixSelect extends Component {
             id={{this.selectId}}
             class={{this.buttonClassName}}
             {{on "click" this.toggleDropdown}}
+            aria-labelledby={{if
+              (or (has-block "label") @labelledBy)
+              (concat (if (has-block "label") this.labelId @labelledBy) " " this.valueId)
+            }}
+            aria-haspopup="listbox"
             aria-expanded={{this.isAriaExpanded}}
             aria-controls={{this.listId}}
             aria-disabled={{@isDisabled}}
@@ -269,7 +285,7 @@ export default class PixSelect extends Component {
               />
             {{/if}}
 
-            <span class="pix-select-button__text">{{this.placeholder}}</span>
+            <span id={{this.valueId}} class="pix-select-button__text">{{this.placeholder}}</span>
 
             <PixIcon
               class="pix-select-button__dropdown-icon"
@@ -300,6 +316,7 @@ export default class PixSelect extends Component {
               </div>
             {{/if}}
             <PixSelectList
+              aria-labelledby={{this.selectId}}
               @hideDefaultOption={{@hideDefaultOption}}
               @listId={{this.listId}}
               @value={{@value}}

@@ -79,7 +79,7 @@ module('Acceptance | PixSelectPageTest', function (hooks) {
       const screen = await visit('/select-page');
 
       // when
-      const select = screen.getByRole('button', { name: 'Fruits' });
+      const select = screen.getByLabelText('Fruits');
       await click(select);
       await screen.findByRole('listbox');
       await fillIn(await screen.findByRole('textbox', { name: 'Rechercher' }), 'K[a-z]{3}');

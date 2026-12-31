@@ -88,6 +88,7 @@ export default class SearchableSelectDemo extends Component {
       @isSearchable={{true}}
       @texts={{hash
         placeholder="Choisissez un département"
+        selectSearchLabel="Rechercher un département"
         searchPlaceholder="Rechercher"
         emptySearchMessage="Aucun département ne correspond"
       }}
@@ -101,6 +102,9 @@ export default class SearchableSelectDemo extends Component {
 Par défaut, la recherche filtre les options fournies. `@onSearch` prend la main
 sur ce filtrage : utilisez-le pour interroger un serveur et fournir vous-même
 les options correspondantes.
+
+`@texts.selectSearchLabel` donne son nom au champ de recherche pour les lecteurs
+d'écran : fournissez-le toujours.
 
 `@texts.emptySearchMessage` est le seul retour dont dispose l'utilisateur quand rien ne
 correspond. Ne le laissez pas vide.
@@ -146,7 +150,13 @@ export default class GroupedSelectDemo extends Component {
 ## Erreur
 
 `@errorMessage` affiche un message sous le champ et lui applique le style
-d'erreur.
+d'erreur. Le message est rattaché au champ par `aria-describedby`.
+
+## Clavier et lecteurs d'écran
+
+Le nom du champ est son étiquette suivie de la valeur choisie, « Département
+Ain » par exemple. Sans bloc `label`, passez l'identifiant de votre étiquette à
+`@labelledBy`.
 
 ## API Docs
 
