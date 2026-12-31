@@ -1,7 +1,7 @@
 import { concat, fn } from '@ember/helper';
 import { on } from '@ember/modifier';
 import Component from '@glimmer/component';
-import { eq } from 'ember-truth-helpers';
+import { eq, not } from 'ember-truth-helpers';
 
 import onEnterAction from '../../modifiers/on-enter-action.js';
 import onSpaceAction from '../../modifiers/on-space-action.js';
@@ -137,6 +137,7 @@ export default class PixSelectList extends Component {
                       role="presentation"
                       @name={{option.icon}}
                       @title={{option.iconTitle}}
+                      @ariaHidden={{not option.iconTitle}}
                       class="pix-icon--no-shrink"
                     />
                   {{/if}}
@@ -146,6 +147,7 @@ export default class PixSelectList extends Component {
                   {{#if (eq option.value @value)}}
                     <PixIcon
                       @name="check"
+                      @ariaHidden={{true}}
                       role="presentation"
                       class="pix-select-list-category__option-checked"
                     />
@@ -174,6 +176,7 @@ export default class PixSelectList extends Component {
                   role="presentation"
                   @name={{option.icon}}
                   @title={{option.iconTitle}}
+                  @ariaHidden={{not option.iconTitle}}
                   class="pix-icon--no-shrink"
                 />
               {{/if}}
@@ -183,6 +186,7 @@ export default class PixSelectList extends Component {
               {{#if (eq option.value @value)}}
                 <PixIcon
                   @name="check"
+                  @ariaHidden={{true}}
                   role="presentation"
                   class="pix-select-list-category__option-checked"
                 />
