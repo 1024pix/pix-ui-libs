@@ -29,7 +29,9 @@ const paliers = ['Débutant', 'Indépendant', 'Avancé', 'Expert'];
 
 On peut modifier le nombre de palier et leur label avec `@stepLabels`.
 
-`@label` est obligatoire pour décrire le graphique de la jauge.
+`@label` est obligatoire pour décrire le graphique de la jauge. La jauge a
+le rôle `meter` et transmet ses valeurs aux lecteurs d'écran, mais tous ne les lisent
+pas : donnez les deux niveaux dans ce texte.
 
 ## Version compacte
 
