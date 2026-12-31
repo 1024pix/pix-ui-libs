@@ -285,7 +285,7 @@ export default class PixSelect extends Component {
             aria-haspopup="listbox"
             aria-expanded={{this.isAriaExpanded}}
             aria-controls={{this.listId}}
-            aria-disabled={{@isDisabled}}
+            aria-disabled={{if @isDisabled "true"}}
             aria-describedby={{this.ariaDescribedBy}}
           >
             {{#if @iconName}}

@@ -143,6 +143,7 @@ module('Integration | Component | PixSelect', function (hooks) {
         name: 'Mon menu déroulant Choisissez une option',
       });
       assert.dom(button).hasAttribute('aria-haspopup', 'listbox');
+      assert.dom(button).doesNotHaveAttribute('aria-disabled');
     });
 
     test('it names the list after the label', async function (assert) {
@@ -176,6 +177,9 @@ module('Integration | Component | PixSelect', function (hooks) {
 
         // when
         await click(await screen.getByLabelText('Mon menu déroulant'));
+        assert
+          .dom(screen.getByLabelText('Mon menu déroulant'))
+          .hasAttribute('aria-disabled', 'true');
 
         // then
         assert.dom(await screen.findByRole('listbox', { hidden: true })).exists();
