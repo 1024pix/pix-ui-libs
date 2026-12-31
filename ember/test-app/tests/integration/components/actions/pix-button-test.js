@@ -145,4 +145,24 @@ module('Integration | Component | PixButton', function (hooks) {
       assert.dom('.loader').hasClass('loader--grey');
     });
   });
+
+  test('it keeps its name and is announced as busy while loading', async function (assert) {
+    // given
+    this.set('isLoading', true);
+
+    // when
+    const screen = await render(
+      hbs`<PixButton @isLoading={{this.isLoading}}>Mon bouton</PixButton>`,
+    );
+
+    // then
+    const button = screen.getByRole('button', { name: 'Mon bouton' });
+    assert.dom(button).hasAttribute('aria-busy', 'true');
+
+    // when
+    this.set('isLoading', false);
+
+    // then
+    assert.dom(button).doesNotHaveAttribute('aria-busy');
+  });
 });

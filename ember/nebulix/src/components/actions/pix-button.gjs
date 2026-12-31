@@ -113,6 +113,7 @@ export default class PixButton extends PixButtonBase {
       class={{this.className}}
       {{on "click" this.triggerAction}}
       aria-disabled="{{this.isDisabled}}"
+      aria-busy={{if this.isLoading "true"}}
       ...attributes
     >
       {{#if this.isLoading}}
