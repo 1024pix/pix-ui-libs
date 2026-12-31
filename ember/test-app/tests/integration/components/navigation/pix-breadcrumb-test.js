@@ -32,7 +32,7 @@ module('Integration | Component | pix-breadcrumb', function (hooks) {
 
     // when
     const screen = await render(
-      hbs`<PixBreadcrumb @links={{this.links}} aria-label='Breadcrumb' />`,
+      hbs`<PixBreadcrumb @links={{this.links}} @texts={{hash ariaLabel='Breadcrumb'}} />`,
     );
     const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' });
 
