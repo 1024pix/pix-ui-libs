@@ -3,6 +3,7 @@ import { click } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
+import sinon from 'sinon';
 
 module('Integration | Component | PixStepper', function (hooks) {
   setupRenderingTest(hooks);
@@ -44,6 +45,75 @@ module('Integration | Component | PixStepper', function (hooks) {
 
       // then
       assert.dom(screen.getByRole('list', { name: this.texts.ariaLabel })).exists();
+    });
+  });
+
+  module('completed steps', function (hooks) {
+    let warnStub;
+
+    hooks.beforeEach(function () {
+      warnStub = sinon.stub(console, 'warn');
+      this.set('steps', [{ title: 'Étape 1' }, { title: 'Étape 2' }, { title: 'Étape 3' }]);
+    });
+
+    hooks.afterEach(function () {
+      warnStub.restore();
+    });
+
+    const warning = 'WARNING: PixStepper: @texts.completedStep is required for accessibility.';
+
+    test('it tells in the text which steps are completed', async function (assert) {
+      // given
+      this.set('texts', { ariaLabel: 'Étape 2 sur 3', completedStep: 'Terminée' });
+
+      // when
+      const screen = await render(
+        hbs`<PixStepper @steps={{this.steps}} @texts={{this.texts}} @currentStep={{2}} />`,
+      );
+
+      // then
+      const [completed, current, upcoming] = screen.getAllByRole('listitem');
+      assert.dom(completed).includesText('Terminée');
+      assert.dom(current).doesNotIncludeText('Terminée');
+      assert.dom(upcoming).doesNotIncludeText('Terminée');
+      assert.notOk(warnStub.calledWithExactly(warning));
+    });
+
+    test('it adds the text to the name of a clickable step', async function (assert) {
+      // given
+      this.set('texts', { ariaLabel: 'Étape 2 sur 3', completedStep: 'Terminée' });
+      this.set('onStepClick', () => {});
+
+      // when
+      const screen = await render(
+        hbs`<PixStepper
+  @steps={{this.steps}}
+  @texts={{this.texts}}
+  @currentStep={{2}}
+  @onStepClick={{this.onStepClick}}
+/>`,
+      );
+
+      // then
+      assert.dom(screen.getByRole('button', { name: 'Étape 1 Terminée' })).exists();
+      assert.dom(screen.getByRole('button', { name: 'Étape 2' })).exists();
+    });
+
+    test('it warns when the text is missing', async function (assert) {
+      // when
+      await render(hbs`<PixStepper @steps={{this.steps}} @currentStep={{2}} />`);
+
+      // then
+      assert.ok(warnStub.calledWithExactly(warning));
+    });
+
+    test('it does not warn without completed step or without check mark', async function (assert) {
+      // when
+      await render(hbs`<PixStepper @steps={{this.steps}} @currentStep={{1}} />
+<PixStepper @steps={{this.steps}} @currentStep={{2}} @hideValidationCheck={{true}} />`);
+
+      // then
+      assert.notOk(warnStub.calledWithExactly(warning));
     });
   });
 

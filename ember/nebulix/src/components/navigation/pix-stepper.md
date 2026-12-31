@@ -25,6 +25,7 @@ const etapes = [
 
 const texts = {
   ariaLabel: 'Étape 1 sur 3',
+  completedStep: 'Étape terminée',
 };
 
 <template><PixStepper @steps={{etapes}} @currentStep={{2}} @texts={{texts}} /></template>
@@ -43,6 +44,7 @@ const etapes = [
 
 const texts = {
   ariaLabel: 'Étape 1 sur 3',
+  completedStep: 'Étape terminée',
 };
 
 <template>
@@ -59,6 +61,7 @@ const etapes = [{ title: 'Question 1' }, { title: 'Question 2' }, { title: 'Ques
 
 const texts = {
   ariaLabel: 'Question 2 sur 3',
+  completedStep: 'Étape terminée',
 };
 
 <template>
@@ -83,6 +86,7 @@ const etapes = [{ title: 'Question 1' }, { title: 'Question 2' }, { title: 'Ques
 
 const texts = {
   ariaLabel: 'Question 2 sur 3',
+  completedStep: 'Étape terminée',
 };
 
 <template>
@@ -104,6 +108,10 @@ de la progression annoncé aux lecteurs d'écran — « étape 2 sur 3 ». Nebul
 traduit rien lui-même : c'est à l'application consommatrice de fournir ce
 texte, déjà traduit et déjà calculé.
 
+`@texts.completedStep` est ajouté à chaque étape terminée, pour les lecteurs
+d'écran : la coche n'est que visuelle. Il est **obligatoire**, sauf avec
+`@hideValidationCheck`.
+
 `subtitle` accueille la précision d'une étape.
 
 Au-dessus de trois étapes, l'affichage passe automatiquement en
@@ -122,6 +130,7 @@ const etapes = [
 
 const texts = {
   ariaLabel: 'Étape 2 sur 3',
+  completedStep: 'Étape terminée',
 };
 
 <template><PixStepper @steps={{etapes}} @currentStep={{2}} @texts={{texts}} /></template>
@@ -142,6 +151,7 @@ const etapes = [
 
 const texts = {
   ariaLabel: 'Étape 3 sur 5',
+  completedStep: 'Étape terminée',
 };
 
 <template><PixStepper @steps={{etapes}} @currentStep={{3}} @texts={{texts}} /></template>
@@ -156,6 +166,7 @@ const etapes = [{ title: 'Étape 1' }, { title: 'Étape 2' }, { title: 'Étape 3
 
 const texts = {
   ariaLabel: 'Étape 2 sur 3',
+  completedStep: 'Étape terminée',
 };
 
 <template><PixStepper @steps={{etapes}} @currentStep={{2}} @texts={{texts}} /></template>
@@ -180,6 +191,7 @@ const steps = [
 
 const texts = {
   ariaLabel: 'Étape 3 sur 4',
+  completedStep: 'Étape terminée',
 };
 
 export default class PixStepperDemo extends Component {
@@ -216,6 +228,7 @@ const steps = [
 
 const texts = {
   ariaLabel: 'Étape 3 sur 4',
+  completedStep: 'Étape terminée',
 };
 
 export default class PixStepperRestrictedNavigationDemo extends Component {

@@ -4,6 +4,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
 export default class StepperPage extends Component {
+  texts = { ariaLabel: 'Progression', completedStep: 'Étape terminée' };
   steps = [
     { title: 'Étape 1', subtitle: "Ceci est l'étape 1" },
     { title: 'Étape 2', subtitle: "Ceci est l'étape 2" },
@@ -26,12 +27,13 @@ export default class StepperPage extends Component {
     <p>Étape courante : {{this.currentStep}}</p>
 
     <h2>Non-navigable</h2>
-    <PixStepper @steps={{this.steps}} @currentStep={{this.currentStep}} />
+    <PixStepper @steps={{this.steps}} @currentStep={{this.currentStep}} @texts={{this.texts}} />
 
     <h2>Navigable</h2>
     <PixStepper
       @steps={{this.steps}}
       @currentStep={{this.currentStep}}
+      @texts={{this.texts}}
       @onStepClick={{this.goToStep}}
       @canNavigateTo={{this.canNavigateTo}}
     />
@@ -43,6 +45,7 @@ export default class StepperPage extends Component {
         @variant="primary-light"
         @hideLabel={{true}}
         @currentStep={{this.currentStep}}
+        @texts={{this.texts}}
         @onStepClick={{this.goToStep}}
         @canNavigateTo={{this.canNavigateTo}}
       />
