@@ -2,7 +2,7 @@
 
 .pix-toast {
   display: flex;
-  width: 400px;
+  width: min(400px, calc(100vw - 2 * var(--pix-spacing-2x)));
   margin-bottom: var(--pix-spacing-2x);
   border-radius: 5px;
   transition: all 0.3s ease-in-out;

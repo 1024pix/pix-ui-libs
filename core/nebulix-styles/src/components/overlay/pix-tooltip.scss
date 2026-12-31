@@ -46,8 +46,10 @@
     inset: 0 -10px;
   }
 
+  // On a single line, as long as the screen is wide enough.
   &--inline {
-    white-space: nowrap;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
   }
 
   &::before {
@@ -58,7 +60,7 @@
   }
 
   &--wide {
-    width: 382px;
+    width: min(382px, calc(100vw - 2rem));
   }
 
   &--light {

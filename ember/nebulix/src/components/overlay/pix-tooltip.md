@@ -104,6 +104,8 @@ du texte.
 n'a plus lieu d'être, par exemple parce que le texte qu'elle complète n'est
 plus tronqué.
 
+L'infobulle n'est jamais plus large que l'écran.
+
 Gardez le texte à une phrase. Au-delà, c'est du contenu de page.
 
 ## API Docs
