@@ -158,6 +158,9 @@ Le nom du champ est son étiquette suivie de la valeur choisie, « Département
 Ain » par exemple. Sans bloc `label`, passez l'identifiant de votre étiquette à
 `@labelledBy`.
 
+Tab ferme la liste sans rien choisir et passe à l'élément suivant. Quand la
+liste est cherchable, Tab va d'abord du bouton au champ de recherche.
+
 ## API Docs
 
 ```hbs live

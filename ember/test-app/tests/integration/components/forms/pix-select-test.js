@@ -1,5 +1,5 @@
 import { fillByLabel, render } from '@1024pix/ember-testing-library';
-import { click, fillIn } from '@ember/test-helpers';
+import { click, fillIn, settled } from '@ember/test-helpers';
 import { fireEvent, waitForElementToBeRemoved } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
 import { hbs } from 'ember-cli-htmlbars';
@@ -394,8 +394,75 @@ module('Integration | Component | PixSelect', function (hooks) {
         await userEvent.keyboard('[ArrowDown]');
 
         await screen.findByRole('listbox');
+        fireEvent(document.querySelector('.pix-select__dropdown'), new Event('transitionend'));
+        screen.getByLabelText('Mon menu déroulant').focus();
 
         await userEvent.keyboard('[Tab]');
+
+        // then
+        assert.dom(screen.getByLabelText('Rechercher')).isFocused();
+      });
+
+      [false, true].forEach(function (shiftKey) {
+        test(`it should close the list and let the focus move on when tab is pressed on an option (shift: ${shiftKey})`, async function (assert) {
+          // given
+          this.onChange = sinon.spy();
+          const screen =
+            await render(hbs`<PixSelect @options={{this.options}} @texts={{this.texts}} @onChange={{this.onChange}}><:label
+  >{{this.label}}</:label></PixSelect>`);
+          await click(screen.getByLabelText('Mon menu déroulant'));
+          await screen.findByRole('listbox');
+          const option = screen.getByRole('option', { name: 'Tomate' });
+          option.focus();
+
+          // when
+          const isDefaultActionKept = fireEvent.keyDown(option, { key: 'Tab', shiftKey });
+          await settled();
+
+          // then
+          const button = screen.getByLabelText('Mon menu déroulant');
+          assert.true(isDefaultActionKept);
+          assert.dom(button).isFocused();
+          assert.dom(button).hasAttribute('aria-expanded', 'false');
+          assert.dom(option).hasAttribute('tabindex', '-1');
+          assert.true(document.querySelector('.pix-select__dropdown').inert);
+          assert.true(this.onChange.notCalled);
+        });
+      });
+
+      test('it should close the list when tab is pressed on the search input', async function (assert) {
+        // given
+        const screen =
+          await render(hbs`<PixSelect @options={{this.options}} @isSearchable={{true}} @texts={{this.texts}}><:label
+  >{{this.label}}</:label></PixSelect>`);
+        await click(screen.getByLabelText('Mon menu déroulant'));
+        await screen.findByRole('listbox');
+        const search = screen.getByLabelText('Rechercher');
+        search.focus();
+
+        // when
+        const isDefaultActionKept = fireEvent.keyDown(search, { key: 'Tab' });
+        await settled();
+
+        // then
+        assert.true(isDefaultActionKept);
+        assert
+          .dom(screen.getByLabelText('Mon menu déroulant'))
+          .hasAttribute('aria-expanded', 'false');
+      });
+
+      test('it should go back from an option to the search input on shift + tab', async function (assert) {
+        // given
+        const screen =
+          await render(hbs`<PixSelect @options={{this.options}} @isSearchable={{true}} @texts={{this.texts}}><:label
+  >{{this.label}}</:label></PixSelect>`);
+        await click(screen.getByLabelText('Mon menu déroulant'));
+        await screen.findByRole('listbox');
+        const option = screen.getByRole('option', { name: 'Tomate' });
+        option.focus();
+
+        // when
+        fireEvent.keyDown(option, { key: 'Tab', shiftKey: true });
 
         // then
         assert.dom(screen.getByLabelText('Rechercher')).isFocused();

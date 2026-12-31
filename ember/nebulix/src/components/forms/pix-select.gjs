@@ -7,7 +7,7 @@ import { service } from '@ember/service';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import onClickOutside from 'ember-click-outside/modifiers/on-click-outside';
-import { or } from 'ember-truth-helpers';
+import { not, or } from 'ember-truth-helpers';
 
 import onArrowDownUpAction from '../../modifiers/on-arrow-down-up-action.js';
 import onEscapeAction from '../../modifiers/on-escape-action.js';
@@ -207,12 +207,24 @@ export default class PixSelect extends Component {
     this.searchValue = event.target.value.trim();
   }
 
+  // Without preventing the default action, so that the focus moves on from the button.
   @action
-  lockTab(event) {
-    if (event.code === 'Tab' && this.isExpanded) {
+  leaveOnTab(event) {
+    if (event.key !== 'Tab' || !this.isExpanded) return;
+
+    const button = document.getElementById(this.selectId);
+    const search = document.getElementById(this.searchId);
+    const isOnButton = event.target === button;
+    const isOnOption = !isOnButton && event.target !== search;
+
+    if (search && (event.shiftKey ? isOnOption : isOnButton)) {
       event.preventDefault();
-      if (this.args.isSearchable) document.getElementById(this.searchId).focus();
+      search.focus();
+      return;
     }
+
+    this.isExpanded = false;
+    button.focus();
   }
 
   @action
@@ -236,7 +248,7 @@ export default class PixSelect extends Component {
       {{onClickOutside this.hideDropdown}}
       {{onArrowDownUpAction this.listId this.showDropdown this.isExpanded}}
       {{onEscapeAction this.hideDropdown this.selectId}}
-      {{on "keydown" this.lockTab}}
+      {{on "keydown" this.leaveOnTab}}
       ...attributes
     >
       {{#if (has-block "label")}}
@@ -295,7 +307,9 @@ export default class PixSelect extends Component {
           </button>
           <div
             {{popover}}
+            {{! A list long enough to scroll would catch the focus on tab while it fades out }}
             class="pix-select__dropdown {{unless this.isExpanded ' pix-select__dropdown--closed'}}"
+            inert={{not this.isExpanded}}
             {{on "transitionend" this.focus}}
             aria-hidden={{this.isExpanded undefined "true"}}
           >
