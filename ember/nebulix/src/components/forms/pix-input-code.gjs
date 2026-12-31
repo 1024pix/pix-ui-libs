@@ -1,24 +1,24 @@
+import { warn } from '@ember/debug';
 import { fn } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
 
 const ERROR_MESSAGE =
-  'ERROR in PixInputCode component, you must provide an @ariaLabel and a @legend';
-const NAVIGATION_EXPLANATION =
-  'Pour se déplacer de champ en champ vous pouvez utiliser la tabulation ou bien les flèches gauche et droite de votre clavier.';
-const NUMBER_INPUT_EXPLANATION =
-  'Pour remplir un champ vous pouvez utiliser des chiffres de 1 à 9 ou bien les flèches haut et bas de votre clavier pour incrémenter de 1 la valeur du champ.';
-const TEXT_INPUT_EXPLANATION =
-  'Pour remplir un champ vous pouvez utiliser les caractères alphanumériques de votre clavier.';
+  'ERROR in PixInputCode component, you must provide @texts.ariaLabel and @texts.legend';
+
+/**
+ * @typedef {object} PixInputCodeTexts
+ * @property {string} ariaLabel - Nom de chaque champ pour les lecteurs d'écran, suivi de son numéro. Obligatoire.
+ * @property {string} legend - Intitulé du groupe de champs. Obligatoire.
+ * @property {string} explanationOfUse - Explique aux lecteurs d'écran comment naviguer entre les champs et les remplir. Obligatoire.
+ */
 
 /**
  * @typedef {object} PixInputCodeArgs
- * @property {string} ariaLabel - Nom de chaque champ pour les lecteurs d'écran, suivi de son numéro. Obligatoire.
- * @property {string} legend - Intitulé du groupe de champs. Obligatoire.
+ * @property {PixInputCodeTexts} texts - Textes du composant. À fournir par l'application consommatrice, dans la langue de son choix. Obligatoire.
  * @property {number} [numInputs] - Nombre de champs à saisir. Par défaut : `6`.
  * @property {'number' | 'text'} [inputType] - Nature du code attendu : `number` n'accepte que les chiffres de 1 à 9, `text` accepte les caractères alphanumériques. Par défaut : `number`.
- * @property {string} [explanationOfUse] - Remplace le texte qui explique aux lecteurs d'écran comment naviguer et saisir le code.
  * @property {(code: string) => unknown} [onAllInputsFilled] - Appelée avec le code complet dès que tous les champs sont remplis.
  */
 
@@ -38,25 +38,29 @@ export default class PixInputCode extends Component {
   }
 
   get ariaLabel() {
-    if (!this.args.ariaLabel) {
+    if (!this.args.texts?.ariaLabel) {
       throw new Error(ERROR_MESSAGE);
     }
-    return this.args.ariaLabel;
+    return this.args.texts.ariaLabel;
   }
 
   get explanationOfUse() {
-    const defaultFillingExplanation =
-      this.inputType === 'number' ? NUMBER_INPUT_EXPLANATION : TEXT_INPUT_EXPLANATION;
-    const defaultExplanationOfUseMessage = NAVIGATION_EXPLANATION + ' ' + defaultFillingExplanation;
+    warn(
+      'PixInputCode: @texts.explanationOfUse is required for accessibility.',
+      Boolean(this.args.texts?.explanationOfUse),
+      {
+        id: 'pix-ui.input-code.texts.explanation-of-use.required',
+      },
+    );
 
-    return this.args.explanationOfUse ? this.args.explanationOfUse : defaultExplanationOfUseMessage;
+    return this.args.texts?.explanationOfUse;
   }
 
   get legend() {
-    if (!this.args.legend) {
+    if (!this.args.texts?.legend) {
       throw new Error(ERROR_MESSAGE);
     }
-    return this.args.legend;
+    return this.args.texts.legend;
   }
 
   get inputType() {

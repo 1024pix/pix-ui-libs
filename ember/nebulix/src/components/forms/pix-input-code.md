@@ -17,23 +17,27 @@ vérification par e-mail, une double authentification. Au milieu d'un formulaire
 ```gjs live preview nebulix
 import { PixInputCode } from '@1024pix/nebulix-ember';
 
+const texts = {
+  legend: 'Saisissez le code reçu par e-mail',
+  ariaLabel: 'Chiffre du code',
+  explanationOfUse:
+    'Déplacez-vous de champ en champ avec la tabulation ou les flèches gauche et droite. Saisissez un chiffre de 1 à 9, ou utilisez les flèches haut et bas pour changer la valeur.',
+};
+
 const handleCheckCode = () => {
   // votre action
 };
 
-<template>
-  <PixInputCode
-    @legend="Saisissez le code reçu par e-mail"
-    @ariaLabel="Chiffre du code"
-    @onAllInputsFilled={{handleCheckCode}}
-  />
-</template>
+<template><PixInputCode @texts={{texts}} @onAllInputsFilled={{handleCheckCode}} /></template>
 ```
 
-`@legend` et `@ariaLabel` sont **obligatoires** : sans eux, le composant lève une
-erreur. `@legend` intitule le groupe de cases ; `@ariaLabel` nomme chaque case
-individuellement, complété automatiquement par son numéro (« Chiffre du code
-3 »).
+`@texts` regroupe tous les textes du composant, dans la langue de la page. Ils sont
+**obligatoires** : sans `legend` ou `ariaLabel`, le composant lève une erreur.
+
+- `legend` intitule le groupe de cases
+- `ariaLabel` nomme chaque case individuellement, complété automatiquement par son
+  numéro (« Chiffre du code 3 »)
+- `explanationOfUse` explique aux lecteurs d'écran comment remplir le code
 
 `@onAllInputsFilled` est appelée avec le code complet dès que toutes les cases
 sont remplies.
@@ -49,26 +53,37 @@ Par défaut, le composant attend **6 chiffres** de 1 à 9 (le zéro n'est pas ac
 ```gjs preview nebulix
 import { PixInputCode } from '@1024pix/nebulix-ember';
 
-<template>
-  <PixInputCode @legend="Code à 4 chiffres" @ariaLabel="Caractère du code" @numInputs={{4}} />
-</template>
+const texts = {
+  legend: 'Code à 4 chiffres',
+  ariaLabel: 'Caractère du code',
+  explanationOfUse:
+    'Déplacez-vous de champ en champ avec la tabulation ou les flèches gauche et droite. Saisissez un chiffre de 1 à 9, ou utilisez les flèches haut et bas pour changer la valeur.',
+};
+
+<template><PixInputCode @texts={{texts}} @numInputs={{4}} /></template>
 ```
 
 ## Accessibilité
 
-Le composant annonce de lui-même comment naviguer entre les cases et comment les
-remplir grâce à une explication par défaut en français pour chaque type: numérique et alphanumérique. Afin de gérer les traductions de ce texte il faudra le remplacer en utilisant `@explanationOfUse`.
+`@texts.explanationOfUse` explique aux lecteurs d'écran comment naviguer entre les cases
+et comment les remplir.
+
+Adaptez-le à `@inputType` : les flèches haut et bas ne changent la valeur que pour un code
+numérique.
 
 ```gjs preview nebulix
 import { PixInputCode } from '@1024pix/nebulix-ember';
+import { hash } from '@ember/helper';
 import { t } from 'ember-intl';
 
 <template>
   <PixInputCode
-    @legend={{t "code.legend"}}
-    @ariaLabel={{t "code.aria-label"}}
     @numInputs={{4}}
-    @explanationOfUse={{t "code.explanation"}}
+    @texts={{hash
+      legend=(t "code.legend")
+      ariaLabel=(t "code.aria-label")
+      explanationOfUse=(t "code.explanation")
+    }}
   />
 </template>
 ```
