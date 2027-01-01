@@ -1,3 +1,4 @@
+@use 'pix-design-tokens/breakpoints';
 @use 'pix-design-tokens/typography';
 
 .pix-button {
@@ -7,7 +8,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  white-space: nowrap;
+  text-align: center;
   text-decoration: none;
   border: 2px solid transparent;
   outline: none;
@@ -22,6 +23,11 @@
   &[aria-disabled='true'] {
     cursor: not-allowed;
     opacity: 0.5;
+  }
+
+  // Long labels wrap on a small screen, or in a zoomed page.
+  @include breakpoints.device-is('tablet') {
+    white-space: nowrap;
   }
 
   &--size-large {

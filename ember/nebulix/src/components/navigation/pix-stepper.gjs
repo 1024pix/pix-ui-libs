@@ -14,6 +14,7 @@ import PixStep from './pix-step.gjs';
 /**
  * @typedef {object} PixStepperTexts
  * @property {string} ariaLabel - Résumé de la progression, lu par les lecteurs d'écran (ex. « Étape 2 sur 3 »). Obligatoire.
+ * @property {string} completedStep - Texte ajouté à chaque étape terminée, lu par les lecteurs d'écran (ex. « Étape terminée ») : la coche n'est que visuelle. Obligatoire avec la coche.
  */
 
 /**
@@ -46,6 +47,22 @@ export default class PixStepperComponent extends Component {
     );
   }
 
+  get hasCompletedStep() {
+    return this.args.currentStep > 1;
+  }
+
+  get texts() {
+    const { texts, hideValidationCheck } = this.args;
+    warn(
+      'PixStepper: @texts.completedStep is required for accessibility.',
+      Boolean(texts?.completedStep) || hideValidationCheck || !this.hasCompletedStep,
+      {
+        id: 'pix-ui.stepper-component.texts.completed-step.required',
+      },
+    );
+    return texts;
+  }
+
   get cssClass() {
     const classes = ['pix-stepper'];
 
@@ -72,7 +89,13 @@ export default class PixStepperComponent extends Component {
       const stepNumber = index + 1;
       const isClickable = onStepClick ? (canNavigateTo ? canNavigateTo(stepNumber) : true) : false;
 
-      return { ...step, stepNumber, isCurrent: index === currentStepIndex, isClickable };
+      return {
+        ...step,
+        stepNumber,
+        isCurrent: index === currentStepIndex,
+        isClickable,
+        isCompleted: index < currentStepIndex,
+      };
     });
   }
 
@@ -85,6 +108,8 @@ export default class PixStepperComponent extends Component {
           @title={{step.title}}
           @subtitle={{step.subtitle}}
           @isCurrent={{step.isCurrent}}
+          @isCompleted={{step.isCompleted}}
+          @texts={{this.texts}}
           @isClickable={{step.isClickable}}
           @onClick={{if step.isClickable (fn @onStepClick step.stepNumber)}}
         />

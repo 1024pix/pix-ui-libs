@@ -1,5 +1,6 @@
 import { render, within } from '@1024pix/ember-testing-library';
 import { click, focus, settled, triggerKeyEvent } from '@ember/test-helpers';
+import userEvent from '@testing-library/user-event';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
@@ -273,6 +274,79 @@ module('Integration | Component | pix-navigation', function (hooks) {
 
       // then
       assert.dom(link).isFocused();
+    });
+
+    module('when the menu is opened', function (hooks) {
+      hooks.beforeEach(async function () {
+        this.screen = await render(
+          hbs`<PixNavigation @texts={{this.texts}}>
+  <:brand><a href='/accueil'>Accueil</a></:brand>
+  <:navElements><a href='#toto'>mon lien</a></:navElements>
+  <:footer>
+    <button type='button'>dernier</button>
+    <button type='button' disabled>désactivé</button>
+  </:footer>
+</PixNavigation>
+<a href='/page'>dans la page</a>`,
+        );
+        this.menuButton = this.screen.getByText('open').closest('button');
+        // Tests run on a large screen, where this button is hidden and cannot be focused.
+        this.menuButton.parentElement.style.display = 'block';
+        await click(this.menuButton);
+      });
+
+      test('it should keep the focus inside', async function (assert) {
+        // given
+        const first = this.screen.getByText('Accueil');
+        const last = this.screen.getByText('dernier');
+
+        // when / then
+        await focus(last);
+        await userEvent.tab();
+        assert.dom(first).isFocused();
+
+        await userEvent.tab({ shift: true });
+        assert.dom(last).isFocused();
+      });
+
+      test('it should let the focus leave when the menu button is hidden', async function (assert) {
+        // given
+        this.menuButton.parentElement.style.display = 'none';
+        await focus(this.screen.getByText('dernier'));
+
+        // when
+        await userEvent.tab();
+
+        // then
+        assert.dom(this.screen.getByText('dans la page')).isFocused();
+      });
+
+      test('it should focus the menu button once an entry is chosen', async function (assert) {
+        // given
+        const link = this.screen.getByText('mon lien');
+        await focus(link);
+
+        // when
+        await click(link);
+
+        // then
+        assert.dom(this.menuButton).hasAttribute('aria-expanded', 'false');
+        assert.dom(this.menuButton).isFocused();
+      });
+
+      test('it should not take the focus back from the page', async function (assert) {
+        // given
+        const pageLink = this.screen.getByText('dans la page');
+        await focus(pageLink);
+
+        // when
+        this.owner.lookup('service:router').trigger('routeDidChange');
+        await settled();
+
+        // then
+        assert.dom(this.menuButton).hasAttribute('aria-expanded', 'false');
+        assert.dom(pageLink).isFocused();
+      });
     });
 
     test('it should close the menu on route change', async function (assert) {

@@ -1,4 +1,5 @@
 import { render } from '@1024pix/ember-testing-library';
+import { blur, focus, settled, triggerKeyEvent, waitFor, waitUntil } from '@ember/test-helpers';
 import userEvent from '@testing-library/user-event';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
@@ -98,6 +99,89 @@ module('Integration | Component | pix-tooltip', function (hooks) {
 
       // then
       assert.dom(TRIGGER_ELEMENT_SELECTOR).hasAttribute('tabindex', '0');
+    });
+  });
+
+  module('trigger element which is already focusable', function () {
+    const TRIGGER_ELEMENT_SELECTOR = '.pix-tooltip__trigger-element';
+
+    test('it does not add a second tab stop, unless the button gets disabled', async function (assert) {
+      // given
+      this.set('disabled', false);
+      await render(hbs`<PixTooltip @id='infobulle'>
+  <:triggerElement><button type='button' disabled={{this.disabled}}>Copier</button></:triggerElement>
+  <:tooltip>Some tooltip</:tooltip>
+</PixTooltip>`);
+      assert.dom(TRIGGER_ELEMENT_SELECTOR).doesNotHaveAttribute('tabindex');
+      assert.dom(TRIGGER_ELEMENT_SELECTOR).doesNotHaveAttribute('aria-describedby');
+
+      // when
+      this.set('disabled', true);
+      await waitFor('.pix-tooltip__trigger-element[tabindex]');
+
+      // then
+      assert.dom(TRIGGER_ELEMENT_SELECTOR).hasAttribute('tabindex', '0');
+      assert.dom(TRIGGER_ELEMENT_SELECTOR).hasAttribute('aria-describedby', 'infobulle');
+    });
+
+    test('it does not add a tab stop when there is no tooltip to display', async function (assert) {
+      // when
+      await render(hbs`<PixTooltip @hide={{true}}>
+  <:triggerElement>Texte</:triggerElement>
+  <:tooltip>Some tooltip</:tooltip>
+</PixTooltip>`);
+
+      // then
+      assert.dom(TRIGGER_ELEMENT_SELECTOR).doesNotHaveAttribute('tabindex');
+    });
+  });
+
+  module('display', function (hooks) {
+    hooks.beforeEach(async function () {
+      await render(hbs`<PixTooltip>
+  <:triggerElement>Déclencheur</:triggerElement>
+  <:tooltip>Some tooltip</:tooltip>
+</PixTooltip>`);
+    });
+
+    test('it is displayed while its own trigger is focused', async function (assert) {
+      assert.dom(TOOLTIP_SELECTOR).hasStyle({ visibility: 'hidden' });
+
+      await focus('.pix-tooltip__trigger-element');
+      assert.dom(TOOLTIP_SELECTOR).hasStyle({ visibility: 'visible' });
+
+      await blur('.pix-tooltip__trigger-element');
+      await waitUntil(() => !this.element.querySelector('.pix-tooltip--visible'));
+      assert.dom(TOOLTIP_SELECTOR).hasStyle({ visibility: 'hidden' });
+    });
+
+    test('it stays displayed while the tooltip is hovered', async function (assert) {
+      const user = userEvent.setup();
+
+      await user.hover(this.element.querySelector('.pix-tooltip__trigger-element'));
+      await settled();
+      assert.dom(TOOLTIP_SELECTOR).hasStyle({ visibility: 'visible' });
+
+      await user.hover(this.element.querySelector(TOOLTIP_SELECTOR));
+      await settled();
+      assert.dom(TOOLTIP_SELECTOR).hasStyle({ visibility: 'visible' });
+
+      await user.hover(document.body);
+      await settled();
+      assert.dom('.pix-tooltip').doesNotHaveClass('pix-tooltip--visible');
+    });
+
+    test('it hides with the escape key while hovered, without focus', async function (assert) {
+      // given
+      await userEvent.hover(this.element.querySelector('.pix-tooltip__trigger-element'));
+      await settled();
+      assert.dom('.pix-tooltip').hasClass('pix-tooltip--visible');
+
+      // when
+      await triggerKeyEvent(document.body, 'keyup', 'Escape');
+
+      // then
+      assert.dom('.pix-tooltip').doesNotHaveClass('pix-tooltip--visible');
     });
   });
 

@@ -1,3 +1,4 @@
+import { warn } from '@ember/debug';
 import { array } from '@ember/helper';
 import { LinkTo } from '@ember/routing';
 import Component from '@glimmer/component';
@@ -12,8 +13,14 @@ import PixIcon from '../graphics/pix-icon.gjs';
  */
 
 /**
+ * @typedef {object} PixBreadcrumbTexts
+ * @property {string} ariaLabel - Nom du fil d'Ariane, lu par les lecteurs d'écran, qui le distingue des autres navigations de la page (ex. « Fil d'Ariane »). Obligatoire.
+ */
+
+/**
  * @typedef {object} PixBreadcrumbArgs
  * @property {PixBreadcrumbLink[]} links - Maillons du fil d'Ariane, du plus général au plus précis. Obligatoire.
+ * @property {PixBreadcrumbTexts} texts - Textes affichés par le composant. À fournir par l'application consommatrice, dans la langue de son choix. Obligatoire.
  */
 
 /**
@@ -26,6 +33,14 @@ import PixIcon from '../graphics/pix-icon.gjs';
 export default class PixBreadcrumb extends Component {
   defaultModel = [];
 
+  get ariaLabel() {
+    const ariaLabel = this.args.texts?.ariaLabel;
+    warn('PixBreadcrumb: @texts.ariaLabel is required for accessibility.', ariaLabel, {
+      id: 'pix-ui.breadcrumb.texts.aria-label.required',
+    });
+    return ariaLabel;
+  }
+
   get links() {
     return this.args.links.map((link) => ({
       ...link,
@@ -34,7 +49,7 @@ export default class PixBreadcrumb extends Component {
   }
 
   <template>
-    <nav class="pix-breadcrumb" ...attributes>
+    <nav class="pix-breadcrumb" aria-label={{this.ariaLabel}} ...attributes>
       <ol>
         {{#each this.links as |link|}}
           {{#if link.route}}

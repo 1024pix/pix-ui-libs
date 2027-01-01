@@ -38,6 +38,11 @@ export default class PixGauge extends Component {
     return this.args.reachedLevel;
   }
 
+  get currentValue() {
+    // The gauge can be displayed before any level is reached.
+    return this.formatNumber(this.reachedLevel ?? 0);
+  }
+
   get maxLevel() {
     warn(
       'PixGauge: @maxLevel must be between 1 and 8',
@@ -154,15 +159,12 @@ export default class PixGauge extends Component {
       version="1.1"
       preserveAspectRatio="none"
       class="result-level-gauge {{if @isSmall 'result-level-gauge__small'}}"
-      role="progressbar"
-      aria-valuenow={{this.formatNumber this.reachedLevel}}
+      role="meter"
+      aria-valuenow={{this.currentValue}}
       aria-valuemin={{0}}
       aria-valuemax={{this.formatNumber this.maxLevel}}
-      aria-valuetext={{this.label}}
       aria-label={{this.label}}
     >
-      <title {{this.label}}></title>
-
       {{! gauge grey background}}
       <rect
         y={{22}}

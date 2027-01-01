@@ -6,30 +6,55 @@
   justify-content: center;
   color: var(--pix-neutral-800);
   font-size: 0.875rem;
+}
 
-  &__size {
-    display: none;
-    align-items: center;
-    padding: 0;
+.pix-pagination {
+  flex-direction: column;
+  gap: var(--pix-spacing-4x);
+  align-items: center;
 
-    .pagination-size__label {
-      margin-right: var(--pix-spacing-4x);
-    }
+  @include breakpoints.device-is('tablet') {
+    flex-direction: row;
+    gap: var(--pix-spacing-2x);
+    align-items: stretch;
+    justify-content: space-between;
+  }
+}
 
-    select.pagination__choice {
-      height: 36px;
-      padding-right: var(--pix-spacing-6x);
-      padding-left: var(--pix-spacing-2x);
-      font-size: 0.8rem;
-    }
+.pix-pagination__size {
+  display: none;
+  align-items: center;
+  padding: 0;
+
+  // The condensed version is the only one without the page size.
+  .pix-pagination > & {
+    display: flex;
   }
 
-  &__navigation {
-    display: flex;
-    flex-direction: column;
-    gap: var(--pix-spacing-3x);
-    align-items: center;
-    padding: 0;
+  .pagination-size__label {
+    margin-right: var(--pix-spacing-4x);
+  }
+
+  select.pagination__choice {
+    height: 36px;
+    padding-right: var(--pix-spacing-6x);
+    padding-left: var(--pix-spacing-2x);
+    font-size: 0.8rem;
+  }
+}
+
+.pix-pagination__navigation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pix-spacing-3x);
+  align-items: center;
+  padding: 0;
+
+  .pix-pagination > & {
+    @include breakpoints.device-is('tablet') {
+      flex-direction: initial;
+      gap: initial;
+    }
   }
 }
 
@@ -40,24 +65,6 @@
 
     &-button {
       margin: 0 var(--pix-spacing-2x);
-    }
-  }
-}
-
-@include breakpoints.device-is('tablet') {
-  .pix-pagination {
-    gap: var(--pix-spacing-2x);
-    justify-content: space-between;
-  }
-
-  .pix-pagination > .pix-pagination {
-    &__size {
-      display: flex;
-    }
-
-    &__navigation {
-      flex-direction: initial;
-      gap: initial;
     }
   }
 }

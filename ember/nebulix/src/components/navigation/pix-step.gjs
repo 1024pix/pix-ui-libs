@@ -7,6 +7,8 @@ import Component from '@glimmer/component';
  * @property {string} [title] - Intitulé de l'étape.
  * @property {string} [subtitle] - Précision affichée sous l'intitulé.
  * @property {boolean} [isCurrent] - Désigne l'étape en cours.
+ * @property {boolean} [isCompleted] - Désigne une étape terminée.
+ * @property {import('./pix-stepper.gjs').PixStepperTexts} [texts] - Textes de `PixStepper`. `completedStep` est ajouté à une étape terminée, pour les lecteurs d'écran.
  * @property {boolean} [isClickable] - Rend l'étape cliquable (affichée sous forme de bouton).
  * @property {() => void} [onClick] - Callback appelé au clic sur l'étape. Sans effet si `isClickable` n'est pas fourni.
  */
@@ -33,6 +35,10 @@ export default class PixStepComponent extends Component {
     return this.args.index + 1;
   }
 
+  get completedText() {
+    return this.args.isCompleted ? this.args.texts?.completedStep : undefined;
+  }
+
   get ariaCurrent() {
     return this.args.isCurrent ? 'step' : null;
   }
@@ -48,6 +54,9 @@ export default class PixStepComponent extends Component {
           {{#if @subtitle}}<div
               class="pix-step__subtitle {{if @hideLabel 'screen-reader-only'}}"
             >{{@subtitle}}</div>{{/if}}
+          {{#if this.completedText}}<div
+              class="screen-reader-only"
+            >{{this.completedText}}</div>{{/if}}
         </button>
       {{else}}
         <div class="pix-step__index" aria-hidden="true"><span>{{this.displayIndex}}</span></div>
@@ -61,6 +70,9 @@ export default class PixStepComponent extends Component {
             {{@subtitle}}
           </div>
         {{/if}}
+        {{#if this.completedText}}<div
+            class="screen-reader-only"
+          >{{this.completedText}}</div>{{/if}}
       {{/if}}
     </li>
   </template>

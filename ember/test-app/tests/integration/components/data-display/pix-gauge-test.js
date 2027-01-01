@@ -76,6 +76,33 @@ module('Integration | Component | pix-gauge', function (hooks) {
     });
   });
 
+  module('values', function () {
+    test('it exposes the levels to screen readers', async function (assert) {
+      // when
+      const screen = await render(
+        hbs`<PixGauge @label='Niveau atteint' @reachedLevel={{4.23}} @maxLevel={{6}} />`,
+      );
+
+      // then
+      const gauge = screen.getByRole('meter', { name: 'Niveau atteint' });
+      assert.dom(gauge).hasAttribute('aria-valuenow', '4.2');
+      assert.dom(gauge).hasAttribute('aria-valuemin', '0');
+      assert.dom(gauge).hasAttribute('aria-valuemax', '6');
+    });
+
+    test('it exposes 0 when no level is reached', async function (assert) {
+      // when
+      const screen = await render(
+        hbs`<PixGauge @label='Aucun niveau' @maxLevel='7' @hideValues={{true}} />`,
+      );
+
+      // then
+      assert
+        .dom(screen.getByRole('meter', { name: 'Aucun niveau' }))
+        .hasAttribute('aria-valuenow', '0');
+    });
+  });
+
   module('Big mode', function () {
     test('it renders the correct visual for average and max levels', async function (assert) {
       // when
@@ -88,7 +115,7 @@ module('Integration | Component | pix-gauge', function (hooks) {
 />`,
       );
 
-      const generalGauge = screen.getByRole('progressbar', {
+      const generalGauge = screen.getByRole('meter', {
         name: /Niveau atteint de 1 sur un niveau maximum atteignable de 3/,
       });
       const reachedLevelTextElement = screen.getByText('1');
@@ -156,7 +183,7 @@ module('Integration | Component | pix-gauge', function (hooks) {
       );
 
       // then
-      assert.dom(screen.getByRole('progressbar')).doesNotHaveAttribute('viewBox');
+      assert.dom(screen.getByRole('meter')).doesNotHaveAttribute('viewBox');
     });
   });
   module('Small mode', function () {
@@ -171,7 +198,7 @@ module('Integration | Component | pix-gauge', function (hooks) {
 />`,
       );
 
-      const generalGauge = screen.getByRole('progressbar', {
+      const generalGauge = screen.getByRole('meter', {
         name: /Niveau atteint de 1 sur un niveau maximum atteignable de 3/,
       });
       const reachedLevelTextElement = screen.getByText('1');
@@ -217,7 +244,7 @@ module('Integration | Component | pix-gauge', function (hooks) {
       );
 
       // then
-      assert.dom(screen.getByRole('progressbar')).hasAttribute('viewBox', '0 22 200 32');
+      assert.dom(screen.getByRole('meter')).hasAttribute('viewBox', '0 22 200 32');
     });
   });
 });

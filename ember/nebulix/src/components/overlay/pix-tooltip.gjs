@@ -2,15 +2,79 @@ import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
+import { modifier } from 'ember-modifier';
+import { and, not } from 'ember-truth-helpers';
 
-import onEscapeAction from '../../modifiers/on-escape-action.js';
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join();
+
+/**
+ * Makes the trigger focusable, unless its content already is: a second tab stop,
+ * without a role or a name, would be silent.
+ */
+const focusableTrigger = modifier((element, [isEnabled, tooltipId]) => {
+  if (!isEnabled) return;
+
+  let isContentFocusable;
+
+  function update() {
+    const wasContentFocusable = isContentFocusable;
+    isContentFocusable = Boolean(element.querySelector(FOCUSABLE_SELECTOR));
+    // The observer also sees the changes made below.
+    if (isContentFocusable === wasContentFocusable) return;
+
+    if (isContentFocusable) {
+      element.removeAttribute('tabindex');
+      element.removeAttribute('aria-describedby');
+    } else {
+      element.setAttribute('tabindex', '0');
+      if (tooltipId) element.setAttribute('aria-describedby', tooltipId);
+    }
+  }
+
+  update();
+  // The content can change afterwards, such as a button which gets disabled.
+  const observer = new MutationObserver(update);
+  observer.observe(element, {
+    subtree: true,
+    childList: true,
+    attributeFilter: ['disabled', 'href', 'tabindex'],
+  });
+
+  return () => {
+    observer.disconnect();
+    element.removeAttribute('tabindex');
+    element.removeAttribute('aria-describedby');
+  };
+});
+
+/**
+ * Listens to the whole page: a tooltip displayed on hover has no focus inside,
+ * hence receives no key.
+ */
+const hideOnEscape = modifier((element, [isVisible, hide]) => {
+  if (!isVisible) return;
+
+  function handleKeyUp(event) {
+    if (event.key === 'Escape') hide();
+  }
+
+  document.addEventListener('keyup', handleKeyUp);
+  return () => document.removeEventListener('keyup', handleKeyUp);
+});
 
 /**
  * @typedef {object} PixTooltipArgs
  * @property {string} [id] - Identifiant de l'infobulle, à reprendre dans l'`aria-describedby` du déclencheur.
  * @property {'top' | 'top-left' | 'top-right' | 'right' | 'bottom' | 'bottom-left' | 'bottom-right' | 'left'} [position] - Position de l'infobulle par rapport au déclencheur. Par défaut : `top`.
  * @property {boolean} [hide] - Empêche l'affichage de l'infobulle, même au survol.
- * @property {boolean} [isTriggerElementFocusable] - Indique que le déclencheur est déjà accessible au clavier. Sinon, le composant lui ajoute un `tabindex`.
+ * @property {boolean} [isTriggerElementFocusable] - Indique que le déclencheur est déjà accessible au clavier. Par défaut, le composant le détecte, et n'ajoute un `tabindex` que si le déclencheur ne contient aucun élément focalisable.
  * @property {boolean} [isWide] - Élargit l'infobulle, pour un texte de plusieurs lignes.
  * @property {boolean} [isLight] - Applique le fond clair.
  * @property {boolean} [isInline] - Aligne l'infobulle sur un déclencheur placé au fil du texte.
@@ -24,7 +88,8 @@ import onEscapeAction from '../../modifiers/on-escape-action.js';
  */
 
 export default class PixTooltip extends Component {
-  @tracked isTooltipVisible = false;
+  @tracked isHovered = false;
+  @tracked isFocused = false;
 
   get position() {
     const correctsPosition = [
@@ -44,41 +109,57 @@ export default class PixTooltip extends Component {
     return typeof this.args.hide === 'undefined' || !this.args.hide;
   }
 
+  get isTooltipVisible() {
+    return this.isHovered || this.isFocused;
+  }
+
   @action
-  showTooltip() {
-    this.isTooltipVisible = true;
+  showOnHover() {
+    this.isHovered = true;
+  }
+
+  @action
+  hideOnMouseLeave() {
+    this.isHovered = false;
+  }
+
+  @action
+  showOnFocus(event) {
+    // A click also moves the focus: the tooltip must not stay once the pointer left.
+    this.isFocused = event.target.matches(':focus-visible');
+  }
+
+  @action
+  hideOnBlur(event) {
+    if (event.currentTarget.contains(event.relatedTarget)) return;
+
+    // Removing the focused element from the page also triggers this event, during a render.
+    setTimeout(() => (this.isFocused = false));
   }
 
   @action
   hideTooltip() {
-    setTimeout(() => (this.isTooltipVisible = false));
-  }
-
-  @action
-  hideTooltipOnMouseOut(event) {
-    const isFocused = event.target.contains(document.activeElement);
-
-    if (isFocused) {
-      return;
-    }
-
-    this.hideTooltip(event);
+    this.isHovered = false;
+    this.isFocused = false;
   }
 
   <template>
     <div
       class="pix-tooltip {{if this.isTooltipVisible 'pix-tooltip--visible' ''}}"
-      {{onEscapeAction this.hideTooltip}}
-      {{on "mouseover" this.showTooltip}}
-      {{on "mouseleave" this.hideTooltipOnMouseOut}}
-      {{on "focusin" this.showTooltip}}
-      {{on "focusout" this.hideTooltip}}
+      {{hideOnEscape this.isTooltipVisible this.hideTooltip}}
+      {{on "mouseenter" this.showOnHover}}
+      {{on "mouseleave" this.hideOnMouseLeave}}
+      {{on "focusin" this.showOnFocus}}
+      {{on "focusout" this.hideOnBlur}}
       ...attributes
     >
       {{#if (has-block "triggerElement")}}
         <span
           class="pix-tooltip__trigger-element"
-          tabindex={{unless @isTriggerElementFocusable "0" null}}
+          {{focusableTrigger
+            (and (has-block "tooltip") this.display (not @isTriggerElementFocusable))
+            @id
+          }}
         >
           {{yield to="triggerElement"}}
         </span>
