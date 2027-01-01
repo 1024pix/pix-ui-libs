@@ -1,4 +1,5 @@
 import { warn } from '@ember/debug';
+import { concat } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import { guidFor } from '@ember/object/internals';
@@ -6,7 +7,7 @@ import { service } from '@ember/service';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import onClickOutside from 'ember-click-outside/modifiers/on-click-outside';
-import { or } from 'ember-truth-helpers';
+import { not, or } from 'ember-truth-helpers';
 
 import onArrowDownUpAction from '../../modifiers/on-arrow-down-up-action.js';
 import onEscapeAction from '../../modifiers/on-escape-action.js';
@@ -41,6 +42,7 @@ import PixSelectList from './pix-select-list.gjs';
  * @property {PixSelectTexts} texts - Textes du composant. Obligatoire.
  * @property {string} [value] - Valeur de l'option sélectionnée.
  * @property {string} [id] - Identifiant du champ. Généré automatiquement s'il n'est pas fourni.
+ * @property {string} [labelledBy] - Identifiant d'une étiquette externe, quand le bloc `label` n'est pas fourni. Le nom du champ est cette étiquette suivie de la valeur choisie.
  * @property {boolean} [isDisabled] - Désactive le champ.
  * @property {boolean} [isSearchable] - Ajoute un champ de recherche en tête de liste.
  * @property {(value: string) => unknown} [onSearch] - Prend en charge la recherche à la place du filtrage interne, pour interroger un serveur par exemple.
@@ -127,6 +129,14 @@ export default class PixSelect extends Component {
     return classes.join(' ');
   }
 
+  get labelId() {
+    return `${this.selectId}-label`;
+  }
+
+  get valueId() {
+    return `${this.selectId}-value`;
+  }
+
   get errorId() {
     return `${this.selectId}-error`;
   }
@@ -197,12 +207,24 @@ export default class PixSelect extends Component {
     this.searchValue = event.target.value.trim();
   }
 
+  // Without preventing the default action, so that the focus moves on from the button.
   @action
-  lockTab(event) {
-    if (event.code === 'Tab' && this.isExpanded) {
+  leaveOnTab(event) {
+    if (event.key !== 'Tab' || !this.isExpanded) return;
+
+    const button = document.getElementById(this.selectId);
+    const search = document.getElementById(this.searchId);
+    const isOnButton = event.target === button;
+    const isOnOption = !isOnButton && event.target !== search;
+
+    if (search && (event.shiftKey ? isOnOption : isOnButton)) {
       event.preventDefault();
-      if (this.args.isSearchable) document.getElementById(this.searchId).focus();
+      search.focus();
+      return;
     }
+
+    this.isExpanded = false;
+    button.focus();
   }
 
   @action
@@ -226,11 +248,12 @@ export default class PixSelect extends Component {
       {{onClickOutside this.hideDropdown}}
       {{onArrowDownUpAction this.listId this.showDropdown this.isExpanded}}
       {{onEscapeAction this.hideDropdown this.selectId}}
-      {{on "keydown" this.lockTab}}
+      {{on "keydown" this.leaveOnTab}}
       ...attributes
     >
       {{#if (has-block "label")}}
         <PixLabel
+          id={{this.labelId}}
           @for={{this.selectId}}
           @requiredLabel={{@texts.requiredLabel}}
           @subLabel={{@texts.subLabel}}
@@ -255,9 +278,14 @@ export default class PixSelect extends Component {
             id={{this.selectId}}
             class={{this.buttonClassName}}
             {{on "click" this.toggleDropdown}}
+            aria-labelledby={{if
+              (or (has-block "label") @labelledBy)
+              (concat (if (has-block "label") this.labelId @labelledBy) " " this.valueId)
+            }}
+            aria-haspopup="listbox"
             aria-expanded={{this.isAriaExpanded}}
             aria-controls={{this.listId}}
-            aria-disabled={{@isDisabled}}
+            aria-disabled={{if @isDisabled "true"}}
             aria-describedby={{this.ariaDescribedBy}}
           >
             {{#if @iconName}}
@@ -269,7 +297,7 @@ export default class PixSelect extends Component {
               />
             {{/if}}
 
-            <span class="pix-select-button__text">{{this.placeholder}}</span>
+            <span id={{this.valueId}} class="pix-select-button__text">{{this.placeholder}}</span>
 
             <PixIcon
               class="pix-select-button__dropdown-icon"
@@ -279,9 +307,10 @@ export default class PixSelect extends Component {
           </button>
           <div
             {{popover}}
+            {{! A list long enough to scroll would catch the focus on tab while it fades out }}
             class="pix-select__dropdown {{unless this.isExpanded ' pix-select__dropdown--closed'}}"
+            inert={{not this.isExpanded}}
             {{on "transitionend" this.focus}}
-            aria-hidden={{this.isExpanded undefined "true"}}
           >
             {{#if @isSearchable}}
               <div class="pix-select__search">
@@ -300,6 +329,7 @@ export default class PixSelect extends Component {
               </div>
             {{/if}}
             <PixSelectList
+              aria-labelledby={{this.selectId}}
               @hideDefaultOption={{@hideDefaultOption}}
               @listId={{this.listId}}
               @value={{@value}}

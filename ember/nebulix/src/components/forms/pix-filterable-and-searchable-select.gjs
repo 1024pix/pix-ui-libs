@@ -71,6 +71,10 @@ export default class PixFilterableAndSearchableSelect extends Component {
     });
   }
 
+  get labelId() {
+    return `${this.pixSelectId}-label`;
+  }
+
   get errorId() {
     return `${this.pixSelectId}-error`;
   }
@@ -116,6 +120,7 @@ export default class PixFilterableAndSearchableSelect extends Component {
   <template>
     <div id={{this.mainId}} ...attributes>
       <PixLabel
+        id={{this.labelId}}
         @for={{this.pixSelectId}}
         @requiredLabel={{@requiredLabel}}
         @size={{@size}}
@@ -147,6 +152,7 @@ export default class PixFilterableAndSearchableSelect extends Component {
         <PixSelect
           @id={{this.pixSelectId}}
           @texts={{hash placeholder=@placeholder selectSearchLabel=@searchLabel}}
+          @labelledBy={{this.labelId}}
           @describedBy={{if @errorMessage this.errorId}}
           @value={{@value}}
           @options={{this.selectableOptions}}
