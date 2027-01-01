@@ -59,7 +59,7 @@ développement, sauf si un attribut `aria-hidden`, `aria-label` ou
 `aria-labelledby` la masque ou la nomme.
 
 Pour une icône qui déclenche une action, ne posez pas de `@title` : c'est
-`PixIconButton` qu'il vous faut, avec son `@ariaLabel`.
+`PixIconButton` qu'il vous faut, avec son `@texts.ariaLabel`.
 
 ## Variante pleine
 

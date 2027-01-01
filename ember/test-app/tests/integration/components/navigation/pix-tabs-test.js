@@ -10,7 +10,7 @@ module('Integration | Component | PixTabs', function (hooks) {
   test('it renders PixTabs', async function (assert) {
     // given
     const screen = await render(
-      hbs`<PixTabs @ariaLabel='Navigation secondaire'><LinkTo @route=''>Lien</LinkTo></PixTabs>`,
+      hbs`<PixTabs @texts={{hash ariaLabel='Navigation secondaire'}}><LinkTo @route=''>Lien</LinkTo></PixTabs>`,
     );
 
     // when
@@ -33,7 +33,7 @@ module('Integration | Component | PixTabs', function (hooks) {
     test('it should warn when @variant is incorrect', async function (assert) {
       // when
       await render(
-        hbs`<PixTabs @variant='PIX UI' @ariaLabel='Navigation secondaire'><LinkTo
+        hbs`<PixTabs @variant='PIX UI' @texts={{hash ariaLabel='Navigation secondaire'}}><LinkTo
     @route=''
   >Lien</LinkTo></PixTabs>`,
       );
@@ -47,7 +47,7 @@ module('Integration | Component | PixTabs', function (hooks) {
     });
   });
 
-  module('@ariaLabel', function (hooks) {
+  module('@texts', function (hooks) {
     let warnStub;
 
     hooks.beforeEach(function () {
@@ -58,14 +58,16 @@ module('Integration | Component | PixTabs', function (hooks) {
       warnStub.restore();
     });
 
-    test('it should warn when @ariaLabel is not valid', async function (assert) {
+    test('it should warn when @texts.ariaLabel is missing', async function (assert) {
       // when
-      await render(
-        hbs`<PixTabs @variant='orga' @ariaLabel=''><LinkTo @route=''>Lien</LinkTo></PixTabs>`,
-      );
+      await render(hbs`<PixTabs @variant='orga'><LinkTo @route=''>Lien</LinkTo></PixTabs>`);
 
       // then
-      assert.ok(warnStub.calledWithExactly('WARNING: PixTabs: @ariaLabel is required.'));
+      assert.ok(
+        warnStub.calledWithExactly(
+          'WARNING: PixTabs: @texts.ariaLabel is required for accessibility.',
+        ),
+      );
     });
   });
 });

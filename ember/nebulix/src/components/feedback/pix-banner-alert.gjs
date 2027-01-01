@@ -1,4 +1,5 @@
 import { warn } from '@ember/debug';
+import { hash } from '@ember/helper';
 import { action } from '@ember/object';
 import { LinkTo } from '@ember/routing';
 import Component from '@glimmer/component';
@@ -144,7 +145,7 @@ export default class PixBannerAlert extends Component {
         {{#if this.canCloseBanner}}
           <div class="pix-banner-alert__close">
             <PixIconButton
-              @ariaLabel={{this.closeButtonLabel}}
+              @texts={{hash ariaLabel=this.closeButtonLabel}}
               @iconName="close"
               @size="small"
               @triggerAction={{this.closeBanner}}

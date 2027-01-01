@@ -1,5 +1,5 @@
 import { warn } from '@ember/debug';
-import { concat } from '@ember/helper';
+import { concat, hash } from '@ember/helper';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
@@ -19,9 +19,14 @@ import PixIcon from '../graphics/pix-icon.gjs';
  */
 
 /**
+ * @typedef {object} PixToastTexts
+ * @property {string} closeButton - Nom du bouton de fermeture, lu par les lecteurs d'écran. Obligatoire.
+ */
+
+/**
  * @typedef {object} PixToastArgs
  * @property {PixToastNotification} toast - Notification à afficher. Fournie par `PixToastContainer` à partir du service `pixToast`.
- * @property {string} [closeButtonAriaLabel] - Nom du bouton de fermeture, lu par les lecteurs d'écran.
+ * @property {PixToastTexts} texts - Textes du composant. Fournis par `PixToastContainer`. Obligatoire.
  */
 
 /**
@@ -56,6 +61,14 @@ export default class PixToast extends Component {
     return classes[this.type];
   }
 
+  get closeButtonLabel() {
+    const closeButton = this.args.texts?.closeButton;
+    warn('PixToastContainer: @texts.closeButton is required for accessibility.', closeButton, {
+      id: 'pix-ui.toast.texts.close-button.required',
+    });
+    return closeButton;
+  }
+
   @action
   removeNotification(event) {
     event.preventDefault();
@@ -73,7 +86,7 @@ export default class PixToast extends Component {
       </p>
       <div class="pix-toast__close-button-container">
         <PixIconButton
-          @ariaLabel={{@closeButtonAriaLabel}}
+          @texts={{hash ariaLabel=this.closeButtonLabel}}
           @iconName="close"
           @size="small"
           @triggerAction={{this.removeNotification}}

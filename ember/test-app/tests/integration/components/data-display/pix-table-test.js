@@ -270,8 +270,8 @@ module('Integration | Component | table', function (hooks) {
       const sortStub = sinon.stub();
       this.onSort = sortStub;
 
-      const arialLabelDefaultSort = 'default label sort';
-      this.arialLabelDefaultSort = arialLabelDefaultSort;
+      const defaultSort = 'default label sort';
+      this.defaultSort = defaultSort;
 
       // when
 
@@ -282,9 +282,7 @@ module('Integration | Component | table', function (hooks) {
       @context={{context}}
       @onSort={{this.onSort}}
       @sortOrder={{null}}
-      @ariaLabelDefaultSort={{this.arialLabelDefaultSort}}
-      @ariaLabelSortAsc='asc label sort'
-      @ariaLabelSortDesc='desc label sort'
+      @texts={{hash defaultSort=this.defaultSort sortAsc='asc label sort' sortDesc='desc label sort'}}
     >
       <:header>
         Nom
@@ -298,19 +296,19 @@ module('Integration | Component | table', function (hooks) {
       );
 
       // then
-      await click(await screen.getByRole('button', { name: arialLabelDefaultSort }));
+      await click(await screen.getByRole('button', { name: defaultSort }));
       assert.ok(sortStub.calledOnce);
     });
 
-    test('it should display `ariaLabelSortAsc` when sortOrder is `desc`', async function (assert) {
+    test('it should display `@texts.sortAsc` when sortOrder is `desc`', async function (assert) {
       // given
       const sortStub = sinon.stub();
       this.onSort = sortStub;
 
       this.sortOrder = 'desc';
 
-      const ariaLabelSortAsc = "clicker pour trié dans l'ordre desc";
-      this.ariaLabelSortAsc = ariaLabelSortAsc;
+      const sortAsc = "clicker pour trié dans l'ordre desc";
+      this.sortAsc = sortAsc;
 
       // when
 
@@ -321,9 +319,7 @@ module('Integration | Component | table', function (hooks) {
       @context={{context}}
       @onSort={{this.onSort}}
       @sortOrder={{this.sortOrder}}
-      @ariaLabelDefaultSort='default label sort'
-      @ariaLabelSortAsc={{this.ariaLabelSortAsc}}
-      @ariaLabelSortDesc='desc label sort'
+      @texts={{hash defaultSort='default label sort' sortAsc=this.sortAsc sortDesc='desc label sort'}}
     >
       <:header>
         Nom
@@ -337,18 +333,18 @@ module('Integration | Component | table', function (hooks) {
       );
 
       // then
-      assert.ok(await screen.getByRole('button', { name: ariaLabelSortAsc }));
+      assert.ok(await screen.getByRole('button', { name: sortAsc }));
     });
 
-    test('it should display `ariaLabelSortDesc` when sortOrder is `asc`', async function (assert) {
+    test('it should display `@texts.sortDesc` when sortOrder is `asc`', async function (assert) {
       // given
       const sortStub = sinon.stub();
       this.onSort = sortStub;
 
       this.sortOrder = 'asc';
 
-      const ariaLabelSortDesc = "clicker pour trié dans l'ordre asc";
-      this.ariaLabelSortDesc = ariaLabelSortDesc;
+      const sortDesc = "clicker pour trié dans l'ordre asc";
+      this.sortDesc = sortDesc;
 
       // when
 
@@ -359,9 +355,7 @@ module('Integration | Component | table', function (hooks) {
       @context={{context}}
       @onSort={{this.onSort}}
       @sortOrder={{this.sortOrder}}
-      @ariaLabelDefaultSort='default label sort'
-      @ariaLabelSortDesc={{this.ariaLabelSortDesc}}
-      @ariaLabelSortAsc='asc label sort'
+      @texts={{hash defaultSort='default label sort' sortDesc=this.sortDesc sortAsc='asc label sort'}}
     >
       <:header>
         Nom
@@ -375,19 +369,19 @@ module('Integration | Component | table', function (hooks) {
       );
 
       // then
-      assert.ok(await screen.getByRole('button', { name: ariaLabelSortDesc }));
+      assert.ok(await screen.getByRole('button', { name: sortDesc }));
     });
 
     test('it should not display sortlabel when `@onSort` is not provided', async function (assert) {
       // given
-      const arialLabelDefaultSort = 'default label sort';
-      this.arialLabelDefaultSort = arialLabelDefaultSort;
+      const defaultSort = 'default label sort';
+      this.defaultSort = defaultSort;
 
       // when
       const screen = await render(
         hbs`<PixTable @caption='Ceci est le caption de notre table' @data={{this.data}}>
   <:columns as |row context|>
-    <PixTableColumn @context={{context}} @ariaLabelDefaultSort={{this.arialLabelDefaultSort}}>
+    <PixTableColumn @context={{context}} @texts={{hash defaultSort=this.defaultSort}}>
       <:header>
         Nom
       </:header>
@@ -400,7 +394,7 @@ module('Integration | Component | table', function (hooks) {
       );
 
       // then
-      assert.notOk(await screen.queryByRole('button', { name: arialLabelDefaultSort }));
+      assert.notOk(await screen.queryByRole('button', { name: defaultSort }));
     });
   });
 
@@ -479,38 +473,34 @@ module('Integration | Component | table', function (hooks) {
 
     [
       {
-        ariaLabelDefaultSort: 'tri',
-        ariaLabelSortDesc: 'tri',
-        ariaLabelSortAsc: undefined,
+        defaultSort: 'tri',
+        sortDesc: 'tri',
+        sortAsc: undefined,
       },
       {
-        ariaLabelDefaultSort: 'tri',
-        ariaLabelSortDesc: undefined,
-        ariaLabelSortAsc: 'tri',
+        defaultSort: 'tri',
+        sortDesc: undefined,
+        sortAsc: 'tri',
       },
       {
-        ariaLabelDefaultSort: undefined,
-        ariaLabelSortDesc: 'tri',
-        ariaLabelSortAsc: 'tri',
+        defaultSort: undefined,
+        sortDesc: 'tri',
+        sortAsc: 'tri',
       },
-    ].forEach(function (sortAriaLabels) {
-      const [missingLabel] = Object.entries(sortAriaLabels).find(([, value]) => !value);
-      test(`it should warn when ${missingLabel} is not provided`, async function (assert) {
+    ].forEach(function (sortTexts) {
+      const [missingLabel] = Object.entries(sortTexts).find(([, value]) => !value);
+      test(`it should warn when @texts.${missingLabel} is not provided`, async function (assert) {
         // when
         this.data = [];
         this.onSort = () => {};
-        this.ariaLabelDefaultSort = sortAriaLabels.ariaLabelDefaultSort;
-        this.ariaLabelSortDesc = sortAriaLabels.ariaLabelSortDesc;
-        this.ariaLabelSortAsc = sortAriaLabels.ariaLabelSortAsc;
+        this.texts = sortTexts;
 
         await render(hbs`<PixTable @data={{this.data}} @caption='Mon tableau et pas le tien'>
   <:columns as |row context|>
     <PixTableColumn
       @context={{context}}
       @onSort={{this.onSort}}
-      @ariaLabelDefaultSort={{this.ariaLabelDefaultSort}}
-      @ariaLabelSortDesc={{this.ariaLabelSortDesc}}
-      @ariaLabelSortAsc={{this.ariaLabelSortAsc}}
+      @texts={{this.texts}}
     />
   </:columns>
 </PixTable>`);
@@ -518,7 +508,7 @@ module('Integration | Component | table', function (hooks) {
         // then
         assert.ok(
           warnStub.calledWithExactly(
-            'WARNING: PixTableColumn: parameters `@ariaLabelDefaultSort`, `@ariaLabelSortDesc` and `@ariaLabelSortAsc` are required for sort buttons',
+            'WARNING: PixTableColumn: @texts.defaultSort, @texts.sortAsc and @texts.sortDesc are required for sort buttons.',
           ),
         );
       });

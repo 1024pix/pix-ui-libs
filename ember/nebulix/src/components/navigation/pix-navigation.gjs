@@ -1,4 +1,5 @@
 import { warn } from '@ember/debug';
+import { hash } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import { guidFor } from '@ember/object/internals';
@@ -199,7 +200,7 @@ export default class PixNavigation extends Component {
               class="pix-navigation__shrink-button"
               @iconName={{this.shrunkNavigationIcon}}
               @triggerAction={{this.shrinkNavigation}}
-              @ariaLabel="{{this.shrunkNavigationAriaLabel}}"
+              @texts={{hash ariaLabel=this.shrunkNavigationAriaLabel}}
             />
           </div>
         {{/if}}

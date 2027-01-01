@@ -139,7 +139,7 @@ export default class BannerDemo extends Component {
     >
       Une maintenance est prévue le samedi 12 avril de 8 h à 10 h.
     </PixBannerAlert>
-    <PixToastContainer @closeButtonAriaLabel="Fermer la notification" />
+    <PixToastContainer @texts={{hash closeButton="Fermer la notification"}} />
   </template>
 }
 ```

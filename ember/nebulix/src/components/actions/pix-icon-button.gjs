@@ -6,9 +6,14 @@ import Component from '@glimmer/component';
 import PixIcon from '../graphics/pix-icon.gjs';
 
 /**
+ * @typedef {object} PixIconButtonTexts
+ * @property {string} ariaLabel - Nom de l'action, lu par les lecteurs d'écran. Obligatoire : sans lui, le bouton n'a aucun libellé.
+ */
+
+/**
  * @typedef {object} PixIconButtonArgs
  * @property {string} iconName - Nom de l'icône affichée. Obligatoire.
- * @property {string} ariaLabel - Nom de l'action, lu par les lecteurs d'écran. Obligatoire : sans lui, le bouton n'a aucun libellé.
+ * @property {PixIconButtonTexts} texts - Textes du composant. À fournir par l'application consommatrice, dans la langue de son choix. Obligatoire.
  * @property {(event: MouseEvent) => unknown} [triggerAction] - Appelée au clic.
  * @property {'big' | 'small' | 'xsmall'} [size] - Diamètre du bouton. Par défaut : `big`.
  * @property {'secondary'} [variant] - Variante visuelle du bouton. Par défaut : bouton neutre sans bordure.
@@ -61,15 +66,11 @@ export default class PixIconButton extends Component {
   }
 
   get ariaLabel() {
-    warn(
-      'PixIconButton: @label attribute should be a string.',
-      !['', null, undefined].includes(this.args.ariaLabel),
-      {
-        id: 'pix-ui.icon-button.close-button-label.not-string',
-      },
-    );
-
-    return this.args.ariaLabel;
+    const ariaLabel = this.args.texts?.ariaLabel;
+    warn('PixIconButton: @texts.ariaLabel is required for accessibility.', ariaLabel, {
+      id: 'pix-ui.icon-button.texts.aria-label.required',
+    });
+    return ariaLabel;
   }
 
   @action

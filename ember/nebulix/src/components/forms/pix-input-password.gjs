@@ -1,4 +1,5 @@
 import { warn } from '@ember/debug';
+import { hash } from '@ember/helper';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
 
@@ -105,7 +106,9 @@ export default class PixInputPassword extends PixInputBase {
             class="pix-input-password__button"
             @iconName={{if this.isPasswordVisible "eye" "eyeOff"}}
             @plainIcon={{true}}
-            @ariaLabel={{if this.isPasswordVisible @texts.hidePassword @texts.showPassword}}
+            @texts={{hash
+              ariaLabel=(if this.isPasswordVisible @texts.hidePassword @texts.showPassword)
+            }}
             @triggerAction={{this.togglePasswordVisibility}}
             @size="small"
           />

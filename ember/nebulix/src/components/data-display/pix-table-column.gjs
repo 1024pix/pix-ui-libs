@@ -1,7 +1,15 @@
 import { warn } from '@ember/debug';
+import { hash } from '@ember/helper';
 import Component from '@glimmer/component';
 
 import PixIconButton from '../actions/pix-icon-button.gjs';
+
+/**
+ * @typedef {object} PixTableColumnTexts
+ * @property {string} defaultSort - Nom du bouton de tri quand la colonne n'est pas triée. Obligatoire.
+ * @property {string} sortAsc - Nom du bouton de tri quand la colonne est triée par ordre décroissant, et que le clic la triera par ordre croissant. Obligatoire.
+ * @property {string} sortDesc - Nom du bouton de tri quand la colonne est triée par ordre croissant, et que le clic la triera par ordre décroissant. Obligatoire.
+ */
 
 /**
  * @typedef {object} PixTableColumnArgs
@@ -10,9 +18,7 @@ import PixIconButton from '../actions/pix-icon-button.gjs';
  * @property {boolean} [isMainRow] - Rend la cellule dans un `<th>` : à réserver à la colonne qui identifie la ligne.
  * @property {(event: MouseEvent) => unknown} [onSort] - Appelée au clic sur le bouton de tri. Sa présence rend la colonne triable.
  * @property {'asc' | 'desc' | null} [sortOrder] - Sens du tri appliqué à cette colonne. `null` signifie « non triée ».
- * @property {string} [ariaLabelDefaultSort] - Nom du bouton de tri quand la colonne n'est pas triée. Obligatoire pour une colonne triable.
- * @property {string} [ariaLabelSortAsc] - Nom du bouton de tri quand la colonne est triée par ordre décroissant, et que le clic la triera par ordre croissant. Obligatoire pour une colonne triable.
- * @property {string} [ariaLabelSortDesc] - Nom du bouton de tri quand la colonne est triée par ordre croissant, et que le clic la triera par ordre décroissant. Obligatoire pour une colonne triable.
+ * @property {PixTableColumnTexts} [texts] - Textes du bouton de tri. À fournir par l'application consommatrice, dans la langue de son choix. Obligatoire pour une colonne triable.
  */
 
 /**
@@ -62,24 +68,18 @@ export default class PixTableColumn extends Component {
   }
 
   get iconLabel() {
+    const { defaultSort, sortAsc, sortDesc } = this.args.texts ?? {};
     warn(
-      'PixTableColumn: parameters `@ariaLabelDefaultSort`, `@ariaLabelSortDesc` and `@ariaLabelSortAsc` are required for sort buttons',
-      ![
-        this.args.ariaLabelDefaultSort,
-        this.args.ariaLabelSortDesc,
-        this.args.ariaLabelSortAsc,
-      ].includes(undefined),
+      'PixTableColumn: @texts.defaultSort, @texts.sortAsc and @texts.sortDesc are required for sort buttons.',
+      defaultSort && sortAsc && sortDesc,
       {
-        id: 'pix-ui.pix-table-column.sortAriaLabels.required',
+        id: 'pix-ui.table-column.texts.sort.required',
       },
     );
     if (!this.sortOrder) {
-      return this.args.ariaLabelDefaultSort;
+      return defaultSort;
     }
-    if (this.sortOrder === 'asc') {
-      return this.args.ariaLabelSortDesc;
-    }
-    return this.args.ariaLabelSortAsc;
+    return this.sortOrder === 'asc' ? sortDesc : sortAsc;
   }
 
   get ariaSort() {
@@ -125,7 +125,7 @@ export default class PixTableColumn extends Component {
           {{yield to="header"}}
           {{#if this.sortable}}
             <PixIconButton
-              @ariaLabel={{this.iconLabel}}
+              @texts={{hash ariaLabel=this.iconLabel}}
               @iconName={{this.iconName}}
               @triggerAction={{@onSort}}
               @size="small"

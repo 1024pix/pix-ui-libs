@@ -50,6 +50,12 @@ const participants = [
 ];
 
 export default class TableDemo extends Component {
+  sortTexts = {
+    defaultSort: 'Trier par nom',
+    sortAsc: "Trier dans l'ordre croissant",
+    sortDesc: "Trier dans l'ordre décroissant",
+  };
+
   @tracked
   sortOrder = null;
 
@@ -86,9 +92,7 @@ export default class TableDemo extends Component {
           @context={{context}}
           @onSort={{this.trier}}
           @sortOrder={{this.sortOrder}}
-          ariaLabelDefaultSort="Trier par nom"
-          ariaLabelSortAsc="Trier dans l'ordre croissant"
-          ariaLabelSortDesc="Trier dans l'ordre décroissant"
+          @texts={{this.sortTexts}}
         >
           <:header>
             Nom
@@ -240,8 +244,10 @@ Une colonne d'un PixTable, gère l'affichage de l'en-tête et des cellules d'une
 
 `@onSort` rend la colonne triable et `@sortOrder` indique le sens appliqué
 (valeurs possible : `asc`, `desc`, `null` ). Les trois libellés
-`@ariaLabelDefaultSort`, `@ariaLabelSortAsc` et `@ariaLabelSortDesc` permettent de definir les labels des boutons de tri.
-Ils sont obligatoires à partir du moment ou l'on fournit `@onSort`.
+`@texts.defaultSort`, `@texts.sortAsc` et `@texts.sortDesc` nomment le bouton de tri pour les lecteurs d'écran :
+le premier quand la colonne n'est pas triée, les deux autres selon le sens que le clic appliquera.
+Ils sont **obligatoires** à partir du moment où l'on fournit `@onSort` : s'il en manque un, un avertissement
+s'affiche dans la console en développement.
 
 On peut définir le type d'une colonne avec `@type` (`text`, `number`, `tag`, `tagDate`, `link`)
 

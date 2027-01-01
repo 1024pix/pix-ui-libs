@@ -28,7 +28,7 @@ module('Integration | Component | toast-container', function (hooks) {
     test('it renders its content as toast component', async function (assert) {
       // when
       const screen = await render(
-        hbs`<PixToastContainer @closeButtonAriaLabel='Fermer la notification' />`,
+        hbs`<PixToastContainer @texts={{hash closeButton='Fermer la notification'}} />`,
       );
       // then
       assert.dom(screen.queryByText(toasts[0].message)).exists();

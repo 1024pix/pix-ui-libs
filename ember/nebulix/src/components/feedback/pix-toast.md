@@ -5,9 +5,10 @@ title: PixToast
 # PixToast
 
 Pour afficher des notifications à l'utilisateur, il faut dabord ajouter à l'application
-le composant `<PixToastContainer @closeButtonAriaLabel="Fermer la notification"/>`
+le composant `<PixToastContainer @texts={{hash closeButton="Fermer la notification"}} />`.
 
-`@closeButtonAriaLabel` contient le libéllé traduit du bouton icône qui permet de fermer la notification
+`@texts.closeButton` est **obligatoire** : il contient le libellé traduit du bouton icône qui permet de fermer
+la notification. S'il manque, un avertissement s'affiche dans la console en développement.
 
 Il faut ensuite utiliser les methodes mise à disposition par le service `pixToast`.
 
@@ -20,6 +21,8 @@ import { PixButton, PixToastContainer } from '@1024pix/nebulix-ember';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
 
+const texts = { closeButton: 'Fermer la notification' };
+
 export default class ToastDemo extends Component {
   @service pixToast;
 
@@ -30,7 +33,7 @@ export default class ToastDemo extends Component {
   <template>
     <PixButton @triggerAction={{this.enregistrer}}>Enregistrer</PixButton>
 
-    <PixToastContainer @closeButtonAriaLabel="Fermer la notification" />
+    <PixToastContainer @texts={{texts}} />
   </template>
 }
 ```
@@ -50,6 +53,8 @@ Le service `pixToast` permet d'nvoyer 4 types de notification.
 import { PixButton, PixToastContainer } from '@1024pix/nebulix-ember';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
+
+const texts = { closeButton: 'Fermer la notification' };
 
 export default class ToastTypesDemo extends Component {
   @service pixToast;
@@ -82,7 +87,7 @@ export default class ToastTypesDemo extends Component {
       </PixButton>
     </div>
 
-    <PixToastContainer @closeButtonAriaLabel="Fermer la notification" />
+    <PixToastContainer @texts={{texts}} />
 
     <style>
       .demo-toasts {
