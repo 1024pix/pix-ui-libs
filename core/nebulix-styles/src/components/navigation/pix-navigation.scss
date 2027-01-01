@@ -109,16 +109,14 @@
 
   &__burger-menu {
     margin-left: auto;
+    color: var(--pix-navigation-mobile-button-color, rgb(var(--pix-navigation-text-color)));
 
     @include breakpoints.device-is('tablet') {
       display: none;
     }
 
-    svg {
-      color: var(--pix-navigation-mobile-button-color, rgb(var(--pix-navigation-text-color)));
-    }
-
     .pix-button {
+      color: currentcolor;
       background-color: transparent;
 
       &:hover,
@@ -126,8 +124,9 @@
         background-color: rgb(var(--pix-neutral-800-inline), 20%);
       }
 
-      &:focus {
-        outline: none;
+      &:focus-visible {
+        outline: 2px solid currentcolor;
+        outline-offset: -2px;
       }
 
       &:active {
@@ -235,6 +234,8 @@
     }
 
     .pix-button--tertiary {
+      --pix-button-focus-color: currentcolor;
+
       padding: 0;
 
       &,

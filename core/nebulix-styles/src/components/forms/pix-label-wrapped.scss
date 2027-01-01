@@ -18,6 +18,11 @@
     &:focus-within {
       border: 1px solid var(--pix-primary-500);
       outline: 2px solid var(--pix-primary-300);
+
+      // The whole label is outlined instead
+      input {
+        outline: none;
+      }
     }
 
     &:hover,
