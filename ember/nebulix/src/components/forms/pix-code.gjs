@@ -15,6 +15,7 @@ import PixLabel from './pix-label.gjs';
  * @property {boolean} [screenReaderOnly] - Masque le libellé visuellement, tout en le laissant lisible par les lecteurs d'écran.
  * @property {'default' | 'error' | 'success'} [validationStatus] - État de validation du champ. Par défaut : `default`.
  * @property {string} [errorMessage] - Message affiché sous le champ lorsque `validationStatus` vaut `error`.
+ * @property {string} [describedBy] - Identifiants des éléments qui décrivent le champ, séparés par des espaces. S'ajoutent au lien vers le message d'erreur, alors qu'un attribut `aria-describedby` le remplacerait.
  */
 
 /**
@@ -62,16 +63,17 @@ export default class PixCode extends PixInputBase {
           class="pix-code"
           style={{this.style}}
           value={{@value}}
-          aria-required="{{if @requiredLabel true false}}"
+          aria-required={{if @requiredLabel "true"}}
           required={{if @requiredLabel true false}}
           maxlength={{this.length}}
           minlength={{this.length}}
+          aria-invalid={{this.ariaInvalid}}
           aria-describedby={{this.ariaDescribedBy}}
           ...attributes
         />
 
         {{#if this.hasErrorMessage}}
-          <p id={{this.ariaDescribedBy}} class="pix-code__error-message">{{@errorMessage}}</p>
+          <p id={{this.errorId}} class="pix-code__error-message">{{@errorMessage}}</p>
         {{/if}}
       </div>
     </div>

@@ -96,4 +96,55 @@ module('Integration | Component | PixCode', function (hooks) {
       });
     });
   });
+
+  module('error accessibility', function () {
+    test('it links each error message to its own field', async function (assert) {
+      // when
+      const screen = await render(
+        hbs`<PixCode @length={{10}} @validationStatus='error' @errorMessage='Première erreur'><:label>Premier</:label></PixCode>
+<PixCode @length={{10}} @validationStatus='error' @errorMessage='Seconde erreur'><:label>Second</:label></PixCode>`,
+      );
+
+      // then
+      const first = screen.getByLabelText('Premier');
+      const second = screen.getByLabelText('Second');
+      assert.dom(first).hasAttribute('aria-invalid', 'true');
+      assert.strictEqual(
+        document.getElementById(first.getAttribute('aria-describedby')).textContent.trim(),
+        'Première erreur',
+      );
+      assert.strictEqual(
+        document.getElementById(second.getAttribute('aria-describedby')).textContent.trim(),
+        'Seconde erreur',
+      );
+    });
+
+    test('it keeps the given description along with the error message', async function (assert) {
+      // when
+      const screen = await render(
+        hbs`<PixCode @length={{10}}
+  @id='field'
+  @describedBy='hint'
+  @validationStatus='error'
+  @errorMessage='Une erreur'
+><:label>Champ</:label></PixCode>`,
+      );
+
+      // then
+      assert
+        .dom(screen.getByLabelText('Champ'))
+        .hasAttribute('aria-describedby', 'hint field-error');
+    });
+
+    test('it has no error nor required attribute by default', async function (assert) {
+      // when
+      const screen = await render(hbs`<PixCode @length={{10}}><:label>Champ</:label></PixCode>`);
+
+      // then
+      const field = screen.getByLabelText('Champ');
+      assert.dom(field).doesNotHaveAttribute('aria-invalid');
+      assert.dom(field).doesNotHaveAttribute('aria-describedby');
+      assert.dom(field).doesNotHaveAttribute('aria-required');
+    });
+  });
 });

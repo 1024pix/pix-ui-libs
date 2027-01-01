@@ -18,6 +18,7 @@ import PixLabel from './pix-label.gjs';
  * @property {boolean} [inlineLabel] - Place le libellé sur la même ligne que le champ.
  * @property {'default' | 'error' | 'success'} [validationStatus] - État de validation du champ. Par défaut : `default`.
  * @property {string} [errorMessage] - Message affiché sous le champ lorsque `validationStatus` vaut `error`.
+ * @property {string} [describedBy] - Identifiants des éléments qui décrivent le champ, séparés par des espaces. S'ajoutent au lien vers le message d'erreur, alors qu'un attribut `aria-describedby` le remplacerait.
  */
 
 /**
@@ -77,8 +78,9 @@ export default class PixInputPassword extends PixInputBase {
             id={{this.id}}
             type={{if this.isPasswordVisible "text" "password"}}
             value={{@value}}
-            aria-required="{{if @requiredLabel true false}}"
+            aria-required={{if @requiredLabel "true"}}
             required={{if @requiredLabel true false}}
+            aria-invalid={{this.ariaInvalid}}
             aria-describedby={{this.ariaDescribedBy}}
             ...attributes
           />
@@ -113,7 +115,7 @@ export default class PixInputPassword extends PixInputBase {
         </div>
 
         {{#if this.hasErrorMessage}}
-          <p id={{this.ariaDescribedBy}} class="pix-input-password__error-message">
+          <p id={{this.errorId}} class="pix-input-password__error-message">
             {{@errorMessage}}
           </p>
         {{/if}}

@@ -1,3 +1,4 @@
+import { warn } from '@ember/debug';
 import Component from '@glimmer/component';
 
 import PixIcon from '../graphics/pix-icon.gjs';
@@ -23,6 +24,17 @@ import PixIcon from '../graphics/pix-icon.gjs';
  */
 
 export default class PixLabelWrapped extends Component {
+  constructor() {
+    super(...arguments);
+    warn(
+      'PixLabelWrapped: @requiredLabel should be the translated text which explains the asterisk, not a boolean.',
+      this.args.requiredLabel !== true,
+      {
+        id: 'pix-ui.label-wrapped.required-label.not-boolean',
+      },
+    );
+  }
+
   get className() {
     const classes = ['pix-label', 'pix-label-wrapped'];
 

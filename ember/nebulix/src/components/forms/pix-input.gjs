@@ -14,6 +14,7 @@ import PixLabel from './pix-label.gjs';
  * @property {boolean} [isFullWidth] - Étend le champ à toute la largeur disponible.
  * @property {'default' | 'error' | 'success'} [validationStatus] - État de validation du champ. Par défaut : `default`.
  * @property {string} [errorMessage] - Message affiché sous le champ lorsque `validationStatus` vaut `error`.
+ * @property {string} [describedBy] - Identifiants des éléments qui décrivent le champ, séparés par des espaces. S'ajoutent au lien vers le message d'erreur, alors qu'un attribut `aria-describedby` le remplacerait.
  */
 
 /**
@@ -55,8 +56,9 @@ export default class PixInput extends PixInputBase {
             id={{this.id}}
             class="pix-input__input {{this.validationStatusClassName}}"
             value={{@value}}
-            aria-required="{{if @requiredLabel true false}}"
+            aria-required={{if @requiredLabel "true"}}
             required={{if @requiredLabel true false}}
+            aria-invalid={{this.ariaInvalid}}
             aria-describedby={{this.ariaDescribedBy}}
             ...attributes
           />
@@ -70,7 +72,7 @@ export default class PixInput extends PixInputBase {
         </div>
 
         {{#if this.hasErrorMessage}}
-          <p id={{this.ariaDescribedBy}} class="pix-input__error-message">{{@errorMessage}}</p>
+          <p id={{this.errorId}} class="pix-input__error-message">{{@errorMessage}}</p>
         {{/if}}
       </div>
     </div>

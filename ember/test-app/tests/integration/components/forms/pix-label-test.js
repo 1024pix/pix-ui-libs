@@ -2,6 +2,7 @@ import { render } from '@1024pix/ember-testing-library';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
+import sinon from 'sinon';
 
 module('Integration | Component | PixLabel', function (hooks) {
   setupRenderingTest(hooks);
@@ -85,5 +86,40 @@ module('Integration | Component | PixLabel', function (hooks) {
 
     // then
     assert.ok(screen.getByLabelText(label));
+  });
+
+  module('when @requiredLabel is a boolean', function (hooks) {
+    hooks.beforeEach(function () {
+      this.warnStub = sinon.stub(console, 'warn');
+    });
+
+    hooks.afterEach(function () {
+      this.warnStub.restore();
+    });
+
+    test('it warns that a text is expected', async function (assert) {
+      // when
+      await render(hbs`<PixLabel @requiredLabel={{true}}>Prénom</PixLabel>`);
+      await render(
+        hbs`<PixCheckbox @texts={{hash requiredLabel=true}}><:label>CGU</:label></PixCheckbox>`,
+      );
+
+      // then
+      const messages = this.warnStub.args.map(([message]) => message);
+      assert.ok(
+        messages.some((message) => message.startsWith('WARNING: PixLabel: @requiredLabel')),
+      );
+      assert.ok(
+        messages.some((message) => message.startsWith('WARNING: PixLabelWrapped: @requiredLabel')),
+      );
+    });
+
+    test('it does not warn for a text', async function (assert) {
+      // when
+      await render(hbs`<PixLabel @requiredLabel='obligatoire'>Prénom</PixLabel>`);
+
+      // then
+      assert.false(this.warnStub.called);
+    });
   });
 });

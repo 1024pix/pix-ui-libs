@@ -8,6 +8,7 @@ import Component from '@glimmer/component';
  * @property {string} [id] - Identifiant du champ. Généré automatiquement s'il n'est pas fourni.
  * @property {'default' | 'error' | 'success'} [validationStatus] - État de validation du champ. Par défaut : `default`.
  * @property {string} [errorMessage] - Message affiché sous le champ lorsque `validationStatus` vaut `error`.
+ * @property {string} [describedBy] - Identifiants des éléments qui décrivent le champ, séparés par des espaces. S'ajoutent au lien vers le message d'erreur, alors qu'un attribut `aria-describedby` le remplacerait.
  * @property {boolean} [inlineLabel] - Place le libellé sur la même ligne que le champ.
  * @property {boolean} [isFullWidth] - Étend le champ à toute la largeur disponible.
  */
@@ -36,8 +37,17 @@ export default class PixInputBase extends Component {
     return this.inputValidationError[this.args.validationStatus] || '';
   }
 
+  get errorId() {
+    return `${this.id}-error`;
+  }
+
   get ariaDescribedBy() {
-    return this.args.validationStatus === 'error' ? this.prefix + '-error' : null;
+    const ids = [this.args.describedBy, this.hasErrorMessage && this.errorId];
+    return ids.filter(Boolean).join(' ') || null;
+  }
+
+  get ariaInvalid() {
+    return this.hasError ? 'true' : null;
   }
 
   get rootClassNames() {

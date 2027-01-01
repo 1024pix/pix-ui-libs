@@ -16,6 +16,7 @@ import PixLabel from './pix-label.gjs';
  * @property {boolean} [screenReaderOnly] - Masque le libellé visuellement, tout en le laissant lisible par les lecteurs d'écran.
  * @property {boolean} [inlineLabel] - Place le libellé sur la même ligne que le champ.
  * @property {string} [errorMessage] - Message d'erreur affiché sous le champ. Sa présence applique le style d'erreur.
+ * @property {string} [describedBy] - Identifiants des éléments qui décrivent le champ, séparés par des espaces. S'ajoutent au lien vers le message d'erreur, alors qu'un attribut `aria-describedby` le remplacerait.
  */
 
 /**
@@ -31,6 +32,23 @@ export default class PixTextarea extends Component {
   get id() {
     if (this.args.id) return this.args.id;
     return 'textarea-' + guidFor(this);
+  }
+
+  get errorId() {
+    return `${this.id}-error`;
+  }
+
+  get lengthIndicatorId() {
+    return `${this.id}-length`;
+  }
+
+  get ariaDescribedBy() {
+    const ids = [
+      this.args.describedBy,
+      this.args.maxlength && this.lengthIndicatorId,
+      this.args.errorMessage && this.errorId,
+    ];
+    return ids.filter(Boolean).join(' ') || null;
   }
 
   get remainingCharacters() {
@@ -62,8 +80,10 @@ export default class PixTextarea extends Component {
           id={{this.id}}
           value={{@value}}
           maxlength={{if @maxlength @maxlength}}
-          aria-required="{{if @requiredLabel true false}}"
+          aria-required={{if @requiredLabel "true"}}
           required={{if @requiredLabel true false}}
+          aria-invalid={{if @errorMessage "true"}}
+          aria-describedby={{this.ariaDescribedBy}}
           class="pix-textarea-container__input {{if @errorMessage 'pix-textarea--error'}}"
           {{trackTextLength this.updateTextLength @value}}
           ...attributes
@@ -71,14 +91,11 @@ export default class PixTextarea extends Component {
 
         {{#if @maxlength}}
           {{! prettier-ignore }}
-          <p class="pix-textarea-container__text-length-indicator">{{this.textLengthIndicator}} / {{@maxlength}}</p>
+          <p id={{this.lengthIndicatorId}} class="pix-textarea-container__text-length-indicator">{{this.textLengthIndicator}} / {{@maxlength}}</p>
         {{/if}}
 
         {{#if @errorMessage}}
-          <label
-            for={{this.id}}
-            class="pix-textarea-container__error-message"
-          >{{@errorMessage}}</label>
+          <p id={{this.errorId}} class="pix-textarea-container__error-message">{{@errorMessage}}</p>
         {{/if}}
       </div>
 

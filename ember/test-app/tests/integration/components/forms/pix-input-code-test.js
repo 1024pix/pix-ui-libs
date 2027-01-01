@@ -1,5 +1,5 @@
 import { render } from '@1024pix/ember-testing-library';
-import { focus, triggerEvent, triggerKeyEvent } from '@ember/test-helpers';
+import { fillIn, focus, triggerEvent, triggerKeyEvent } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
@@ -263,5 +263,19 @@ module('Integration | Component | pix-input-code', function (hooks) {
       assert.ok(this.onAllInputsFilled.calledOnce, 'the callback should be called once');
       assert.ok(this.onAllInputsFilled.calledWith, ['357246']);
     });
+  });
+
+  test('it gives an example which the fields accept', async function (assert) {
+    // when
+    const screen = await render(
+      hbs`<PixInputCode @legend='Nom du PixInputCode' @ariaLabel='Champ' />`,
+    );
+    const input = screen.getByLabelText('Champ 1');
+    const example = input.placeholder;
+    await fillIn(input, example);
+
+    // then
+    assert.strictEqual(example, '1');
+    assert.dom(input).hasValue(example);
   });
 });

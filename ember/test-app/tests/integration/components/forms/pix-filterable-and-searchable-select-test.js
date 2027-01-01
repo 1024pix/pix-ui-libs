@@ -380,5 +380,6 @@ module('Integration | Component | PixFilterableAndSearchableSelect', function (h
 
     // then
     assert.dom(screen.getByText(this.errorMessage)).exists();
+    assert.dom(screen.getByRole('button', { description: this.errorMessage })).exists();
   });
 });

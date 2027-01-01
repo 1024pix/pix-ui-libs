@@ -36,6 +36,10 @@ directement sur le composant : ils sont transmis au champ.
 rattaché au champ par `aria-describedby` : il est donc annoncé au lecteur
 d'écran en même temps que le champ.
 
+Pour relier une autre description au champ, une consigne par exemple, passez son
+identifiant à `@describedBy`. Un attribut `aria-describedby` remplacerait le lien
+vers le message d'erreur.
+
 ```gjs live preview nebulix
 import { PixInput } from '@1024pix/nebulix-ember';
 

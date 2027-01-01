@@ -290,4 +290,34 @@ module('Integration | Component | pix-textarea', function (hooks) {
     // then
     assert.contains('Veuillez remplir ce champ.');
   });
+
+  test('it links the error message to the field, without adding it to its name', async function (assert) {
+    // when
+    const screen = await render(
+      hbs`<PixTextarea @errorMessage='Veuillez remplir ce champ.'><:label>Motif</:label></PixTextarea>`,
+    );
+
+    // then
+    const textarea = screen.getByRole('textbox', {
+      name: 'Motif',
+      description: 'Veuillez remplir ce champ.',
+    });
+    assert.dom(textarea).hasAttribute('aria-invalid', 'true');
+  });
+
+  test('it links the character counter and the given description to the field', async function (assert) {
+    // when
+    const screen = await render(
+      hbs`<p id='hint'>Soyez précis.</p>
+<PixTextarea @describedBy='hint' @maxlength={{20}} @value='abc'><:label>Motif</:label></PixTextarea>`,
+    );
+
+    // then
+    const textarea = screen.getByRole('textbox', {
+      name: 'Motif',
+      description: 'Soyez précis. 3 / 20',
+    });
+    assert.dom(textarea).doesNotHaveAttribute('aria-invalid');
+    assert.dom(textarea).doesNotHaveAttribute('aria-required');
+  });
 });
