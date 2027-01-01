@@ -1,8 +1,27 @@
 import { warn } from '@ember/debug';
 import { uniqueId } from '@ember/helper';
 import Component from '@glimmer/component';
+import { modifier } from 'ember-modifier';
 
 import { ICONS } from '../../helpers/icons.js';
+
+/**
+ * The name can come from an attribute, which the component does not know: hence
+ * the modifier, to look at the rendered element.
+ */
+const warnWhenUnnamed = modifier((element, [name, title, ariaHidden]) => {
+  const isHidden = ariaHidden || element.getAttribute('aria-hidden') === 'true';
+  const isNamed =
+    title || element.getAttribute('aria-label') || element.getAttribute('aria-labelledby');
+
+  warn(
+    `PixIcon: icon "${name}" has no accessible name, use @ariaHidden={{true}} if it is decorative or @title if it is meaningful`,
+    Boolean(isHidden || isNamed),
+    {
+      id: 'pix-ui.icon.accessible-name.not-defined',
+    },
+  );
+});
 
 /**
  * @typedef {object} PixIconArgs
@@ -72,6 +91,7 @@ export default class PixIcon extends Component {
         role="img"
         class="pix-icon"
         aria-describedby={{if this.title titleId}}
+        {{warnWhenUnnamed @name this.title @ariaHidden}}
         ...attributes
       >
         {{#if this.title}}

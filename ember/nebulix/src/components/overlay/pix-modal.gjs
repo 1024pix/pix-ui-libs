@@ -1,9 +1,15 @@
+import { warn } from '@ember/debug';
 import { guidFor } from '@ember/object/internals';
 import Component from '@glimmer/component';
 
 import { MODAL_VARIANTS } from '../../helpers/variants.js';
 import PixModalHeader from './pix-modal-header.gjs';
 import PixOverlay from './pix-overlay.gjs';
+
+/**
+ * @typedef {object} PixModalTexts
+ * @property {string} closeButton - Nom du bouton de fermeture, lu par les lecteurs d'écran. Obligatoire.
+ */
 
 /**
  * @typedef {object} PixModalArgs
@@ -15,6 +21,7 @@ import PixOverlay from './pix-overlay.gjs';
  * @property {boolean} [plainIcon] - Affiche cette icône dans sa variante pleine.
  * @property {'default' | 'orga' | 'certif'} [variant] - Application à laquelle la modale appartient, qui détermine ses couleurs. Par défaut : `default`.
  * @property {HTMLElement | string} [focusOnClose] - Élément à qui rendre le focus à la fermeture. Par défaut, il revient à l'élément qui avait ouvert la modale.
+ * @property {PixModalTexts} texts - Textes du composant. À fournir par l'application consommatrice, dans la langue de son choix. Obligatoire.
  */
 
 /**
@@ -31,6 +38,14 @@ export default class PixModal extends Component {
     if (!this.args.title) {
       throw new Error('ERROR in PixModal component: @title argument is required.');
     }
+
+    warn(
+      'PixModal: @texts.closeButton is required for accessibility.',
+      Boolean(this.args.texts?.closeButton),
+      {
+        id: 'pix-ui.modal.texts.close-button.required',
+      },
+    );
   }
 
   get id() {
@@ -66,6 +81,7 @@ export default class PixModal extends Component {
           @iconName={{@iconName}}
           @plainIcon={{@plainIcon}}
           @onCloseButtonClick={{@onCloseButtonClick}}
+          @texts={{@texts}}
         />
 
         <div class="pix-modal__content">

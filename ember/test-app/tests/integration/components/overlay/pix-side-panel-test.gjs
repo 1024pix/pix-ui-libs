@@ -1,5 +1,6 @@
 import { render } from '@1024pix/ember-testing-library';
 import { PixSidePanel } from '@1024pix/nebulix-ember';
+import { hash } from '@ember/helper';
 import { click, triggerEvent } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
@@ -17,7 +18,7 @@ module('Integration | Component | SidePanel', function (hooks) {
 
       // when
       const screen =
-        await render(hbs`<PixSidePanel @title={{this.title}} @showSidePanel={{this.showSidePanel}}>
+        await render(hbs`<PixSidePanel @title={{this.title}} @showSidePanel={{this.showSidePanel}} @texts={{hash closeButton='Fermer'}}>
   <:content>
     content
   </:content>
@@ -38,7 +39,8 @@ module('Integration | Component | SidePanel', function (hooks) {
       this.title = "It's a sidepanel!";
 
       // when
-      const screen = await render(hbs`<PixSidePanel @title={{this.title}} @showSidePanel={{true}}>
+      const screen =
+        await render(hbs`<PixSidePanel @title={{this.title}} @showSidePanel={{true}} @texts={{hash closeButton='Fermer'}}>
   <:content>
     content
   </:content>
@@ -69,7 +71,12 @@ module('Integration | Component | SidePanel', function (hooks) {
         // when
         const screen = await render(
           <template>
-            <PixSidePanel @title={{title}} @onClose={{onClose}} @showSidePanel={{showSidePanel}}>
+            <PixSidePanel
+              @title={{title}}
+              @onClose={{onClose}}
+              @showSidePanel={{showSidePanel}}
+              @texts={{hash closeButton="Fermer"}}
+            >
               <:content>
                 content
               </:content>
@@ -94,7 +101,12 @@ module('Integration | Component | SidePanel', function (hooks) {
         // when
         const screen = await render(
           <template>
-            <PixSidePanel @title={{title}} @onClose={{onClose}} @showSidePanel={{showSidePanel}}>
+            <PixSidePanel
+              @title={{title}}
+              @onClose={{onClose}}
+              @showSidePanel={{showSidePanel}}
+              @texts={{hash closeButton="Fermer"}}
+            >
               <:content>
                 content
               </:content>
@@ -118,7 +130,11 @@ module('Integration | Component | SidePanel', function (hooks) {
       // when
       const screen = await render(
         <template>
-          <PixSidePanel @title={{title}} @showSidePanel={{showSidePanel}}>
+          <PixSidePanel
+            @title={{title}}
+            @showSidePanel={{showSidePanel}}
+            @texts={{hash closeButton="Fermer"}}
+          >
             <:content>
               content
             </:content>
@@ -145,7 +161,11 @@ module('Integration | Component | SidePanel', function (hooks) {
         // when
         const screen = await render(
           <template>
-            <PixSidePanel @title={{title}} @showSidePanel={{showSidePanel}}>
+            <PixSidePanel
+              @title={{title}}
+              @showSidePanel={{showSidePanel}}
+              @texts={{hash closeButton="Fermer"}}
+            >
               <:content>
                 content
               </:content>
@@ -174,7 +194,12 @@ module('Integration | Component | SidePanel', function (hooks) {
         // when
         const screen = await render(
           <template>
-            <PixSidePanel @title={{title}} @showSidePanel={{showSidePanel}} @variant="default">
+            <PixSidePanel
+              @title={{title}}
+              @showSidePanel={{showSidePanel}}
+              @variant="default"
+              @texts={{hash closeButton="Fermer"}}
+            >
               <:content>
                 content
               </:content>
@@ -203,7 +228,12 @@ module('Integration | Component | SidePanel', function (hooks) {
         // when
         const screen = await render(
           <template>
-            <PixSidePanel @title={{title}} @showSidePanel={{showSidePanel}} @variant="orga">
+            <PixSidePanel
+              @title={{title}}
+              @showSidePanel={{showSidePanel}}
+              @variant="orga"
+              @texts={{hash closeButton="Fermer"}}
+            >
               <:content>
                 content
               </:content>
@@ -232,7 +262,12 @@ module('Integration | Component | SidePanel', function (hooks) {
         // when
         const screen = await render(
           <template>
-            <PixSidePanel @title={{title}} @showSidePanel={{showSidePanel}} @variant="certif">
+            <PixSidePanel
+              @title={{title}}
+              @showSidePanel={{showSidePanel}}
+              @variant="certif"
+              @texts={{hash closeButton="Fermer"}}
+            >
               <:content>
                 content
               </:content>
@@ -250,6 +285,62 @@ module('Integration | Component | SidePanel', function (hooks) {
         assert.dom(dialog.querySelector('.pix-side-panel')).hasClass('pix-side-panel--certif');
         assert.dom(footer).hasClass('pix-side-panel__footer--certif');
       });
+    });
+  });
+
+  test('it is possible to translate the close button', async function (assert) {
+    // when
+    const screen = await render(
+      <template>
+        <PixSidePanel @title="Title" @showSidePanel={{true}} @texts={{hash closeButton="Close"}} />
+      </template>,
+    );
+
+    // then
+    assert.dom(screen.getByRole('button', { name: 'Close' })).exists();
+  });
+
+  module('texts warning', function (hooks) {
+    let warnStub;
+
+    hooks.beforeEach(function () {
+      warnStub = sinon.stub(console, 'warn');
+    });
+
+    hooks.afterEach(function () {
+      warnStub.restore();
+    });
+
+    test('it warns when the close button has no text', async function (assert) {
+      // when
+      await render(<template><PixSidePanel @title="Title" @showSidePanel={{true}} /></template>);
+
+      // then
+      assert.true(
+        warnStub.calledWith(
+          'WARNING: PixSidePanel: @texts.closeButton is required for accessibility.',
+        ),
+      );
+    });
+
+    test('it does not warn when the close button has a text', async function (assert) {
+      // when
+      await render(
+        <template>
+          <PixSidePanel
+            @title="Title"
+            @showSidePanel={{true}}
+            @texts={{hash closeButton="Close"}}
+          />
+        </template>,
+      );
+
+      // then
+      assert.false(
+        warnStub.calledWith(
+          'WARNING: PixSidePanel: @texts.closeButton is required for accessibility.',
+        ),
+      );
     });
   });
 });

@@ -42,6 +42,10 @@ export default class PixToast extends Component {
     return this.args.toast?.type ?? 'success';
   }
 
+  get role() {
+    return this.type === TYPE_ERROR ? 'alert' : 'status';
+  }
+
   get iconClass() {
     const classes = {
       [TYPE_INFORMATION]: 'info',
@@ -60,7 +64,7 @@ export default class PixToast extends Component {
   }
 
   <template>
-    <div class="pix-toast {{concat 'pix-toast--' this.type}}" role="alert" ...attributes>
+    <div class="pix-toast {{concat 'pix-toast--' this.type}}" role={{this.role}} ...attributes>
       <div class="pix-toast__icon {{concat 'pix-toast__icon--' this.type}}">
         <PixIcon @name={{this.iconClass}} @ariaHidden={{true}} @plainIcon={{true}} />
       </div>

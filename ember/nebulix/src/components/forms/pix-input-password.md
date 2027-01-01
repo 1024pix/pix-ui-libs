@@ -11,9 +11,14 @@ ajoute un bouton qui permet de l'afficher.
 
 ```gjs live preview nebulix
 import { PixInputPassword } from '@1024pix/nebulix-ember';
+import { hash } from '@ember/helper';
 
 <template>
-  <PixInputPassword @id="mot-de-passe" autocomplete="current-password">
+  <PixInputPassword
+    @id="mot-de-passe"
+    @texts={{hash showPassword="Afficher le mot de passe" hidePassword="Masquer le mot de passe"}}
+    autocomplete="current-password"
+  >
     <:label>Mot de passe</:label>
   </PixInputPassword>
 </template>
@@ -28,6 +33,7 @@ visuellement avec `@screenReaderOnly`.
 
 ```gjs live nebulix
 import { PixInputPassword } from '@1024pix/nebulix-ember';
+import { hash } from '@ember/helper';
 
 <template>
   <div class="demo">
@@ -35,11 +41,16 @@ import { PixInputPassword } from '@1024pix/nebulix-ember';
       @id="mdp-erreur"
       @validationStatus="error"
       @errorMessage="Votre mot de passe doit contenir au moins 8 caractères, dont un chiffre."
+      @texts={{hash showPassword="Afficher le mot de passe" hidePassword="Masquer le mot de passe"}}
     >
       <:label>Mot de passe en erreur</:label>
     </PixInputPassword>
 
-    <PixInputPassword @id="mdp-success" @validationStatus="success">
+    <PixInputPassword
+      @id="mdp-success"
+      @validationStatus="success"
+      @texts={{hash showPassword="Afficher le mot de passe" hidePassword="Masquer le mot de passe"}}
+    >
       <:label>Mot de passe succès</:label>
     </PixInputPassword>
   </div>
@@ -62,9 +73,14 @@ Le texte fourni devient l'infobulle de l'astérisque.
 
 ```gjs live nebulix
 import { PixInputPassword } from '@1024pix/nebulix-ember';
+import { hash } from '@ember/helper';
 
 <template>
-  <PixInputPassword @id="mdp-mandatory" @requiredLabel="Champs obligatoire">
+  <PixInputPassword
+    @id="mdp-mandatory"
+    @requiredLabel="Champs obligatoire"
+    @texts={{hash showPassword="Afficher le mot de passe" hidePassword="Masquer le mot de passe"}}
+  >
     <:label>Mot de passe</:label>
   </PixInputPassword>
 </template>
@@ -77,9 +93,14 @@ sert à rappeler une partie invariable de la valeur.
 
 ```gjs live nebulix
 import { PixInputPassword } from '@1024pix/nebulix-ember';
+import { hash } from '@ember/helper';
 
 <template>
-  <PixInputPassword @id="mdp-prefix" @prefix="AAA-">
+  <PixInputPassword
+    @id="mdp-prefix"
+    @prefix="AAA-"
+    @texts={{hash showPassword="Afficher le mot de passe" hidePassword="Masquer le mot de passe"}}
+  >
     <:label>Mot de passe</:label>
   </PixInputPassword>
 </template>
@@ -91,13 +112,24 @@ import { PixInputPassword } from '@1024pix/nebulix-ember';
 
 ```gjs live nebulix
 import { PixInputPassword } from '@1024pix/nebulix-ember';
+import { hash } from '@ember/helper';
 
 <template>
-  <PixInputPassword @id="mdp-prefix" @subLabel="Utilisez au moins 8 caractères">
+  <PixInputPassword
+    @id="mdp-prefix"
+    @subLabel="Utilisez au moins 8 caractères"
+    @texts={{hash showPassword="Afficher le mot de passe" hidePassword="Masquer le mot de passe"}}
+  >
     <:label>Mot de passe</:label>
   </PixInputPassword>
 </template>
 ```
+
+## Textes affichés (@texts)
+
+`@texts.showPassword` et `@texts.hidePassword` nomment le bouton qui affiche ou masque
+le mot de passe, pour les lecteurs d'écran. Fournissez-les dans la langue de la page :
+ces deux textes sont **obligatoires**.
 
 ## API Docs
 

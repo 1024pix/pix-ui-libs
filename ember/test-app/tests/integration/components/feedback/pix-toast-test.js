@@ -31,7 +31,7 @@ module('Integration | Component | toast', function (hooks) {
     // then
     const icons = await screen.getAllByRole('img', { hidden: true });
 
-    assert.dom(screen.getByRole('alert')).exists();
+    assert.dom(screen.getByRole('status')).exists();
     assert.dom(screen.queryByText(ariaLabel)).exists();
     assert.dom(screen.queryByText(message)).exists();
     assert.dom(screen.getByRole('button')).exists();
@@ -52,5 +52,17 @@ module('Integration | Component | toast', function (hooks) {
       sinon.assert.calledOnceWithExactly(pixToastService.removeNotification, toast);
       assert.ok(true);
     });
+  });
+
+  test('it is announced as an alert when it is an error', async function (assert) {
+    // given
+    this.set('toast', { message, type: 'error' });
+
+    // when
+    const screen = await render(hbs`<PixToast @toast={{this.toast}} />`);
+
+    // then
+    assert.dom(screen.getByRole('alert')).exists();
+    assert.dom(screen.queryByRole('status')).doesNotExist();
   });
 });

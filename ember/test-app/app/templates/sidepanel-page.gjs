@@ -1,5 +1,5 @@
 import { PixButton, PixSidePanel } from '@1024pix/nebulix-ember';
-import { fn } from '@ember/helper';
+import { fn, hash } from '@ember/helper';
 import { action } from '@ember/object';
 import { LinkTo } from '@ember/routing';
 import Component from '@glimmer/component';
@@ -20,6 +20,7 @@ export default class SidePanelPage extends Component {
       @onClose={{fn (mut this.showSidePanel) (not this.showSidePanel)}}
       @subtitle="Barre latérale"
       @iconName="users"
+      @texts={{hash closeButton="Fermer"}}
     >
       <:content>
         <LinkTo @route="hello" class="internal-link">My link</LinkTo>

@@ -61,14 +61,24 @@ import { PixIcon, PixTooltip } from '@1024pix/nebulix-ember';
   <div class="demo-tooltips">
     <PixTooltip @id="ib-droite" @position="right">
       <:triggerElement>
-        <PixIcon @name="info" @plainIcon={{true}} aria-describedby="ib-droite" />
+        <PixIcon
+          @name="info"
+          @plainIcon={{true}}
+          aria-label="Informations"
+          aria-describedby="ib-droite"
+        />
       </:triggerElement>
       <:tooltip>Affichée à droite</:tooltip>
     </PixTooltip>
 
     <PixTooltip @id="ib-bas" @position="bottom">
       <:triggerElement>
-        <PixIcon @name="info" @plainIcon={{true}} aria-describedby="ib-bas" />
+        <PixIcon
+          @name="info"
+          @plainIcon={{true}}
+          aria-label="Informations"
+          aria-describedby="ib-bas"
+        />
       </:triggerElement>
       <:tooltip>Affichée en dessous</:tooltip>
     </PixTooltip>

@@ -23,6 +23,11 @@ Le message est rendu dans un `<p>` : gardez-le à une ou deux phrases.
 `@withIcon` ajoute l'icône correspondant au type. Elle est décorative — le
 texte doit rester compréhensible sans elle.
 
+Un message de type `error` porte `role="alert"` : les lecteurs d'écran l'annoncent en
+interrompant la lecture en cours. Les autres types portent `role="status"`, annoncé
+à la prochaine pause.
+Pour un autre rôle, passez l'attribut `role`.
+
 ## Types
 
 ```gjs live nebulix

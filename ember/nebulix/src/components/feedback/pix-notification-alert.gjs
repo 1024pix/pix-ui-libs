@@ -39,6 +39,10 @@ export default class PixNotificationAlert extends Component {
     return correctTypes.includes(this.args.type) ? this.args.type : 'info';
   }
 
+  get role() {
+    return this.type === TYPE_ERROR ? 'alert' : 'status';
+  }
+
   get iconName() {
     const classes = {
       [TYPE_INFO]: 'info',
@@ -53,7 +57,11 @@ export default class PixNotificationAlert extends Component {
   }
 
   <template>
-    <p class="pix-notification-alert {{concat 'pix-notification-alert--' this.type}}" ...attributes>
+    <p
+      class="pix-notification-alert {{concat 'pix-notification-alert--' this.type}}"
+      role={{this.role}}
+      ...attributes
+    >
       {{#if @withIcon}}
         <PixIcon
           @name={{this.iconName}}

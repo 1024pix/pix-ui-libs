@@ -1,5 +1,5 @@
 import { render } from '@1024pix/ember-testing-library';
-import { fillIn, focus, triggerEvent, triggerKeyEvent } from '@ember/test-helpers';
+import { fillIn, focus, setupOnerror, triggerEvent, triggerKeyEvent } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
@@ -15,7 +15,9 @@ module('Integration | Component | pix-input-code', function (hooks) {
 
   test('it renders the default PixInputCode with 6 inputs', async function (assert) {
     // given & when
-    await render(hbs`<PixInputCode @legend='Nom du PixInputCode' @ariaLabel='Champ' />`);
+    await render(
+      hbs`<PixInputCode @texts={{hash legend='Nom du PixInputCode' ariaLabel='Champ' explanationOfUse='Explication'}} />`,
+    );
 
     // then
     assert.dom(COMPONENT_SELECTOR).exists();
@@ -28,7 +30,7 @@ module('Integration | Component | pix-input-code', function (hooks) {
   test('it should have a fieldset with a legend for accessibility', async function (assert) {
     // given & when
     await render(
-      hbs`<PixInputCode @legend="Ce code est le code de vérification d'email" @ariaLabel='Champ' />`,
+      hbs`<PixInputCode @texts={{hash legend="Ce code est le code de vérification d'email" ariaLabel='Champ' explanationOfUse='Explication'}} />`,
     );
 
     // then
@@ -39,9 +41,7 @@ module('Integration | Component | pix-input-code', function (hooks) {
   test('it should explain how PixInputCode can be eddited', async function (assert) {
     // given & when
     await render(hbs`<PixInputCode
-  @legend="Ce code est le code de vérification d'email"
-  @ariaLabel='Champ'
-  @explanationOfUse='Vous pouvez utiliser les flèches pour naviguer de champ en champ'
+  @texts={{hash legend="Ce code est le code de vérification d'email" ariaLabel='Champ' explanationOfUse='Vous pouvez utiliser les flèches pour naviguer de champ en champ'}}
 />`);
 
     // then
@@ -51,7 +51,9 @@ module('Integration | Component | pix-input-code', function (hooks) {
   module('when adding characters', function () {
     test('it should focus on next input after inputting value', async function (assert) {
       // given
-      await render(hbs`<PixInputCode @legend='Nom du PixInputCode' @ariaLabel='Champ' />`);
+      await render(
+        hbs`<PixInputCode @texts={{hash legend='Nom du PixInputCode' ariaLabel='Champ' explanationOfUse='Explication'}} />`,
+      );
 
       // when
       await fillInByLabel('Champ 1', '1');
@@ -63,7 +65,9 @@ module('Integration | Component | pix-input-code', function (hooks) {
 
     test('it should truncate input to 1 digit', async function (assert) {
       // given
-      await render(hbs`<PixInputCode @legend='Nom du PixInputCode' @ariaLabel='label' />`);
+      await render(
+        hbs`<PixInputCode @texts={{hash legend='Nom du PixInputCode' ariaLabel='label' explanationOfUse='Explication'}} />`,
+      );
 
       // when
       await fillInByLabel('label 4', '12345');
@@ -76,7 +80,9 @@ module('Integration | Component | pix-input-code', function (hooks) {
 
     test('it should not allow characters when type is number', async function (assert) {
       // given
-      await render(hbs`<PixInputCode @legend='Nom du PixInputCode' @ariaLabel='label' />`);
+      await render(
+        hbs`<PixInputCode @texts={{hash legend='Nom du PixInputCode' ariaLabel='label' explanationOfUse='Explication'}} />`,
+      );
 
       // when
       await fillInByLabel('label 4', 'a');
@@ -90,7 +96,7 @@ module('Integration | Component | pix-input-code', function (hooks) {
     test('it should truncate input to 1 character', async function (assert) {
       // given
       await render(
-        hbs`<PixInputCode @legend='Nom du PixInputCode' @ariaLabel='label' @inputType='text' />`,
+        hbs`<PixInputCode @texts={{hash legend='Nom du PixInputCode' ariaLabel='label' explanationOfUse='Explication'}} @inputType='text' />`,
       );
 
       // when
@@ -106,8 +112,7 @@ module('Integration | Component | pix-input-code', function (hooks) {
       this.set('onAllInputsFilled', sinon.spy());
       await render(
         hbs`<PixInputCode
-  @legend='Nom du PixInputCode'
-  @ariaLabel='label'
+  @texts={{hash legend='Nom du PixInputCode' ariaLabel='label' explanationOfUse='Explication'}}
   @onAllInputsFilled={{this.onAllInputsFilled}}
 />`,
       );
@@ -130,8 +135,7 @@ module('Integration | Component | pix-input-code', function (hooks) {
       this.set('onAllInputsFilled', sinon.spy());
       await render(
         hbs`<PixInputCode
-  @legend='Nom du PixInputCode'
-  @ariaLabel='label'
+  @texts={{hash legend='Nom du PixInputCode' ariaLabel='label' explanationOfUse='Explication'}}
   @onAllInputsFilled={{this.onAllInputsFilled}}
 />`,
       );
@@ -152,8 +156,7 @@ module('Integration | Component | pix-input-code', function (hooks) {
       this.set('onAllInputsFilled', sinon.spy());
       await render(
         hbs`<PixInputCode
-  @legend='Nom du PixInputCode'
-  @ariaLabel='label'
+  @texts={{hash legend='Nom du PixInputCode' ariaLabel='label' explanationOfUse='Explication'}}
   @onAllInputsFilled={{this.onAllInputsFilled}}
 />`,
       );
@@ -175,7 +178,9 @@ module('Integration | Component | pix-input-code', function (hooks) {
   module('when deleting characters', function () {
     test('it should focus on previous input after Backspace', async function (assert) {
       // given
-      await render(hbs`<PixInputCode @legend='Nom du PixInputCode' @ariaLabel='label' />`);
+      await render(
+        hbs`<PixInputCode @texts={{hash legend='Nom du PixInputCode' ariaLabel='label' explanationOfUse='Explication'}} />`,
+      );
 
       // when
       await focus(`${INPUT_SELECTOR}-4`);
@@ -189,7 +194,9 @@ module('Integration | Component | pix-input-code', function (hooks) {
   module('when changing focus', function () {
     test('it should focus on previous input after ArrowLeft', async function (assert) {
       // given
-      await render(hbs`<PixInputCode @legend='Nom du PixInputCode' @ariaLabel='label' />`);
+      await render(
+        hbs`<PixInputCode @texts={{hash legend='Nom du PixInputCode' ariaLabel='label' explanationOfUse='Explication'}} />`,
+      );
 
       // when
       await focus(`${INPUT_SELECTOR}-4`);
@@ -201,7 +208,9 @@ module('Integration | Component | pix-input-code', function (hooks) {
 
     test('it should focus on next input after ArrowRight', async function (assert) {
       // given
-      await render(hbs`<PixInputCode @legend='Nom du PixInputCode' @ariaLabel='label' />`);
+      await render(
+        hbs`<PixInputCode @texts={{hash legend='Nom du PixInputCode' ariaLabel='label' explanationOfUse='Explication'}} />`,
+      );
 
       // when
       await focus(`${INPUT_SELECTOR}-4`);
@@ -213,7 +222,9 @@ module('Integration | Component | pix-input-code', function (hooks) {
 
     test('it should not focus on next input after ArrowUp or ArrowDown', async function (assert) {
       // given
-      await render(hbs`<PixInputCode @legend='Nom du PixInputCode' @ariaLabel='label' />`);
+      await render(
+        hbs`<PixInputCode @texts={{hash legend='Nom du PixInputCode' ariaLabel='label' explanationOfUse='Explication'}} />`,
+      );
 
       // when
       await focus(`${INPUT_SELECTOR}-4`);
@@ -230,7 +241,9 @@ module('Integration | Component | pix-input-code', function (hooks) {
   module('when filling inputs by copy paste', function () {
     test('it should support paste filling all inputs', async function (assert) {
       // given
-      await render(hbs`<PixInputCode @legend='Nom du PixInputCode' @ariaLabel='label' />`);
+      await render(
+        hbs`<PixInputCode @texts={{hash legend='Nom du PixInputCode' ariaLabel='label' explanationOfUse='Explication'}} />`,
+      );
 
       // when
       await triggerEvent(`${INPUT_SELECTOR}-1`, 'paste', {
@@ -248,8 +261,7 @@ module('Integration | Component | pix-input-code', function (hooks) {
       this.set('onAllInputsFilled', sinon.spy());
       await render(
         hbs`<PixInputCode
-  @legend='Nom du PixInputCode'
-  @ariaLabel='label'
+  @texts={{hash legend='Nom du PixInputCode' ariaLabel='label' explanationOfUse='Explication'}}
   @onAllInputsFilled={{this.onAllInputsFilled}}
 />`,
       );
@@ -268,7 +280,7 @@ module('Integration | Component | pix-input-code', function (hooks) {
   test('it gives an example which the fields accept', async function (assert) {
     // when
     const screen = await render(
-      hbs`<PixInputCode @legend='Nom du PixInputCode' @ariaLabel='Champ' />`,
+      hbs`<PixInputCode @texts={{hash legend='Nom du PixInputCode' ariaLabel='Champ' explanationOfUse='Explication'}} />`,
     );
     const input = screen.getByLabelText('Champ 1');
     const example = input.placeholder;
@@ -277,5 +289,57 @@ module('Integration | Component | pix-input-code', function (hooks) {
     // then
     assert.strictEqual(example, '1');
     assert.dom(input).hasValue(example);
+  });
+
+  [
+    { missing: 'legend', texts: { ariaLabel: 'label', explanationOfUse: 'Explanation' } },
+    { missing: 'ariaLabel', texts: { legend: 'Legend', explanationOfUse: 'Explanation' } },
+  ].forEach(function ({ missing, texts }) {
+    test(`it throws when @texts.${missing} is missing`, async function (assert) {
+      // given
+      this.set('texts', texts);
+      const onError = sinon.stub();
+      setupOnerror(onError);
+
+      // when
+      await render(hbs`<PixInputCode @texts={{this.texts}} />`);
+
+      // then
+      assert.strictEqual(
+        onError.firstCall.args[0].message,
+        'ERROR in PixInputCode component, you must provide @texts.ariaLabel and @texts.legend',
+      );
+    });
+  });
+
+  module('@texts.explanationOfUse', function (hooks) {
+    const warning = 'WARNING: PixInputCode: @texts.explanationOfUse is required for accessibility.';
+    let warnStub;
+
+    hooks.beforeEach(function () {
+      warnStub = sinon.stub(console, 'warn');
+    });
+
+    hooks.afterEach(function () {
+      warnStub.restore();
+    });
+
+    test('it warns when it is missing', async function (assert) {
+      // when
+      await render(hbs`<PixInputCode @texts={{hash legend='Legend' ariaLabel='label'}} />`);
+
+      // then
+      assert.true(warnStub.calledWithExactly(warning));
+    });
+
+    test('it does not warn when it is given', async function (assert) {
+      // when
+      await render(
+        hbs`<PixInputCode @texts={{hash legend='Legend' ariaLabel='label' explanationOfUse='Explanation'}} />`,
+      );
+
+      // then
+      assert.false(warnStub.calledWithExactly(warning));
+    });
   });
 });

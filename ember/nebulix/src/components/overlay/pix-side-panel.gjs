@@ -1,9 +1,15 @@
+import { warn } from '@ember/debug';
 import { guidFor } from '@ember/object/internals';
 import Component from '@glimmer/component';
 
 import { MODAL_VARIANTS } from '../../helpers/variants.js';
 import PixModalHeader from './pix-modal-header.gjs';
 import PixOverlay from './pix-overlay.gjs';
+
+/**
+ * @typedef {object} PixSidePanelTexts
+ * @property {string} closeButton - Nom du bouton de fermeture, lu par les lecteurs d'écran. Obligatoire.
+ */
 
 /**
  * @typedef {object} PixSidePanelArgs
@@ -14,6 +20,7 @@ import PixOverlay from './pix-overlay.gjs';
  * @property {string} [iconName] - Nom d'une icône affichée à gauche du titre.
  * @property {'default' | 'orga' | 'certif'} [variant] - Application à laquelle le panneau appartient, qui détermine ses couleurs. Par défaut : `default`.
  * @property {HTMLElement | string} [focusOnClose] - Élément à qui rendre le focus à la fermeture. Par défaut, il revient à l'élément qui avait ouvert le panneau.
+ * @property {PixSidePanelTexts} texts - Textes du composant. À fournir par l'application consommatrice, dans la langue de son choix. Obligatoire.
  */
 
 /**
@@ -30,6 +37,14 @@ export default class PixSidePanel extends Component {
     if (!this.args.title) {
       throw new Error('ERROR in PixSidePanel component: @title argument is required.');
     }
+
+    warn(
+      'PixSidePanel: @texts.closeButton is required for accessibility.',
+      Boolean(this.args.texts?.closeButton),
+      {
+        id: 'pix-ui.side-panel.texts.close-button.required',
+      },
+    );
   }
 
   get variant() {
@@ -65,6 +80,7 @@ export default class PixSidePanel extends Component {
           @iconName={{@iconName}}
           @variant={{this.variant}}
           @onCloseButtonClick={{@onClose}}
+          @texts={{@texts}}
         />
 
         <div class="pix-side-panel__content">

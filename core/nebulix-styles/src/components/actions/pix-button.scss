@@ -15,7 +15,8 @@
   position: absolute;
 
   &__not-visible-text {
-    visibility: hidden;
+    // Unlike `visibility: hidden`, keeps the name of the button for screen readers
+    opacity: 0;
   }
 }
 

@@ -22,8 +22,9 @@ import { PixBannerAlert } from '@1024pix/nebulix-ember';
 </template>
 ```
 
-Le bandeau porte `role="alert"` : les lecteurs d'écran l'annoncent dès son
-apparition, en interrompant la lecture en cours.
+Un bandeau de type `error` porte `role="alert"` : les lecteurs d'écran l'annoncent en
+interrompant la lecture en cours. Les autres types portent `role="status"`, annoncé
+à la prochaine pause.
 
 ## Types
 
@@ -108,13 +109,16 @@ import { PixBannerAlert } from '@1024pix/nebulix-ember';
 ## Bandeau fermable
 
 `@canCloseBanner` ajoute un bouton de fermeture, et
-`@onCloseBannerTriggerAction` est appelée juste avant la disparition
+`@onCloseBannerTriggerAction` est appelée juste avant la disparition.
+`@texts.closeButton` nomme ce bouton dans la langue de la page. Ce texte est
+**obligatoire** pour un bandeau fermable.
 
 Rendez fermable tout bandeau que l'utilisateur a intérêt à écarter une fois lu.
 Un bandeau `environment`, lui, doit rester visible.
 
 ```gjs live nebulix
 import { PixBannerAlert, PixToastContainer } from '@1024pix/nebulix-ember';
+import { hash } from '@ember/helper';
 
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
@@ -131,6 +135,7 @@ export default class BannerDemo extends Component {
       @type="warning"
       @canCloseBanner="true"
       @onCloseBannerTriggerAction={{this.fermer}}
+      @texts={{hash closeButton="Fermer"}}
     >
       Une maintenance est prévue le samedi 12 avril de 8 h à 10 h.
     </PixBannerAlert>

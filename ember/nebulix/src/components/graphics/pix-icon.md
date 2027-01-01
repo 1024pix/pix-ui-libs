@@ -54,7 +54,9 @@ import { PixIcon } from '@1024pix/nebulix-ember';
 ```
 
 Une icône sans `@ariaHidden` ni `@title` est annoncée sans intitulé : elle
-ajoute du bruit sans rien apporter.
+ajoute du bruit sans rien apporter. Un avertissement le signale dans la console en
+développement, sauf si un attribut `aria-hidden`, `aria-label` ou
+`aria-labelledby` la masque ou la nomme.
 
 Pour une icône qui déclenche une action, ne posez pas de `@title` : c'est
 `PixIconButton` qu'il vous faut, avec son `@ariaLabel`.
